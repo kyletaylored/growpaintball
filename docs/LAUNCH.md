@@ -44,7 +44,7 @@ Each is also in its pull request.
 | Content | Site settings is read from `main.json`; a second, unused sample entry meets the two-sample rule and can be deleted at launch. `status` is named `listing_status`, `gear_status` or `availability` because EmDash reserves `status`. Descriptions are plain text. |
 | Sections | Added `text`, `photos`, `merch`, `gear_list`, `form`, `field_finder`, `paper_scene` and `amount_picker` to the planned types. |
 | Draft marking | One "Draft copy" tag at the top of each page, plus tags on sample entries. |
-| Navigation | "Donate gear" is the button and sits last, after Fields. The build plan lists Donate before Fields. |
+| Navigation | "Donate gear" is the button, in the build plan’s order (before Fields). |
 | Phones | Base styles are for phones. The wordmark takes two lines on narrow screens. |
 | Forms | Closed until a service address is set. Up to six photos of 10 MB each. |
 | Fields | OpenFreeMap tiles, Google Maps for directions. The map starts after the page is idle so text shows first. |
