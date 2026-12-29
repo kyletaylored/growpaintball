@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build --force",
     "preview": "astro preview",
     "tokens": "node scripts/build-tokens.mjs",
     "art": "node scripts/export-art.mjs"
