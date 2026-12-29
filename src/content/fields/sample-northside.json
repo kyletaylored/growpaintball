@@ -1,0 +1,28 @@
+{
+  "name": "Sample field: Northside Air Park",
+  "listing_status": "approved",
+  "street_address": "200 Sample Road",
+  "city": "Example Town",
+  "state": "ZZ",
+  "zip": "00002",
+  "latitude": 41.9,
+  "longitude": -87.7,
+  "phone": "555-0100",
+  "website": "https://example.com/",
+  "hours": "Saturday and Sunday, 9 to 4",
+  "ways_to_play": [
+    "tournament"
+  ],
+  "minimum_age": 12,
+  "rentals": true,
+  "group_bookings": false,
+  "amenities": [
+    "Turf fields",
+    "Team practice nights"
+  ],
+  "photos": [],
+  "summary": "A made-up field used to preview the site: turf fields and beginner clinics.",
+  "why_selected": "Sample text. A real listing explains how the field meets our standard.",
+  "date_reviewed": "2026-12-29",
+  "preview": true
+}

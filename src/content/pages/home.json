@@ -1,0 +1,27 @@
+{
+  "title": "Grow Paintball",
+  "search_description": "Ways to help paintball grow: try it, support it, donate gear or find a field worth visiting.",
+  "sections": [
+    {
+      "_key": "hero",
+      "_type": "hero",
+      "heading": "Help paintball grow",
+      "body": "Try it, back it, pass on your gear or find a good field. A little from everyone adds up.",
+      "actions": [
+        {
+          "label": "See how to play",
+          "path": "/play"
+        },
+        {
+          "label": "Donate gear",
+          "path": "/donate"
+        }
+      ],
+      "image": {
+        "src": "../../assets/art/scene_woods.webp",
+        "alt": "A sunny paper clearing with tall pines, a cardboard fort and cable spools"
+      }
+    }
+  ],
+  "preview": true
+}

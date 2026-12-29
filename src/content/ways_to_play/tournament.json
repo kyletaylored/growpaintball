@@ -1,0 +1,15 @@
+{
+  "name": "Tournament",
+  "summary": "Fast matches between small teams on a field of inflatable bunkers, where both sides match.",
+  "what_to_expect": "Short, quick matches, with time between them to plan the next one.",
+  "good_for": "Competitive players who want to train with a team",
+  "theme": "tournament",
+  "scene_layers": [
+    {
+      "src": "../../assets/art/scene_turf.webp",
+      "alt": "A bright paper arena with a green field, colorful bunkers and blue stadium seats"
+    }
+  ],
+  "order": 2,
+  "preview": true
+}

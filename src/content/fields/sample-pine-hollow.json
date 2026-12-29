@@ -1,0 +1,29 @@
+{
+  "name": "Sample field: Pine Hollow",
+  "listing_status": "approved",
+  "street_address": "100 Sample Road",
+  "city": "Sample City",
+  "state": "ZZ",
+  "zip": "00001",
+  "latitude": 39.1,
+  "longitude": -94.6,
+  "phone": "555-0100",
+  "website": "https://example.com/",
+  "hours": "Saturday and Sunday, 9 to 4",
+  "ways_to_play": [
+    "recreational",
+    "scenario"
+  ],
+  "minimum_age": 10,
+  "rentals": true,
+  "group_bookings": true,
+  "amenities": [
+    "Kids-only games",
+    "Covered picnic area"
+  ],
+  "photos": [],
+  "summary": "A made-up field used to preview the site: shaded woods, patient staff and a separate kids' area.",
+  "why_selected": "Sample text. A real listing explains how the field meets our standard.",
+  "date_reviewed": "2026-12-29",
+  "preview": true
+}

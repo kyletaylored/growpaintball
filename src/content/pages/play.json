@@ -1,0 +1,14 @@
+{
+  "title": "Play",
+  "search_description": "What a first day of paintball is like, and the different ways to play.",
+  "sections": [
+    {
+      "_key": "hero",
+      "_type": "hero",
+      "heading": "Your first day",
+      "body": "What happens, what to wear and what the field provides.",
+      "actions": []
+    }
+  ],
+  "preview": true
+}
