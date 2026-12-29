@@ -1,0 +1,23 @@
+---
+import { withBase } from '../lib/url';
+import type { NavLink } from '../lib/navigation';
+
+interface Props {
+  links: NavLink[];
+  current?: string;
+}
+
+const { links, current } = Astro.props;
+---
+
+<footer class="site-footer">
+  <nav class="wrap" aria-label="Footer">
+    <ul>
+      {links.map((link) => (
+        <li>
+          <a href={withBase(link.path)} aria-current={link.path === current ? 'page' : undefined}>{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</footer>

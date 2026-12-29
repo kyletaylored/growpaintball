@@ -1,6 +1,6 @@
 # Grow Paintball
 
-Website for Grow Paintball. Current stage: ready to build the site shell.
+Website for Grow Paintball. Current stage: site shell built; content comes next.
 
 - [Product requirements](docs/PRD.md)
 - [Build plan](docs/BUILD_PLAN.md)
@@ -9,10 +9,12 @@ Website for Grow Paintball. Current stage: ready to build the site shell.
 
 ## Setup
 
-Requires Node 22 or later.
+Requires Node 22.23.4 or later.
 
 ```sh
 npm install
+npm run dev      # local site at /growpaintball/
+npm run build    # type check, then build into dist/
 npm run tokens   # design/tokens.json -> src/styles/tokens.css
 npm run art      # approved art -> src/assets/art/
 ```
