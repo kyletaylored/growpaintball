@@ -20,6 +20,8 @@ const scenes = await Promise.all(
 
 {/* One per page: its choices are also the page's #recreational, #scenario and #tournament links. */}
 <div class="gp paper-scene" data-theme={ways[0]?.theme}>
+  {/* The link targets sit at the top, so #scenario never scrolls past the scene. */}
+  {ways.map((way) => <span id={way.slug} />)}
   <div class="gp-scene">
     {scenes.map(({ way, alt, focus, image }, i) => (
       <img
@@ -50,7 +52,7 @@ const scenes = await Promise.all(
       </div>
     </fieldset>
     {ways.map((way) => (
-      <div class="scene-text" id={way.slug}>
+      <div class="scene-text" data-text={way.slug}>
         {way.preview && <p><Tag>Draft copy</Tag></p>}
         <h3>{way.name}</h3>
         <p>{way.summary}</p>
@@ -88,7 +90,7 @@ const scenes = await Promise.all(
         img.hidden = !on;
         img.classList.toggle('is-entering', on && animate);
       }
-      for (const text of texts) text.hidden = text.id !== slug;
+      for (const text of texts) text.hidden = text.dataset.text !== slug;
       return true;
     };
 
@@ -106,6 +108,7 @@ const scenes = await Promise.all(
       history.replaceState(null, '', `#${value}`);
     });
 
+    // The other scenes download when the section comes near.
     const near = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) {
         images.forEach(load);

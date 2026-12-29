@@ -32,9 +32,14 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 /* components.css colours every link button like the primary one; give the other styles their own text back. */
 .gp a.gp-button--quiet { color: var(--ink); }
 .gp a.gp-button--sun { color: var(--on-sun); }
+/* A quiet button on a card needs its own paper to read as a button. */
+.gp .gp-card .gp-button--quiet { --sheet: var(--paper-sunk); }
+.gp footer { border-top: 2px solid var(--paper-shadow); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .hero { display: grid; gap: var(--space-5); align-items: center; }
 .hero__art { width: 100%; height: auto; }
+/* On phones the scene comes first, with the words below it. */
+@media (max-width: 899px) { .hero--split .hero__art { order: -1; } }
 @media (min-width: 900px) { .hero--split { grid-template-columns: 1fr 1.2fr; } }
 .gp ul.logo-strip { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .logo-strip li { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--paper-raised); border-radius: var(--radius-cut); }

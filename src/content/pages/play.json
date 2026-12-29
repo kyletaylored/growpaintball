@@ -1,13 +1,67 @@
 {
   "title": "Play",
-  "search_description": "What a first day of paintball is like, and the different ways to play.",
+  "search_description": "What a first day of paintball is like, why people love it, and the recreational, scenario and tournament ways to play.",
   "sections": [
     {
       "_key": "hero",
       "_type": "hero",
       "heading": "Your first day",
-      "body": "What happens, what to wear and what the field provides.",
-      "actions": []
+      "body": "You don’t need gear or experience. Here is how a first visit usually goes.",
+      "actions": [
+        {
+          "label": "Find a field",
+          "path": "/fields"
+        }
+      ]
+    },
+    {
+      "_key": "first-day",
+      "_type": "card_grid",
+      "heading": "What happens",
+      "cards": [
+        {
+          "title": "Book and arrive",
+          "body": "Most fields ask you to book. Arrive early to sign a waiver; a parent signs for anyone under 18."
+        },
+        {
+          "title": "What to wear",
+          "body": "Long sleeves, long pants and closed-toe shoes you don’t mind getting painted."
+        },
+        {
+          "title": "What you can rent there",
+          "body": "A mask, a marker (the tool that shoots paintballs), air and paint. Ask what’s included in the price."
+        },
+        {
+          "title": "Safety comes first",
+          "body": "Your mask stays on anywhere paint is flying. A referee explains the rules and watches every game."
+        }
+      ]
+    },
+    {
+      "_key": "why",
+      "_type": "text",
+      "heading": "Why paintball",
+      "body": "It’s a game where thinking counts as much as running. You talk to your team, make a plan, try it and laugh about how it went.\n\nAll sorts of people play: kids, parents, coworkers and people who haven’t run in years. It’s an easy way to make new friends: you start a game with strangers and finish it as teammates."
+    },
+    {
+      "_key": "ways",
+      "_type": "paper_scene",
+      "heading": "Ways to play"
+    },
+    {
+      "_key": "next",
+      "_type": "cta",
+      "heading": "Ready to try it?",
+      "actions": [
+        {
+          "label": "Find a field",
+          "path": "/fields"
+        },
+        {
+          "label": "Ask us a question",
+          "path": "/contact"
+        }
+      ]
     }
   ],
   "preview": true
