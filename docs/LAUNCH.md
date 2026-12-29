@@ -46,6 +46,7 @@ Each is also in its pull request.
 | Draft marking | One "Draft copy" tag at the top of each page, plus tags on sample entries. |
 | Navigation | "Donate gear" is the button, in the build plan’s order (before Fields). |
 | Look | Edge-to-edge paper scenery, a bold green header, colored bands, and words on sheets, following The Leftovers' approach but not its artwork. Scenery moves until paused. The players are flat stand-ins until the asset sheets are approved. |
+| Ways to play | Recreational, Woodsball and Tournament. Kyle: woodsball is the main category and scenario is part of it. The Woodsball wording is a draft. |
 | Phones | Base styles are for phones. The wordmark takes two lines on narrow screens. |
 | Forms | Closed until a service address is set. Up to six photos of 10 MB each. |
 | Fields | OpenFreeMap tiles, Google Maps for directions. The map starts after the page is idle so text shows first. |

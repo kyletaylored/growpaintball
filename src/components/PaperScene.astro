@@ -14,10 +14,10 @@ const { ways } = Astro.props;
 const place = (prop: Prop, i: number) => `--x:${prop.x};--foot:${prop.foot};--tall:${prop.tall};--turn:${i}`;
 ---
 
-{/* One per page: its choices are also the page's #recreational, #scenario and #tournament links. */}
+{/* One per page: its choices are also the page's #recreational, #woodsball and #tournament links. */}
 <div class="gp paper-scene" data-theme={ways[0]?.theme}>
-  {/* The link targets sit at the top, so #scenario never scrolls past the scene. */}
-  {ways.map((way) => <span id={way.slug} />)}
+  {/* The link targets sit at the top, so #woodsball never scrolls past the scene. */}
+  {ways.flatMap((way) => [way.slug, ...way.includes.map((kind) => kind.slug)]).map((id) => <span id={id} />)}
   <div class="gp-scene stage" role="img" aria-label={ways[0]?.scene_layers[0]!.alt}>
     {ways.map((way, w) => {
       const set = stageSets[way.theme];
@@ -43,7 +43,7 @@ const place = (prop: Prop, i: number) => `--x:${prop.x};--foot:${prop.foot};--ta
       <div class="gp-choices">
         {ways.map((way, i) => (
           <label class="gp-choice">
-            <input type="radio" name="way" value={way.slug} data-theme-name={way.theme} checked={i === 0} />
+            <input type="radio" name="way" value={way.slug} data-includes={way.includes.map((kind) => kind.slug).join(' ')} data-theme-name={way.theme} checked={i === 0} />
             <span>{way.name}</span>
           </label>
         ))}
@@ -55,6 +55,7 @@ const place = (prop: Prop, i: number) => `--x:${prop.x};--foot:${prop.foot};--ta
         <h3>{way.name}</h3>
         <p>{way.summary}</p>
         <p><strong>What to expect:</strong> {way.what_to_expect}</p>
+        {way.includes.map((kind) => <p><strong>{kind.name}:</strong> {kind.body}</p>)}
         <p class="gp-small">Good for: {way.good_for}</p>
       </div>
     ))}
@@ -71,9 +72,11 @@ const place = (prop: Prop, i: number) => `--x:${prop.x};--foot:${prop.foot};--ta
     const sets = [...stage.querySelectorAll<HTMLElement>('.stage__set')];
     const texts = [...root.querySelectorAll<HTMLElement>('.scene-text')];
 
-    const show = (slug: string) => {
-      const radio = radios.find((r) => r.value === slug);
-      if (!radio) return false;
+    const show = (name: string) => {
+      // #scenario opens Woodsball, which it belongs to.
+      const radio = radios.find((r) => r.value === name || r.dataset.includes!.split(' ').includes(name));
+      if (!name || !radio) return false;
+      const slug = radio.value;
       radio.checked = true;
       root.dataset.theme = radio.dataset.themeName;
       for (const set of sets) {

@@ -13,7 +13,7 @@ Audience: parents and first-time players first, then supporters, gear donors and
 |---|---|---|
 | Page openings | `prop_pine` and cutouts of `scene_woods` | Full width, in layers |
 | Play, Recreational | Cutouts of `scene_woods` | Full width, as stage props |
-| Play, Scenario | Cutouts of `scene_castle` | Same |
+| Play, Woodsball (including scenario) | Cutouts of `scene_castle` | Same |
 | Play, Tournament | Cutouts of `scene_turf` | Same |
 | Share images | Full approved scenes and objects | 1200 by 630 |
 | Section accents | `prop_pine`, `prop_spool`, `fx_paint_splat` | 120 to 480px, as cutouts |

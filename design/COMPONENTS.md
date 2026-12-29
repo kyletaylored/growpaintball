@@ -6,7 +6,7 @@ Markup for each component is in [reference.html](reference.html). Open that file
 
 The interactive Ways to play stage: one set of controls swaps the scene, copy and color theme together.
 
-- Set `data-theme` on the wrapping section to `recreational`, `scenario` or `tournament`. Every token inside follows.
+- Set `data-theme` on the wrapping section to `recreational`, `scenario` (used by Woodsball) or `tournament`. Every token inside follows.
 - Scenes: `scene_woods`, `scene_castle` and `scene_turf`. The new scene rises into place; reduced motion swaps it instantly.
 - Load the first scene with the page and the others when the section comes near. `scene-sky` fills the space while they load.
 - Controls are radio buttons, so arrow keys work. On the live site, add the choice to the URL hash.

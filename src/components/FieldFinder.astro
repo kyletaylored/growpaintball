@@ -20,7 +20,7 @@ const { fields } = Astro.props;
 
   <form class="gp-form field-search" role="search" aria-label="Search fields" hidden>
     <FormField id="field-text" name="text" label="Name, city or state" markOptional={false} />
-    <FormField id="field-way" name="way" label="Way to play" type="select" options={wayToPlayValues.map((value) => ({ value, label: sentenceCase(value) }))} emptyLabel="Any" markOptional={false} />
+    <FormField id="field-way" name="way" label="Way to play" type="select" options={wayToPlayValues.map((value) => ({ value, label: value === 'woodsball' ? 'Woodsball, including scenario' : sentenceCase(value) }))} emptyLabel="Any" markOptional={false} />
     <FormField id="field-age" name="age" label="Youngest player’s age" type="number" markOptional={false} />
     <label class="check"><input type="checkbox" name="rentals" /><span>Rental gear</span></label>
     <label class="check"><input type="checkbox" name="groups" /><span>Group bookings</span></label>
