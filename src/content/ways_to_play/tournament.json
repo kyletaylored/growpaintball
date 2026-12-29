@@ -7,7 +7,6 @@
   "scene_layers": [
     {
       "src": "../../assets/art/scene_turf.webp",
-      "focus_y": 50,
       "alt": "A bright paper arena with a green field, colorful bunkers and blue stadium seats"
     }
   ],

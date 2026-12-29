@@ -23,7 +23,7 @@ const section = (image: ImageHelper) => {
   const heading = { heading: text, intro: text.optional() };
   const step = z.strictObject({ title: text, body: text, illustration: z.enum(['send', 'review', 'play']).optional() });
   return z.discriminatedUnion('_type', [
-    z.strictObject({ ...base, _type: z.literal('hero'), heading: text, body: text, actions: z.array(link).max(2).default([]), image: picture(image).optional() }),
+    z.strictObject({ ...base, _type: z.literal('hero'), heading: text, body: text, actions: z.array(link).max(2).default([]), scene: z.enum(['full', 'short']).default('short') }),
     z.strictObject({ ...base, _type: z.literal('action_chooser'), ...heading, choices: z.array(link.extend({ body: text })).min(2) }),
     z.strictObject({ ...base, _type: z.literal('steps'), ...heading, steps: z.array(step).min(2) }),
     z.strictObject({ ...base, _type: z.literal('text'), ...heading, body: text }),
@@ -85,7 +85,7 @@ export const schemas = (image: ImageHelper) => ({
     what_to_expect: text,
     good_for: text,
     theme: z.enum(wayToPlayValues),
-    scene_layers: z.array(picture(image).extend({ focus_y: z.number().min(0).max(100).optional() })).min(1),
+    scene_layers: z.array(picture(image)).min(1),
     order: count,
     preview: z.boolean(),
   }),

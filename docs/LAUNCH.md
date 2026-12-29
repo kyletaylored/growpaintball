@@ -45,6 +45,7 @@ Each is also in its pull request.
 | Sections | Added `text`, `photos`, `merch`, `gear_list`, `form`, `field_finder`, `paper_scene` and `amount_picker` to the planned types. |
 | Draft marking | One "Draft copy" tag at the top of each page, plus tags on sample entries. |
 | Navigation | "Donate gear" is the button, in the build plan’s order (before Fields). |
+| Look | Edge-to-edge paper scenery, a bold green header, colored bands, and words on sheets, following The Leftovers' approach but not its artwork. Scenery moves until paused. The players are flat stand-ins until the asset sheets are approved. |
 | Phones | Base styles are for phones. The wordmark takes two lines on narrow screens. |
 | Forms | Closed until a service address is set. Up to six photos of 10 MB each. |
 | Fields | OpenFreeMap tiles, Google Maps for directions. The map starts after the page is idle so text shows first. |

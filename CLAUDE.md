@@ -26,7 +26,8 @@ If two files disagree, say so and ask. Don't pick one silently.
 - Style with token variables only. Don't write hex colors in components. Don't edit `tokens.css` by hand.
 - Use images from `src/assets/art/`. Never import from `art-pipeline/`; those files are up to 19 MB each.
 - Don't change an asset's approval status in the manifest. Only Kyle approves art.
-- Don't put text on top of scene images.
+- Text over a scene always sits on its own paper sheet (`sheet gp-cut`), never straight on the art.
+- Anything that moves by itself must stop with the Pause motion button and stay still with reduced motion.
 - Pages are lists of reusable sections. Components take content as props and never load it.
 - Build paths from Astro's `base` setting, because the preview site runs under `/growpaintball/`.
 - Don't build a backend. Forms go through `src/lib/submit.ts` and stay unconnected until `PUBLIC_INTAKE_URL` is set.

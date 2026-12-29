@@ -1,0 +1,27 @@
+---
+// Stand-in for the generated paper players: a masked kid on a popsicle stick, facing right.
+// Replace with a cutout from the approved asset sheet; the animation only needs the same box.
+// Skin and stick keep the recreational colors in every theme.
+interface Props {
+  /** Color tokens for the jersey and the marker. */
+  jersey: string;
+  marker: string;
+}
+const { jersey, marker } = Astro.props;
+---
+
+<svg class="paper-kid" viewBox="0 0 170 260" aria-hidden="true">
+  <polygon points="66,150 84,149 86,260 65,260" fill="var(--scene-prop-light)" data-theme="recreational" />
+  <polygon points="42,112 60,98 94,99 110,114 113,186 74,192 36,185" fill={jersey} />
+  <polygon points="67,99 88,99 86,190 70,190" fill="var(--paper-raised)" />
+  <polygon points="46,28 62,12 88,10 106,24 112,52 104,84 84,98 60,96 45,78 40,50" fill="var(--scene-prop)" data-theme="recreational" />
+  <polygon points="37,40 44,18 64,5 92,5 110,20 114,36 78,32" fill={jersey} />
+  <polygon points="72,38 114,37 119,62 111,90 88,95 74,78" fill="var(--scene-near)" />
+  <polygon points="80,45 111,44 114,62 84,66" fill="var(--sun)" />
+  <polygon points="90,74 107,73 104,80 92,81" fill="var(--scene-mid)" />
+  <polygon points="96,122 160,120 160,131 97,134" fill={marker} />
+  <polygon points="104,103 116,99 130,102 131,121 106,122" fill="var(--paper-raised)" />
+  <polygon points="103,132 115,131 113,152 101,151" fill={marker} />
+  <polygon points="44,120 60,116 108,138 104,151 88,150 48,142" fill={jersey} />
+  <polygon points="100,134 114,134 115,148 102,150" fill="var(--scene-prop)" data-theme="recreational" />
+</svg>

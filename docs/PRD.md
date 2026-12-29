@@ -58,7 +58,7 @@ The Ways to play scene looks like a diorama built from construction paper. Choos
 - All three descriptions are in the page’s HTML, so search engines and screen readers get everything.
 - People who prefer reduced motion get an instant swap.
 - The first scene loads with the page. The other two load when needed, so they don’t slow it down.
-- The MVP swaps the three approved full scenes in the repository. Separate moving layers come later, once cutouts exist.
+- Each set is made of separate cutouts from the approved art. They come on and leave like props in a stage play.
 
 ### Support
 

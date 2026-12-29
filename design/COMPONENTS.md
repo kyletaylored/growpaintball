@@ -10,7 +10,7 @@ The interactive Ways to play stage: one set of controls swaps the scene, copy an
 - Scenes: `scene_woods`, `scene_castle` and `scene_turf`. The new scene rises into place; reduced motion swaps it instantly.
 - Load the first scene with the page and the others when the section comes near. `scene-sky` fills the space while they load.
 - Controls are radio buttons, so arrow keys work. On the live site, add the choice to the URL hash.
-- Keep all three descriptions in the HTML. Never put text on top of a scene; the approved art fills the frame.
+- Keep all three descriptions in the HTML. Text over a scene always sits on its own paper sheet.
 - Use one PaperScene per page.
 
 ## Button

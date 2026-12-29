@@ -17,10 +17,7 @@
           "path": "/donate"
         }
       ],
-      "image": {
-        "src": "../../assets/art/scene_woods.webp",
-        "alt": "A sunny paper clearing with tall pines, a cardboard fort and cable spools"
-      }
+      "scene": "full"
     },
     {
       "_key": "choose",

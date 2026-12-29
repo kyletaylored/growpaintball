@@ -11,13 +11,14 @@ Audience: parents and first-time players first, then supporters, gear donors and
 
 | Where art appears | Asset | Shown at |
 |---|---|---|
-| Home opening | `scene_woods` | Full width, up to 2400px |
-| Play, Recreational | `scene_woods` | Full width, cropped to 16:9 (3:2 on phones) |
-| Play, Scenario | `scene_castle` | Same |
-| Play, Tournament | `scene_turf` | Same |
+| Page openings | `prop_pine` and cutouts of `scene_woods` | Full width, in layers |
+| Play, Recreational | Cutouts of `scene_woods` | Full width, as stage props |
+| Play, Scenario | Cutouts of `scene_castle` | Same |
+| Play, Tournament | Cutouts of `scene_turf` | Same |
+| Share images | Full approved scenes and objects | 1200 by 630 |
 | Section accents | `prop_pine`, `prop_spool`, `fx_paint_splat` | 120 to 480px, as cutouts |
 
-Keep text beside or below scenes, not on top of them. The approved scenes fill the frame.
+Text over a scene always sits on its own paper sheet.
 
 ## 2. Look and feel
 
@@ -48,18 +49,24 @@ Site UI and text colors live in [`design/tokens.json`](../design/tokens.json), w
 
 ## 5. Technical budget
 
-The MVP uses flat images. No parallax layers and no live 3D.
+Page openings are layered: loose cutouts move on their own over paper hills made in code. No live 3D.
 
 - `npm run art` turns approved images into web versions in `src/assets/art/`: 2400px scenes, 1200px objects.
 - Budget: 250 KB per scene and 160 KB per object before Astro makes the smaller sizes.
 - An object with a `cutout.png` beside its `concept.png` is exported with a transparent background.
-- Later: separate layers for each scene, once cutouts exist. Export them at the same camera angle as the full scene.
+- `scripts/cut-layers.py` cuts loose pieces out of approved images into `src/assets/art/layers/`.
+- New pieces come from one asset sheet per way to play (`sheet_woods`, `sheet_castle`, `sheet_turf`): eight cutouts on one flat key color, which costs one image instead of eight.
+- Budget: about 40 KB per layer.
 
 ## 6. Content rules
 
-Never: text, letters, numbers, logos or watermarks inside artwork; people; animals; realistic weapons;
+Never: text, letters, numbers, logos or watermarks inside artwork; realistic people; animals; realistic weapons;
 military symbols; camouflage; blood; printed gradients; drawn outlines; glossy plastic; 3D cartoon rendering;
 torn fuzzy edges; clutter.
+
+Paper players are allowed: kids as flat paper puppets on popsicle sticks, always in a full-face mask, holding a chunky
+toy-like marker. They aim across the scene at cover, never at the viewer, and paint lands on cover, not on a player.
+Never base one on a real child.
 
 ### Known differences in the reference board (do not copy)
 
@@ -94,6 +101,7 @@ In pipeline.json: `concept.style` and `concept.style_lock`.
 |---|---|---|
 | Logo symbol | See [LOGO.md](../docs/LOGO.md) | Header, icon, share images |
 | `fx_paint_splat`, `prop_spool` cutouts | Transparent versions of the approved images | Section accents |
+| `sheet_woods`, `sheet_castle`, `sheet_turf` | Players and loose scenery for each way to play. Flat stand-in players in `PaperKid.astro` until then | Animated openings, layered Ways to play |
 | `step_camera` | A paper camera beside a folded paper jersey | Donate, step 1 |
 | `step_clipboard` | A cardboard clipboard with three paper check marks and blank lines | Donate, step 2 |
 | `step_sprout` | A two-leaf sprout growing from a flat red-orange paint splat | Donate, step 3 |

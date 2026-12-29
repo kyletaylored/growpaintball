@@ -43,8 +43,8 @@ Steps 4, 5 and 6 can run in parallel sessions after step 3.
 
 ## 4. Home and Play
 
-- Home: use `scene_woods` for the opening, with text beside or below it.
-- Play: the Ways to play stage uses `scene_woods`, `scene_castle` and `scene_turf`. Support `/play#scenario` links, keyboard control and reduced motion.
+- Home: layered woods scenery cut from the approved art, with the text on its own paper sheet.
+- Play: the Ways to play stage uses props cut from `scene_woods`, `scene_castle` and `scene_turf`, and changes sets like a stage play. Support `/play#scenario` links, keyboard control and reduced motion.
 
 ## 5. Support, Donate, Sponsors, Contact
 

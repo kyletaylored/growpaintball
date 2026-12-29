@@ -5,7 +5,7 @@
   "fixed_seeds": true,
   "concept": {
     "style": "Handmade miniature stage built from matte construction paper, photographed straight on: scenes are layered sheets of solid-colored paper, single objects are simple rolled, folded and stacked paper models, crisp slightly uneven scissor-cut edges, short soft shadows, subtle paper grain, even soft daylight from the upper left, bold simple playful silhouettes",
-    "style_lock": "Avoid: text, letters, numbers, logos, watermarks, people, animals, realistic weapons, military symbols, camouflage, blood, gradients printed on the paper, drawn outlines, glossy plastic, 3D cartoon rendering, torn fuzzy edges, clutter.",
+    "style_lock": "Avoid: text, letters, numbers, logos, watermarks, realistic people, animals, realistic weapons, military symbols, camouflage, blood, gradients printed on the paper, drawn outlines, glossy plastic, 3D cartoon rendering, torn fuzzy edges, clutter.",
     "aspect_ratio": "16:9",
     "image_size": "2K",
     "models": {
