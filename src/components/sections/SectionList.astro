@@ -9,6 +9,7 @@ import FaqList from '../FaqList.astro';
 import FieldFinder from '../FieldFinder.astro';
 import GearCard from '../GearCard.astro';
 import IntakeForm from '../IntakeForm.astro';
+import JsonLd from '../JsonLd.astro';
 import MerchCard from '../MerchCard.astro';
 import ImpactStats from '../ImpactStats.astro';
 import PaperScene from '../PaperScene.astro';
@@ -149,9 +150,14 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
       );
     case 'faq': {
       const shown = faqs.filter((f) => !section.audiences || section.audiences.includes(f.audience));
+      // Draft answers are never handed to search engines.
+      const approved = shown.filter((f) => !f.preview);
       return (
         <Section heading={section.heading} intro={section.intro} id={section._key} draft={label ?? (shown.some((f) => f.preview) ? 'Draft answers' : undefined)}>
           <FaqList items={shown} />
+          {approved.length > 0 && (
+            <JsonLd data={{ '@type': 'FAQPage', mainEntity: approved.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }} />
+          )}
         </Section>
       );
     }

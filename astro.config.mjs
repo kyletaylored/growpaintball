@@ -1,4 +1,5 @@
 // @ts-check
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 // Where the site is published. To move to the custom domain, change only this line
@@ -23,7 +24,7 @@ const devPages = {
 };
 
 export default defineConfig({
-  integrations: [devPages],
+  integrations: [devPages, sitemap({ filter: (page) => !/\/(404|dev\/)/.test(page) })],
   site: origin,
   base: pathname.replace(/\/$/, '') || '/',
   output: 'static',
