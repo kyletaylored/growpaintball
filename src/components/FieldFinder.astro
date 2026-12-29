@@ -1,0 +1,167 @@
+---
+import type { Field } from '../lib/content';
+import { wayToPlayValues } from '../lib/options';
+import { sentenceCase } from '../lib/format';
+import FieldCard from './FieldCard.astro';
+import FormField from './FormField.astro';
+
+interface Props {
+  fields: Field[];
+}
+const { fields } = Astro.props;
+---
+
+{/* One per page. The list is complete on its own; the script adds the map and the search. */}
+<div class="field-finder">
+  <div class="field-map" hidden>
+    <div class="field-map__canvas" role="region" aria-label="Map of fields"></div>
+    <p class="field-map__status" role="status">Loading the map…</p>
+  </div>
+
+  <form class="gp-form field-search" role="search" aria-label="Search fields" hidden>
+    <FormField id="field-text" name="text" label="Name, city or state" markOptional={false} />
+    <FormField id="field-way" name="way" label="Way to play" type="select" options={wayToPlayValues.map((value) => ({ value, label: sentenceCase(value) }))} emptyLabel="Any" markOptional={false} />
+    <FormField id="field-age" name="age" label="Youngest player’s age" type="number" markOptional={false} />
+    <label class="check"><input type="checkbox" name="rentals" /><span>Rental gear</span></label>
+    <label class="check"><input type="checkbox" name="groups" /><span>Group bookings</span></label>
+    <div class="actions">
+      <button class="gp-button gp-button--quiet gp-cut field-near" type="button">Sort by distance from me</button>
+      <button class="gp-button gp-button--quiet gp-cut" type="reset">Clear search</button>
+    </div>
+    <p class="gp-small">Your location is used once to sort this list. It isn’t stored or sent to us.</p>
+    <p class="field-near__status" role="status"></p>
+  </form>
+
+  <p class="field-count" role="status">{fields.length} fields</p>
+  <ul class="field-list">
+    {fields.map((field) => (
+      <li
+        data-slug={field.slug}
+        data-facts={JSON.stringify({
+          name: field.name, city: field.city, state: field.state, ways: field.ways_to_play, rentals: field.rentals,
+          groups: field.group_bookings, minimumAge: field.minimum_age, latitude: field.latitude, longitude: field.longitude,
+        })}
+      >
+        <p class="field-distance" hidden></p>
+        <FieldCard field={field} path={`/fields/${field.slug}`} mappable />
+      </li>
+    ))}
+  </ul>
+  <p class="field-none" hidden>No fields match. Try clearing the search, or suggest one below.</p>
+</div>
+
+<script>
+  import { matches, milesBetween, type FieldFacts } from '../lib/fields';
+
+  const root = document.querySelector<HTMLElement>('.field-finder');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('.field-search')!;
+    const list = root.querySelector<HTMLElement>('.field-list')!;
+    const items = [...list.querySelectorAll<HTMLElement>(':scope > li')];
+    const facts = new Map(items.map((li) => [li.dataset.slug!, JSON.parse(li.dataset.facts!) as FieldFacts]));
+    const count = root.querySelector<HTMLElement>('.field-count')!;
+    const none = root.querySelector<HTMLElement>('.field-none')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let map: Awaited<ReturnType<typeof import('../lib/field-map')['createFieldMap']>> | undefined;
+    let selected = '';
+
+    const visible = () => items.filter((li) => !li.hidden).map((li) => li.dataset.slug!);
+
+    const select = (slug: string, from: 'map' | 'list') => {
+      selected = slug;
+      for (const li of items) {
+        const on = li.dataset.slug === slug;
+        li.classList.toggle('is-selected', on);
+        li.querySelector('.field-show')?.setAttribute('aria-pressed', String(on));
+        if (on && from === 'map') li.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
+      }
+      map?.select(slug, from === 'list');
+    };
+
+    const search = () => {
+      const data = new FormData(form);
+      const age = String(data.get('age') ?? '').trim();
+      const filters = {
+        text: String(data.get('text') ?? ''),
+        way: String(data.get('way') ?? ''),
+        rentals: data.has('rentals'),
+        groups: data.has('groups'),
+        age: age === '' ? undefined : Number(age),
+      };
+      for (const li of items) li.hidden = !matches(facts.get(li.dataset.slug!)!, filters);
+      const shown = visible();
+      count.textContent = shown.length === 1 ? '1 field' : `${shown.length} fields`;
+      none.hidden = shown.length > 0;
+      map?.show(shown);
+    };
+
+    form.hidden = false;
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('input', search);
+    form.addEventListener('change', search);
+    // The fields are cleared after the reset event, so search on the next tick.
+    form.addEventListener('reset', () => setTimeout(search));
+    search();
+
+    for (const li of items) {
+      const button = li.querySelector<HTMLButtonElement>('.field-show')!;
+      button.addEventListener('click', () => {
+        select(li.dataset.slug!, 'list');
+        root.querySelector('.field-map')!.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
+      });
+      li.addEventListener('click', (event) => {
+        if (!(event.target as HTMLElement).closest('a, button')) select(li.dataset.slug!, 'list');
+      });
+    }
+
+    const near = root.querySelector<HTMLButtonElement>('.field-near')!;
+    const nearStatus = root.querySelector<HTMLElement>('.field-near__status')!;
+    if (!('geolocation' in navigator)) near.hidden = true;
+    near.addEventListener('click', () => {
+      nearStatus.textContent = 'Asking for your location…';
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => {
+          const ranked = items
+            .map((li) => ({ li, miles: milesBetween(coords, facts.get(li.dataset.slug!)!) }))
+            .sort((a, b) => a.miles - b.miles);
+          for (const { li, miles } of ranked) {
+            const label = li.querySelector<HTMLElement>('.field-distance')!;
+            label.textContent = `About ${Math.round(miles).toLocaleString('en-US')} miles away`;
+            label.hidden = false;
+            list.append(li);
+          }
+          nearStatus.textContent = 'Sorted by distance, nearest first.';
+        },
+        () => {
+          nearStatus.textContent = 'We couldn’t get your location. Search by city or state instead.';
+        },
+        { timeout: 10_000 },
+      );
+    });
+
+    // The map code is downloaded here, so no other page carries it.
+    const box = root.querySelector<HTMLElement>('.field-map')!;
+    const status = box.querySelector<HTMLElement>('.field-map__status')!;
+    const canvas = box.querySelector<HTMLElement>('.field-map__canvas')!;
+    const failed = () => {
+      map?.remove();
+      map = undefined;
+      canvas.hidden = true;
+      for (const li of items) li.querySelector<HTMLElement>('.field-show')!.hidden = true;
+      status.textContent = 'The map couldn’t load. Every field is in the list below.';
+    };
+    box.hidden = false;
+    import('../lib/field-map')
+      .then(({ createFieldMap }) =>
+        createFieldMap(canvas, facts, (slug) => select(slug, 'map')),
+      )
+      .then((created) => {
+        map = created;
+        status.textContent = '';
+        for (const li of items) li.querySelector<HTMLElement>('.field-show')!.hidden = false;
+        map.show(visible());
+        if (selected) map.select(selected, true);
+      })
+      .catch(failed);
+  }
+</script>

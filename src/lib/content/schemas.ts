@@ -35,6 +35,7 @@ const section = (image: ImageHelper) => {
     // `wanted` describes the photo to use; `image` is added once there is one with permission.
     z.strictObject({ ...base, _type: z.literal('photos'), ...heading, photos: z.array(z.strictObject({ wanted: text, image: picture(image).optional() })).min(1) }),
     z.strictObject({ ...base, _type: z.literal('gear_list'), ...heading }),
+    z.strictObject({ ...base, _type: z.literal('field_finder'), ...heading }),
     z.strictObject({ ...base, _type: z.literal('form'), ...heading, form: z.enum(['contact', 'donation', 'interest']) }),
     z.strictObject({ ...base, _type: z.literal('logo_strip'), ...heading, link: link.optional() }),
     z.strictObject({ ...base, _type: z.literal('faq'), ...heading, audiences: z.array(z.enum(audienceValues)).optional() }),

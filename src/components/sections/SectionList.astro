@@ -1,11 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 // Draws a page's ordered sections. The page loads the data; nothing below this reads content.
-import type { Faq, GearItem, ImpactReport, MerchItem, Section as PageSection, Sponsor, WayToPlay } from '../../lib/content';
+import type { Faq, Field, GearItem, ImpactReport, MerchItem, Section as PageSection, Sponsor, WayToPlay } from '../../lib/content';
 import { withBase } from '../../lib/url';
 import AmountPicker from '../AmountPicker.astro';
 import Button from '../Button.astro';
 import FaqList from '../FaqList.astro';
+import FieldFinder from '../FieldFinder.astro';
 import GearCard from '../GearCard.astro';
 import IntakeForm from '../IntakeForm.astro';
 import MerchCard from '../MerchCard.astro';
@@ -27,8 +28,9 @@ interface Props {
   ways?: WayToPlay[];
   gear?: GearItem[];
   merch?: MerchItem[];
+  fields?: Field[];
 }
-const { sections, draft = false, report, sponsors = [], faqs = [], ways = [], gear = [], merch = [] } = Astro.props;
+const { sections, draft = false, report, sponsors = [], faqs = [], ways = [], gear = [], merch = [], fields = [] } = Astro.props;
 const notifyId = sections.find((s) => s._type === 'form' && s.form === 'interest')?._key;
 // One notice at the top of the page, not one per section.
 const notice = draft ? 'Draft copy, not yet approved' : undefined;
@@ -113,6 +115,12 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
       return (
         <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
           <div class="gp-steps">{merch.map((item) => <MerchCard item={item} />)}</div>
+        </Section>
+      );
+    case 'field_finder':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
+          <FieldFinder fields={fields} />
         </Section>
       );
     case 'gear_list':

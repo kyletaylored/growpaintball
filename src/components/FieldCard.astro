@@ -8,8 +8,10 @@ interface Props {
   field: Field;
   /** Set once field pages exist. */
   path?: string;
+  /** Adds the button that highlights this field's pin. The script reveals it once the map works. */
+  mappable?: boolean;
 }
-const { field, path } = Astro.props;
+const { field, path, mappable = false } = Astro.props;
 ---
 
 <article class="gp-card gp-cut" data-field={field.slug}>
@@ -26,4 +28,9 @@ const { field, path } = Astro.props;
   </dl>
   <div class="gp-tags">{field.ways_to_play.map((way) => <Tag plain>{sentenceCase(way)}</Tag>)}</div>
   {path && <Button path={path}>See this field</Button>}
+  {mappable && (
+    <button class="gp-button gp-button--quiet gp-cut field-show" type="button" aria-pressed="false" hidden>
+      Show on map<span class="visually-hidden">: {field.name}</span>
+    </button>
+  )}
 </article>

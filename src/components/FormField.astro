@@ -7,25 +7,29 @@ interface Props {
   options?: { value: string; label: string }[];
   hint?: string;
   required?: boolean;
+  /** Set to false for search filters, where nothing is required and saying so is noise. */
+  markOptional?: boolean;
+  /** The select's empty choice. */
+  emptyLabel?: string;
   autocomplete?: 'name' | 'email' | 'address-level2';
   /** Only for the reference page: show the field in its error state. */
   error?: string;
   accept?: string;
   multiple?: boolean;
 }
-const { id, name, label, type = 'text', options = [], hint, required, autocomplete, error, accept, multiple } = Astro.props;
+const { id, name, label, type = 'text', options = [], hint, required, markOptional = true, emptyLabel = 'Choose one', autocomplete, error, accept, multiple } = Astro.props;
 const describedBy = [hint && `${id}-hint`, `${id}-error`].filter(Boolean).join(' ');
 const shared = { id, name, required, class: 'gp-input', 'aria-describedby': describedBy, 'aria-invalid': error ? ('true' as const) : undefined };
 ---
 
 <div class="form-field">
-  <label class="gp-label" for={id}>{label}{!required && ' (optional)'}</label>
+  <label class="gp-label" for={id}>{label}{!required && markOptional && ' (optional)'}</label>
   {hint && <p class="gp-small" id={`${id}-hint`}>{hint}</p>}
   {type === 'textarea' ? (
     <textarea {...shared} rows="4"></textarea>
   ) : type === 'select' ? (
     <select {...shared}>
-      <option value="">Choose one</option>
+      <option value="">{emptyLabel}</option>
       {options.map((option) => <option value={option.value}>{option.label}</option>)}
     </select>
   ) : (
