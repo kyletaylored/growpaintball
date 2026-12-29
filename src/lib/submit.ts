@@ -103,7 +103,15 @@ export async function submitForm(form: FormName, data: FormData): Promise<Submit
   if (!formsAreOpen) return 'closed';
   data.set('form', form);
   try {
-    const response = await fetch(intakeUrl, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+    const response = await fetch(intakeUrl, {
+      method: 'POST',
+      body: data,
+      headers: { Accept: 'application/json' },
+      // A redirect would drop the fields and could still answer 200.
+      redirect: 'error',
+      // Generous, because six photos can be slow to upload.
+      signal: AbortSignal.timeout(5 * 60 * 1000),
+    });
     return response.ok ? 'sent' : 'failed';
   } catch {
     return 'failed';
