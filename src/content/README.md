@@ -5,5 +5,7 @@ The shape of each type is in `src/lib/content/schemas.ts`, and the build fails i
 
 Forms are defined in `src/lib/submit.ts`, not here.
 
-Every entry except the site settings is a sample or a draft, marked `"preview": true`. Replace them
+The site uses `site_settings/main.json`. `sample-alternate.json` is a sample that nothing reads.
+
+Every entry except `site_settings/main.json` is a sample or a draft, marked `"preview": true`. Replace them
 with approved content before launch. Only `src/lib/content/` reads these files.

@@ -1,0 +1,30 @@
+{
+  "navigation": [
+    {
+      "label": "Home",
+      "path": "/"
+    },
+    {
+      "label": "Play",
+      "path": "/play"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Contact",
+      "path": "/contact"
+    },
+    {
+      "label": "Sponsors",
+      "path": "/sponsors"
+    }
+  ],
+  "contact_email": "hello@example.com",
+  "social_links": [
+    {
+      "label": "Sample social link",
+      "url": "https://example.com/"
+    }
+  ],
+  "preview": true
+}
