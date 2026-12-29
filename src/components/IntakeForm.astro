@@ -40,10 +40,10 @@ const spec = forms[form];
       />
     ),
   )}
-  <p class="gp-small">
-    Read our <a class="text-link" href={withBase('/privacy')}>privacy notice</a> and
-    <a class="text-link" href={withBase('/terms')}>terms</a>.
-  </p>
+  <div class="actions">
+    <a class="text-link" href={withBase('/privacy')}>Privacy notice</a>
+    <a class="text-link" href={withBase('/terms')}>Terms</a>
+  </div>
   <p class="form-status" role="status"></p>
   {/* Enabled by the script, so a browser without it can't put details into the address bar. */}
   <Button type="submit" disabled>{spec.submitLabel}</Button>
