@@ -1,0 +1,110 @@
+---
+import { forms, formsAreOpen, type FormName } from '../lib/submit';
+import { withBase } from '../lib/url';
+import Button from './Button.astro';
+import FormField from './FormField.astro';
+
+interface Props {
+  form: FormName;
+  /** Keeps ids unique on the page. */
+  id: string;
+}
+const { form, id } = Astro.props;
+const spec = forms[form];
+---
+
+<form class="gp-form intake-form" id={`${id}-form`} data-form={form} novalidate>
+  {!formsAreOpen && <p><strong>This form isn’t open yet. You can try it, but nothing will be sent.</strong></p>}
+  <noscript><p><strong>This form needs JavaScript, so it can’t be sent from this browser.</strong></p></noscript>
+  {spec.fields.map((field) =>
+    field.type === 'checkbox' ? (
+      <div class="form-field">
+        <label class="check">
+          <input type="checkbox" id={`${id}-${field.name}`} name={field.name} value="yes" required aria-describedby={`${id}-${field.name}-error`} />
+          <span>{field.label}</span>
+        </label>
+        <p class="gp-error" id={`${id}-${field.name}-error`} hidden></p>
+      </div>
+    ) : (
+      <FormField
+        id={`${id}-${field.name}`}
+        name={field.name}
+        label={field.label}
+        type={field.type}
+        options={'options' in field ? field.options : undefined}
+        hint={'hint' in field ? field.hint : undefined}
+        required={field.required}
+        autocomplete={'autocomplete' in field ? field.autocomplete : undefined}
+        accept={field.type === 'file' ? 'image/*' : undefined}
+        multiple={field.type === 'file'}
+      />
+    ),
+  )}
+  <div class="actions">
+    <a class="text-link" href={withBase('/privacy')}>Privacy notice</a>
+    <a class="text-link" href={withBase('/terms')}>Terms</a>
+  </div>
+  <p class="form-status" role="status"></p>
+  {/* Enabled by the script, so a browser without it can't put details into the address bar. */}
+  <Button type="submit" disabled>{spec.submitLabel}</Button>
+</form>
+
+<script>
+  import { checkForm, forms, formsAreOpen, submitForm, type FormName } from '../lib/submit';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('.intake-form')) {
+    const name = form.dataset.form as FormName;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    button.disabled = false;
+
+    // /contact?topic=field picks the topic.
+    const topic = form.querySelector<HTMLSelectElement>('select[name=topic]');
+    const wanted = new URLSearchParams(location.search).get('topic');
+    if (topic && wanted && [...topic.options].some((o) => o.value === wanted)) topic.value = wanted;
+
+    const showError = (input: HTMLElement, message: string) => {
+      const error = document.getElementById(`${input.id}-error`)!;
+      error.textContent = message;
+      error.hidden = !message;
+      if (message) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    };
+
+    form.addEventListener('input', (event) => {
+      const input = event.target as HTMLElement;
+      if (input.hasAttribute('aria-invalid')) showError(input, '');
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      const data = new FormData(form);
+      const errors = checkForm(name, data);
+      let first: HTMLElement | undefined;
+      for (const field of forms[name].fields) {
+        const input = form.elements.namedItem(field.name) as HTMLElement;
+        showError(input, errors[field.name] ?? '');
+        if (errors[field.name]) first ??= input;
+      }
+      if (first) {
+        status.textContent = 'Some answers need fixing. Nothing has been sent.';
+        first.focus();
+        return;
+      }
+      // aria-disabled, not disabled, so keyboard focus stays on the button.
+      button.setAttribute('aria-disabled', 'true');
+      if (formsAreOpen) status.textContent = 'Sending…';
+      const result = await submitForm(name, data);
+      button.removeAttribute('aria-disabled');
+      if (result === 'sent') {
+        form.reset();
+        status.textContent = forms[name].success;
+      } else if (result === 'failed') {
+        status.textContent = 'We couldn’t confirm that this was received. Please try again later.';
+      } else {
+        status.textContent = 'This form isn’t open yet, so nothing was sent.';
+      }
+    });
+  }
+</script>

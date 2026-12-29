@@ -7,8 +7,10 @@ interface Props {
   presets: number[];
   /** Keeps ids and radio names unique on the page. */
   id: string;
+  /** The section holding the "Tell me when this opens" form. */
+  notifyId?: string;
 }
-const { presets, id } = Astro.props;
+const { presets, id, notifyId } = Astro.props;
 const amounts = [...presets.map((p) => ({ value: String(p), label: formatMoney(p) })), { value: 'other', label: 'Other' }];
 ---
 
@@ -20,6 +22,7 @@ const amounts = [...presets.map((p) => ({ value: String(p), label: formatMoney(p
   </div>
   <p><strong>Support isn’t open yet, so choosing an amount charges nothing.</strong></p>
   <p class="amount-status" role="status"></p>
+  {notifyId && <a class="gp-button gp-cut" href={`#${notifyId}`}>Tell me when this opens</a>}
   <p class="gp-small">Contributions are voluntary and are not tax-deductible.</p>
 </form>
 

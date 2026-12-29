@@ -1,0 +1,42 @@
+{
+  "title": "Support",
+  "search_description": "Help pay for kids’ first games of paintball, and see where the money goes. Support isn’t open yet.",
+  "sections": [
+    {
+      "_key": "hero",
+      "_type": "hero",
+      "heading": "Help a kid play",
+      "body": "Support will help pay for a kid’s first game: field entry, rental gear and paint. It isn’t open yet. Contributions are voluntary and are not tax-deductible.",
+      "actions": []
+    },
+    {
+      "_key": "amount",
+      "_type": "amount_picker",
+      "heading": "Choose an amount",
+      "presets": [
+        5,
+        10,
+        25,
+        50
+      ]
+    },
+    {
+      "_key": "money",
+      "_type": "stats",
+      "heading": "Where the money goes"
+    },
+    {
+      "_key": "merch",
+      "_type": "merch",
+      "heading": "Merch on the way",
+      "intro": "Mockups of things we’d like to make. None are for sale yet."
+    },
+    {
+      "_key": "notify",
+      "_type": "form",
+      "heading": "Tell me when this opens",
+      "form": "interest"
+    }
+  ],
+  "preview": true
+}

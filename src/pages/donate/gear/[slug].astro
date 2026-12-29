@@ -1,0 +1,25 @@
+---
+import Button from '../../../components/Button.astro';
+import GearCard from '../../../components/GearCard.astro';
+import Section from '../../../components/sections/Section.astro';
+import Base from '../../../layouts/Base.astro';
+import { getGearItems, type GearItem } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getGearItems()).map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+interface Props {
+  item: GearItem;
+}
+const { item } = Astro.props;
+---
+
+<Base title={item.title} description={`${item.title}: a preview auction listing for donated paintball gear.`} path={`/donate/gear/${item.slug}`}>
+  <Section>
+    <h1 class="display-lg">{item.title}</h1>
+    <p>Bidding isn’t open yet. Contributions are voluntary and are not tax-deductible.</p>
+    <div class="gear-single"><GearCard item={item} heading="h2" /></div>
+    <Button path="/donate" variant="quiet">Back to Donate gear</Button>
+  </Section>
+</Base>

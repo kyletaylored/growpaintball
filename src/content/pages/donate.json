@@ -1,0 +1,75 @@
+{
+  "title": "Donate gear",
+  "search_description": "Pass on paintball gear you no longer use. See what we accept, how review works and how sales help a kid play.",
+  "sections": [
+    {
+      "_key": "hero",
+      "_type": "hero",
+      "heading": "Pass on your gear",
+      "body": "The mask in your closet could help a kid get a first game. Contributions are voluntary and are not tax-deductible.",
+      "actions": []
+    },
+    {
+      "_key": "how",
+      "_type": "steps",
+      "heading": "How it works",
+      "steps": [
+        {
+          "title": "Show us your gear",
+          "body": "Send a few photos and tell us what works.",
+          "illustration": "send"
+        },
+        {
+          "title": "We review it",
+          "body": "We reply before anything moves. Don’t ship anything until we say so.",
+          "illustration": "review"
+        },
+        {
+          "title": "It helps a kid play",
+          "body": "Approved gear is sold, and the money goes toward kids’ first games.",
+          "illustration": "play"
+        }
+      ]
+    },
+    {
+      "_key": "accept",
+      "_type": "card_grid",
+      "heading": "What we accept",
+      "intro": "Clean, working gear, or gear that needs only a small repair.",
+      "cards": [
+        {
+          "title": "Good to send",
+          "body": "Markers (the tools that shoot paintballs), masks, air tanks, packs, pods and playing clothes."
+        },
+        {
+          "title": "Ask first",
+          "body": "Gear that needs a small repair, and air tanks, which have inspection dates and shipping rules."
+        },
+        {
+          "title": "Please keep",
+          "body": "Old paintballs, cracked masks or lenses, and anything you don’t own."
+        }
+      ]
+    },
+    {
+      "_key": "sales",
+      "_type": "text",
+      "heading": "How sales help",
+      "body": "We plan to sell approved gear by auction. Money from sales will be included in our figures on the Support page.\n\nAuctions aren’t open yet."
+    },
+    {
+      "_key": "offer",
+      "_type": "form",
+      "heading": "Show us your gear",
+      "intro": "Contributions are voluntary and are not tax-deductible.",
+      "form": "donation"
+    },
+    {
+      "_key": "auctions",
+      "_type": "gear_list",
+      "heading": "Auction preview",
+      "intro": "Sample listings that show how auctions will look. Bidding isn’t open."
+    }
+  ],
+  "preview": true
+}

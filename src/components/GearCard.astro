@@ -9,8 +9,10 @@ interface Props {
   item: GearItem;
   /** Set once gear pages exist. */
   path?: string;
+  /** h2 on the item's own page, so heading levels don't skip. */
+  heading?: 'h2' | 'h3';
 }
-const { item, path } = Astro.props;
+const { item, path, heading: Heading = 'h3' } = Astro.props;
 const photo = item.photos[0];
 ---
 
@@ -28,7 +30,7 @@ const photo = item.photos[0];
     )}
   </div>
   {item.preview && <div class="gp-tags"><Tag>Preview</Tag></div>}
-  <h3>{path ? <a href={withBase(path)}>{item.title}</a> : item.title}</h3>
+  <Heading>{path ? <a href={withBase(path)}>{item.title}</a> : item.title}</Heading>
   <p class="gp-small">{item.description}</p>
   <dl class="gp-facts">
     <dt>Condition</dt>
