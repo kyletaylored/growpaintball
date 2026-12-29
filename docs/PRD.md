@@ -2,14 +2,14 @@
 
 Last updated December 29, 2026. Build order: [BUILD_PLAN.md](BUILD_PLAN.md).
 
-GrowPaintball.org gives anyone who wants paintball to grow a direct way to help: try it, support it, donate gear, or find a field worth visiting. The MVP is a five-page static site, due in about two months, with a working gear donation form and an admin review queue behind it.
+GrowPaintball.org gives anyone who wants paintball to grow a direct way to help: try it, support it, donate gear, or find a field worth visiting. The MVP is a five-page static site, due in about two months, with a gear donation form that is ready to connect to a review queue.
 
 Items marked **Proposed** still need agreement.
 
 ## Goals
 
 - **Get new players to try paintball.** Show parents and first-timers what it is and why it’s worth a day out.
-- **Collect usable gear.** Let donors offer gear online, and let admins review each offer before anything ships.
+- **Prepare to collect usable gear.** Build the donation form now, and connect it to an admin review queue later.
 - **Show where support goes.** Report money raised, money spent and kids sponsored in public.
 - **Send people to good fields.** List only fields that have been vetted.
 - **Move to a CMS without a redesign.** Build pages from reusable sections and structured content from the start.
@@ -68,7 +68,7 @@ The Ways to play scene looks like a diorama built from construction paper. Choos
 - **Sample merchandise:** three or four mockups of print-on-demand items, marked “Coming soon”.
 - [OVRLND](https://ovrlnd.com/) is the reference for mixing memberships, one-time packages and merchandise. Its prize-entry mechanic is not in scope.
 
-In the MVP, choosing an amount leads to “Tell me when this opens” and an email field. No payment is taken.
+In the MVP, choosing an amount shows that support isn’t open yet. The “Tell me when this opens” form is ready to connect, like the others. No payment is taken.
 
 ### Donate
 
@@ -100,7 +100,7 @@ Bidding, payment and shipping are a later phase.
 
 ## Gear donation form and review queue
 
-A donor submits a form; an admin decides what happens next. Nothing is accepted or published automatically.
+The MVP builds the form and leaves the connection open. The service that stores submissions and runs the queue is chosen later. Until then, the form checks its fields but says donations aren’t open yet, and sends nothing. The rest of this section describes the connected version.
 
 **The donor provides:** name, email, city and state, item type, brand and model, condition, description, 1–6 photos, and confirmation that they own the gear and are 18 or older. The confirmation screen says not to ship anything yet.
 
@@ -148,11 +148,11 @@ Start on GitHub Pages with Astro, then move the same project to EmDash on Cloudf
 | Hosting | GitHub Pages, published by GitHub Actions | Cloudflare Workers |
 | Pages | Astro static output | Astro server output, as EmDash requires |
 | Content | Files in the repository, checked against a schema | EmDash collections in a D1 database |
-| Forms and queue | A small Cloudflare Worker with D1, private R2 photo storage and Turnstile (**Proposed**) | The same Worker, or an EmDash plugin |
-| Admin sign-in | Cloudflare Access (**Proposed**) | EmDash accounts |
+| Forms | Finished forms with an open connection point; nothing is sent | Connected to a service, to be chosen |
+| Review queue and admin sign-in | Not included | An EmDash plugin or a separate service |
 | Map | MapLibre with OpenFreeMap tiles (**Proposed**) | Unchanged |
 
-**GitHub Pages can’t run the review queue.** It serves static files only, so the form needs a separate service from day one. The proposed Worker is small and stays useful after the move.
+**GitHub Pages can’t receive form submissions.** It serves static files only. All forms go through one shared submit function with a setting for the service address. While that setting is empty, forms show their “not open yet” message. Adding a service later shouldn’t change any page.
 
 **Move to Cloudflare before taking money.** GitHub [doesn’t allow](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) Pages sites that mainly handle commercial transactions, or that handle sensitive ones such as card numbers.
 
@@ -204,8 +204,8 @@ Grow Paintball is not a registered nonprofit. Until that changes:
 | Phase | Includes |
 | --- | --- |
 | 1. Foundation | Design system, logo, repository, content schemas, core components |
-| 2. MVP | Five main pages, Contact, Sponsors, Ways to play scene, field map and search, donation form and review queue, auction and merchandise previews |
-| 3. CMS | Move to EmDash on Cloudflare; Matt can edit content |
+| 2. MVP | Five main pages, Contact, Sponsors, Ways to play scene, field map and search, donation form ready to connect, auction and merchandise previews |
+| 3. CMS and submissions | Move to EmDash on Cloudflare; Matt can edit content; connect forms to the review queue |
 | 4. Money | One-time and monthly payments, live impact reports, print-on-demand store |
 | 5. Auctions | Bidding, payment, shipping and donor updates |
 
@@ -214,8 +214,8 @@ Phase 4 starts once there is a legal entity, a payment account and a check of th
 ### The MVP is done when
 
 - [ ] All five main pages, Contact and Sponsors are live with approved copy
-- [ ] A donor can submit gear with photos from a phone, and an admin can take it from New to Approved or Declined
-- [ ] Donor details and photos can’t be opened without signing in
+- [ ] A donor can fill in the gear form and choose photos on a phone, and is told clearly that donations aren’t open yet
+- [ ] Setting a service address connects the forms without changing any page
 - [ ] The Ways to play scene works by touch, by keyboard and with reduced motion
 - [ ] A visitor can find a field by map, search or filter, and by list alone
 - [ ] Preview items and draft content are clearly marked
@@ -226,7 +226,7 @@ Phase 4 starts once there is a legal entity, a payment account and a check of th
 
 | Question | Who |
 | --- | --- |
-| Is the Cloudflare Worker approach right for the form and queue while the site is on GitHub Pages? | Kyle |
+| Which service will receive forms and run the review queue, and when? | Kyle |
 | Who are the first admins, and which inbox gets notifications? | Matt |
 | Which fields can be listed at launch? | Matt |
 | Is “Give It a Shot” a program name, a tagline or neither? | Matt |

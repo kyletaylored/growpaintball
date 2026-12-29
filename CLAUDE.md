@@ -1,6 +1,6 @@
 # Grow Paintball
 
-Public website for Grow Paintball: five main pages, a field finder, and a gear donation form with a review queue. Static Astro site on GitHub Pages now; EmDash on Cloudflare later.
+Public website for Grow Paintball: five main pages, a field finder, and a gear donation form that will connect to a review queue later. Static Astro site on GitHub Pages now; EmDash on Cloudflare later.
 
 ## Where the answers are
 
@@ -29,6 +29,7 @@ If two files disagree, say so and ask. Don't pick one silently.
 - Don't put text on top of scene images.
 - Pages are lists of reusable sections. Components take content as props and never load it.
 - Build paths from Astro's `base` setting, because the preview site runs under `/growpaintball/`.
+- Don't build a backend. Forms go through `src/lib/submit.ts` and stay unconnected until `PUBLIC_INTAKE_URL` is set.
 - Mark sample content as a preview. Never publish made-up impact figures, fields, sponsors or testimonials.
 - Don't call the organization a charity, nonprofit or foundation.
 - Meet WCAG 2.2 AA. Everything works by keyboard and with reduced motion.

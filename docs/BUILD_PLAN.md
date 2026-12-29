@@ -8,12 +8,12 @@ Each step is one pull request. Requirements come from the [PRD](PRD.md).
 | 2. Content | Schemas, data layer and sample content for every type | 1 |
 | 3. Sections | Reusable sections and components from `design/reference.html` | 1, 2 |
 | 4. Home and Play | Both pages, including the Ways to play stage | 3 |
-| 5. Support, Donate, Sponsors, Contact | Four pages, with forms that check input but don't send yet | 3 |
+| 5. Support, Donate, Sponsors, Contact | Four pages, with finished forms and an open connection point | 3 |
 | 6. Fields | Map, search, filters and field pages | 3 |
-| 7. Intake service | Donation form storage, photo uploads, review queue, contact and interest forms | 2, and Kyle's approval |
-| 8. Launch check | Accessibility, speed, search setup, domain | 4 to 7 |
+| 7. Launch check | Accessibility, speed, search setup, domain | 4 to 6 |
+| Later. Submissions | Service for forms, photo uploads and the review queue | A decision from Kyle |
 
-Steps 4, 5 and 6 can run in parallel sessions after step 3. Step 7 can start after step 2.
+Steps 4, 5 and 6 can run in parallel sessions after step 3.
 
 ## 1. Shell
 
@@ -50,21 +50,22 @@ Steps 4, 5 and 6 can run in parallel sessions after step 3. Step 7 can start aft
 
 - Show the "not tax-deductible" sentence wherever support or gear is requested.
 - Auction and merchandise items are previews with inactive buttons.
-- Until step 7 is live, submit buttons say the form isn't open yet. Never pretend a form was sent.
+- Send every form through one function in `src/lib/submit.ts`. It reads the service address from `PUBLIC_INTAKE_URL`.
+- While that setting is empty, forms check their fields, say they aren't open yet and send nothing. Never pretend a form was sent.
+- Define each form's fields and types beside the function, so a service can be built to match later.
+- Don't add a Cloudflare Worker, form service or any other backend.
+
+**Done when** a test address set in `PUBLIC_INTAKE_URL` receives each form correctly, with no page changes.
 
 ## 6. Fields
 
 - Map on top, search and results below, with pins and cards kept in sync.
 - Load the map code only on this page. The list must work without it.
 
-## 7. Intake service
-
-Needs Kyle's approval of the Cloudflare Worker approach in the PRD.
-
-- Lives in `services/intake/` with its own `package.json`.
-- Agree on the request format in step 2, so the form and the service can be built separately.
-- Test that photos and donor details can't be opened without signing in.
-
-## 8. Launch check
+## 7. Launch check
 
 Work through "The MVP is done when" in the PRD, then connect the domain and allow indexing.
+
+## Later: submissions
+
+Not part of the MVP. When Kyle chooses a service, it must meet the review queue requirements in the PRD, including keeping photos and donor details behind a sign-in.
