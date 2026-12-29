@@ -4,6 +4,7 @@
 // the slug is the file name, and status fields have their own names.
 import type { SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
+import { audienceValues, conditionValues, gearCategoryValues, wayToPlayValues } from '../options';
 
 type ImageHelper = SchemaContext['image'];
 
@@ -12,11 +13,6 @@ const calendarDate = z.iso.date();
 const money = z.number().nonnegative();
 const count = z.number().int().nonnegative();
 const path = z.string().regex(/^\/(?!\/)/, 'Use a site path that starts with one slash, such as "/play".');
-
-export const wayToPlayValues = ['recreational', 'scenario', 'tournament'] as const;
-export const audienceValues = ['newcomers', 'parents', 'donors', 'fields'] as const;
-export const gearCategoryValues = ['mask', 'marker', 'air', 'pack', 'clothing', 'other'] as const;
-export const conditionValues = ['new', 'good', 'worn', 'needs_repair'] as const;
 
 const picture = (image: ImageHelper) => z.strictObject({ src: image(), alt: text });
 const link = z.strictObject({ label: text, path });
@@ -35,6 +31,9 @@ const section = (image: ImageHelper) => {
     z.strictObject({ ...base, _type: z.literal('amount_picker'), ...heading, presets: z.array(z.number().int().positive()).min(2) }),
     z.strictObject({ ...base, _type: z.literal('card_grid'), ...heading, cards: z.array(z.strictObject({ title: text, body: text, link: link.optional() })).min(1) }),
     z.strictObject({ ...base, _type: z.literal('stats'), ...heading }),
+    z.strictObject({ ...base, _type: z.literal('merch'), ...heading }),
+    z.strictObject({ ...base, _type: z.literal('gear_list'), ...heading }),
+    z.strictObject({ ...base, _type: z.literal('form'), ...heading, form: z.enum(['contact', 'donation', 'interest']) }),
     z.strictObject({ ...base, _type: z.literal('logo_strip'), ...heading, link: link.optional() }),
     z.strictObject({ ...base, _type: z.literal('faq'), ...heading, audiences: z.array(z.enum(audienceValues)).optional() }),
     z.strictObject({ ...base, _type: z.literal('cta'), ...heading, actions: z.array(link).min(1).max(2) }),

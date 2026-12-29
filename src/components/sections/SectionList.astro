@@ -1,11 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 // Draws a page's ordered sections. The page loads the data; nothing below this reads content.
-import type { Faq, ImpactReport, Section as PageSection, Sponsor, WayToPlay } from '../../lib/content';
+import type { Faq, GearItem, ImpactReport, MerchItem, Section as PageSection, Sponsor, WayToPlay } from '../../lib/content';
 import { withBase } from '../../lib/url';
 import AmountPicker from '../AmountPicker.astro';
 import Button from '../Button.astro';
 import FaqList from '../FaqList.astro';
+import GearCard from '../GearCard.astro';
+import IntakeForm from '../IntakeForm.astro';
+import MerchCard from '../MerchCard.astro';
 import ImpactStats from '../ImpactStats.astro';
 import PaperScene from '../PaperScene.astro';
 import StepCards from '../StepCards.astro';
@@ -21,8 +24,11 @@ interface Props {
   sponsors?: Sponsor[];
   faqs?: Faq[];
   ways?: WayToPlay[];
+  gear?: GearItem[];
+  merch?: MerchItem[];
 }
-const { sections, draft = false, report, sponsors = [], faqs = [], ways = [] } = Astro.props;
+const { sections, draft = false, report, sponsors = [], faqs = [], ways = [], gear = [], merch = [] } = Astro.props;
+const notifyId = sections.find((s) => s._type === 'form' && s.form === 'interest')?._key;
 // One notice at the top of the page, not one per section.
 const notice = draft ? 'Draft copy, not yet approved' : undefined;
 ---
@@ -81,13 +87,31 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
     case 'amount_picker':
       return (
         <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
-          <AmountPicker presets={section.presets} id={section._key} />
+          <AmountPicker presets={section.presets} id={section._key} notifyId={notifyId} />
         </Section>
       );
     case 'stats':
       return (
         <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
           <ImpactStats report={report} />
+        </Section>
+      );
+    case 'form':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
+          <IntakeForm form={section.form} id={section._key} />
+        </Section>
+      );
+    case 'merch':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
+          <div class="gp-steps">{merch.map((item) => <MerchCard item={item} />)}</div>
+        </Section>
+      );
+    case 'gear_list':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
+          <div class="gp-steps">{gear.map((item) => <GearCard item={item} path={`/donate/gear/${item.slug}`} />)}</div>
         </Section>
       );
     case 'logo_strip':

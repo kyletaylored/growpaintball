@@ -6,6 +6,7 @@ import FaqList from '../components/FaqList.astro';
 import FieldCard from '../components/FieldCard.astro';
 import FormField from '../components/FormField.astro';
 import GearCard from '../components/GearCard.astro';
+import IntakeForm from '../components/IntakeForm.astro';
 import MerchCard from '../components/MerchCard.astro';
 import SectionList from '../components/sections/SectionList.astro';
 import Base from '../layouts/Base.astro';
@@ -57,6 +58,8 @@ const sample = (theme: string): Section[] => [
         </div>
         <h2 class="display-md">Amount picker</h2>
         <AmountPicker presets={[5, 10, 25, 50]} id={`${theme}-amount`} />
+        <h2 class="display-md">Forms</h2>
+        <IntakeForm form="interest" id={`${theme}-interest`} />
         <h2 class="display-md">Form fields</h2>
         <form class="gp-form">
           <FormField id={`${theme}-name`} name="name" label="Brand and model" required />

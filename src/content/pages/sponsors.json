@@ -1,0 +1,65 @@
+{
+  "title": "Sponsors",
+  "search_description": "How companies can help grow paintball with gear, swag, money or prizes.",
+  "sections": [
+    {
+      "_key": "hero",
+      "_type": "hero",
+      "heading": "Sponsor with us",
+      "body": "Companies can help more people get a first game. Contributions are voluntary and are not tax-deductible.",
+      "actions": [
+        {
+          "label": "Talk to us",
+          "path": "/contact?topic=sponsor"
+        }
+      ]
+    },
+    {
+      "_key": "why",
+      "_type": "text",
+      "heading": "Why sponsor",
+      "body": "A kid who has a great first day may play for years, bring friends and one day bring their own kids.\n\nSponsors are companies. People who back a single player are supporters, and they can do that from the Support page once it opens."
+    },
+    {
+      "_key": "ways",
+      "_type": "card_grid",
+      "heading": "Ways to contribute",
+      "cards": [
+        {
+          "title": "Gear",
+          "body": "Masks, markers (the tools that shoot paintballs) and clothing for new players."
+        },
+        {
+          "title": "Swag",
+          "body": "Shirts, patches and stickers that make a first day memorable."
+        },
+        {
+          "title": "Money",
+          "body": "Helps cover field entry, rental gear and paint."
+        },
+        {
+          "title": "Prizes",
+          "body": "Things to give away at events or add to auctions."
+        }
+      ]
+    },
+    {
+      "_key": "current",
+      "_type": "logo_strip",
+      "heading": "Current sponsors",
+      "intro": "We list a company only after it approves."
+    },
+    {
+      "_key": "talk",
+      "_type": "cta",
+      "heading": "Want to help?",
+      "actions": [
+        {
+          "label": "Contact us about sponsoring",
+          "path": "/contact?topic=sponsor"
+        }
+      ]
+    }
+  ],
+  "preview": true
+}

@@ -18,6 +18,9 @@ jobs:
       - uses: actions/checkout@v7
       # Installs dependencies and runs `npm run build`, which type checks first.
       - uses: withastro/action@v6
+        env:
+          # Forms stay closed while this repository variable is empty.
+          PUBLIC_INTAKE_URL: ${{ vars.PUBLIC_INTAKE_URL }}
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

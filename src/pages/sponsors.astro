@@ -1,8 +1,11 @@
 ---
+import SectionList from '../components/sections/SectionList.astro';
 import Base from '../layouts/Base.astro';
-import Placeholder from '../components/Placeholder.astro';
+import { getPage, getSponsors } from '../lib/content';
+
+const [page, sponsors] = await Promise.all([getPage('sponsors'), getSponsors()]);
 ---
 
-<Base title="Sponsors" description="How companies can sponsor Grow Paintball." path="/sponsors">
-  <Placeholder heading="Sponsors" />
+<Base title={page.title} description={page.search_description} path="/sponsors">
+  <SectionList sections={page.sections} draft={page.preview} sponsors={sponsors} />
 </Base>

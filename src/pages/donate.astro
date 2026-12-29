@@ -1,8 +1,11 @@
 ---
+import SectionList from '../components/sections/SectionList.astro';
 import Base from '../layouts/Base.astro';
-import Placeholder from '../components/Placeholder.astro';
+import { getGearItems, getPage } from '../lib/content';
+
+const [page, gear] = await Promise.all([getPage('donate'), getGearItems()]);
 ---
 
-<Base title="Donate gear" description="How to donate used paintball gear to Grow Paintball." path="/donate">
-  <Placeholder heading="Donate gear" />
+<Base title={page.title} description={page.search_description} path="/donate">
+  <SectionList sections={page.sections} draft={page.preview} gear={gear} />
 </Base>

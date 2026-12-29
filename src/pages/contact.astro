@@ -1,8 +1,11 @@
 ---
+import SectionList from '../components/sections/SectionList.astro';
 import Base from '../layouts/Base.astro';
-import Placeholder from '../components/Placeholder.astro';
+import { getPage } from '../lib/content';
+
+const page = await getPage('contact');
 ---
 
-<Base title="Contact" description="How to get in touch with Grow Paintball." path="/contact">
-  <Placeholder heading="Contact" />
+<Base title={page.title} description={page.search_description} path="/contact">
+  <SectionList sections={page.sections} draft={page.preview} />
 </Base>
