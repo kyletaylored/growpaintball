@@ -32,6 +32,8 @@ const section = (image: ImageHelper) => {
     z.strictObject({ ...base, _type: z.literal('card_grid'), ...heading, cards: z.array(z.strictObject({ title: text, body: text, link: link.optional() })).min(1) }),
     z.strictObject({ ...base, _type: z.literal('stats'), ...heading }),
     z.strictObject({ ...base, _type: z.literal('merch'), ...heading }),
+    // `wanted` describes the photo to use; `image` is added once there is one with permission.
+    z.strictObject({ ...base, _type: z.literal('photos'), ...heading, photos: z.array(z.strictObject({ wanted: text, image: picture(image).optional() })).min(1) }),
     z.strictObject({ ...base, _type: z.literal('gear_list'), ...heading }),
     z.strictObject({ ...base, _type: z.literal('form'), ...heading, form: z.enum(['contact', 'donation', 'interest']) }),
     z.strictObject({ ...base, _type: z.literal('logo_strip'), ...heading, link: link.optional() }),
@@ -128,7 +130,9 @@ export const schemas = (image: ImageHelper) => ({
     preview: z.boolean(),
   }),
   site_settings: z.strictObject({
-    navigation: z.array(link).min(1),
+    // At most one item is drawn as the header's button.
+    navigation: z.array(link.extend({ button: z.boolean().optional() })).min(1)
+      .refine((items) => items.filter((i) => i.button).length <= 1, 'Only one navigation item can be the button.'),
     footer: z.array(link).min(1),
     contact_email: z.email().optional(),
     social_links: z.array(z.strictObject({ label: text, url: z.url() })).default([]),

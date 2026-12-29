@@ -11,6 +11,7 @@ import IntakeForm from '../IntakeForm.astro';
 import MerchCard from '../MerchCard.astro';
 import ImpactStats from '../ImpactStats.astro';
 import PaperScene from '../PaperScene.astro';
+import PhotoGrid from '../PhotoGrid.astro';
 import StepCards from '../StepCards.astro';
 import Tag from '../Tag.astro';
 import Hero from './Hero.astro';
@@ -100,6 +101,12 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
       return (
         <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
           <IntakeForm form={section.form} id={section._key} />
+        </Section>
+      );
+    case 'photos':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
+          <PhotoGrid photos={section.photos} />
         </Section>
       );
     case 'merch':

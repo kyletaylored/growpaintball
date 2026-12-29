@@ -61,6 +61,22 @@
       "body": "Paintball gets people outside, on a team and moving. A lot of kids never get a first game, because nobody around them plays or the cost is too high.\n\nWe’d like to change that a little at a time. One person brings a friend, another passes on an old mask, a field opens its gate to beginners. Many hands make light work.\n\nTo be written: who runs Grow Paintball."
     },
     {
+      "_key": "photos",
+      "_type": "photos",
+      "heading": "Play days",
+      "photos": [
+        {
+          "wanted": "Kids in masks in the middle of a game"
+        },
+        {
+          "wanted": "A referee giving the first safety talk"
+        },
+        {
+          "wanted": "Friends relaxing together after playing"
+        }
+      ]
+    },
+    {
       "_key": "sponsors",
       "_type": "logo_strip",
       "heading": "Companies pitching in",

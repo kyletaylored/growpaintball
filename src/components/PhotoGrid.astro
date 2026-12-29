@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import type { Section } from '../lib/content';
+import Tag from './Tag.astro';
+
+interface Props {
+  photos: Extract<Section, { _type: 'photos' }>['photos'];
+}
+const { photos } = Astro.props;
+---
+
+<ul class="photo-grid">
+  {photos.map((photo) => (
+    <li>
+      {photo.image ? (
+        <Image src={photo.image.src} alt={photo.image.alt} widths={[320, 640, 960]} sizes="(max-width: 639px) 100vw, 340px" />
+      ) : (
+        <div class="photo-slot">
+          <Tag>Photo to come</Tag>
+          <p>{photo.wanted}</p>
+        </div>
+      )}
+    </li>
+  ))}
+</ul>
