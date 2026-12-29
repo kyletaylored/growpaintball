@@ -13,7 +13,8 @@ The preview is still `noindex`.
 - [ ] Which gear and merch ideas appear as previews (Matt)
 
 ### Content
-- [ ] Approve or rewrite all copy, then set `preview: false` on each page and FAQ
+- [ ] Approve or rewrite all copy, then set `preview: false` on each page, FAQ and way to play
+- [ ] Confirm the impact report (real figures, or zero with "First report coming soon" and no "placeholder" note), then set `preview: false`
 - [ ] Write who runs Grow Paintball (Home, "Why we’re doing this")
 - [ ] Write the Privacy and Terms pages. Privacy must cover the forms and the map tile host
 - [ ] Replace sample fields, sponsors, gear and merch, or remove them
@@ -23,10 +24,15 @@ The preview is still `noindex`.
 - [ ] Approve the field standard
 
 ### Technical
-- [ ] Set the `PUBLIC_INTAKE_URL` repository variable. The service must accept a multipart POST, allow the site's origin, check every field again and limit spam
+- [ ] Set the `PUBLIC_INTAKE_URL` repository variable, then rebuild. The service must:
+  - accept a multipart POST from the site's origin and answer 2xx directly, without a redirect
+  - check every field, file type and file size again, and limit spam
+  - remove location data from donor photos, and keep donor details and photos private
+  - email the admins and the donor (see the gear form section of `PRD.md`)
 - [ ] Test on a real phone, in Safari and Firefox, and with a screen reader
 - [ ] A logo and favicon
-- [ ] Connect the domain: change `SITE_URL` in `astro.config.mjs` and turn on "Enforce HTTPS"
+- [ ] Accept one share image per section, or ask for one per page as `PRD.md` says
+- [ ] Connect the domain: set it in the repository's Pages settings and point DNS at GitHub, then change `SITE_URL` in `astro.config.mjs` and turn on "Enforce HTTPS"
 - [ ] Remove `noindex` in `src/layouts/Base.astro`, add `robots.txt` and submit the sitemap
 
 ## Decisions made while building
