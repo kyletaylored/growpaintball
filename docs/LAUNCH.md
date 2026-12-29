@@ -41,7 +41,7 @@ Each is also in its pull request.
 
 | Area | Decision |
 | --- | --- |
-| Content | Site settings has one entry, not two. `status` is named `listing_status`, `gear_status` or `availability` because EmDash reserves `status`. Descriptions are plain text. |
+| Content | Site settings is read from `main.json`; a second, unused sample entry meets the two-sample rule and can be deleted at launch. `status` is named `listing_status`, `gear_status` or `availability` because EmDash reserves `status`. Descriptions are plain text. |
 | Sections | Added `text`, `photos`, `merch`, `gear_list`, `form`, `field_finder`, `paper_scene` and `amount_picker` to the planned types. |
 | Draft marking | One "Draft copy" tag at the top of each page, plus tags on sample entries. |
 | Navigation | "Donate gear" is the button and sits last, after Fields. The build plan lists Donate before Fields. |
