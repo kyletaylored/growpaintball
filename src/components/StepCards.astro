@@ -1,0 +1,18 @@
+---
+import StepArt from './StepArt.astro';
+
+interface Props {
+  steps: { title: string; body: string; illustration?: 'send' | 'review' | 'play' }[];
+}
+const { steps } = Astro.props;
+---
+
+<ol class="gp-steps">
+  {steps.map((step, i) => (
+    <li class="gp-card gp-cut">
+      {step.illustration && <StepArt name={step.illustration} />}
+      <h3>{i + 1}. {step.title}</h3>
+      <p>{step.body}</p>
+    </li>
+  ))}
+</ol>

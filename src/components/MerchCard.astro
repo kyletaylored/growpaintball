@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import type { MerchItem } from '../lib/content';
+import { formatMoney } from '../lib/format';
+import Tag from './Tag.astro';
+
+interface Props {
+  item: MerchItem;
+}
+const { item } = Astro.props;
+---
+
+<article class="gp-card gp-cut">
+  {item.image && (
+    <div class="gp-well merch-art">
+      <Image src={item.image.src} alt={item.image.alt} widths={[240, 480]} sizes="240px" />
+    </div>
+  )}
+  <div class="gp-tags">
+    {item.preview && <Tag>Sample</Tag>}
+    {item.availability === 'coming_soon' && <Tag plain>Coming soon</Tag>}
+  </div>
+  <h3>{item.name}</h3>
+  {item.price !== undefined && <p>{formatMoney(item.price)}</p>}
+</article>

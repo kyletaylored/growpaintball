@@ -33,7 +33,7 @@ const fullTitle = path === '/' ? title : `${title} | Grow Paintball`;
   <body class="gp">
     <a class="skip-link" href="#main">Skip to main content</a>
     <Header links={settings.navigation} current={path} />
-    <main id="main" class="site-main wrap" tabindex="-1">
+    <main id="main" class="site-main" tabindex="-1">
       <slot />
     </main>
     <Footer links={settings.footer} current={path} />

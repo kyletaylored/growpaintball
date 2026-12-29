@@ -1,0 +1,71 @@
+---
+// Every component in all three themes. Only built in development, or with DEV_PAGES=1.
+import AmountPicker from '../components/AmountPicker.astro';
+import Button from '../components/Button.astro';
+import FaqList from '../components/FaqList.astro';
+import FieldCard from '../components/FieldCard.astro';
+import FormField from '../components/FormField.astro';
+import GearCard from '../components/GearCard.astro';
+import MerchCard from '../components/MerchCard.astro';
+import SectionList from '../components/sections/SectionList.astro';
+import Base from '../layouts/Base.astro';
+import { getFaqs, getFields, getGearItems, getLatestImpactReport, getMerchItems, getSponsors, getWaysToPlay, type Section } from '../lib/content';
+
+const [fields, gear, merch, sponsors, faqs, ways, report] = await Promise.all([
+  getFields(), getGearItems(), getMerchItems(), getSponsors(), getFaqs(), getWaysToPlay(), getLatestImpactReport(),
+]);
+const themes = ['recreational', 'scenario', 'tournament'] as const;
+const link = { label: 'Play', path: '/play' };
+const sample = (theme: string): Section[] => [
+  { _key: `${theme}-choose`, _type: 'action_chooser', heading: 'Action chooser', choices: [{ ...link, body: 'A choice.' }, { label: 'Donate', path: '/donate', body: 'Another choice.' }] },
+  { _key: `${theme}-steps`, _type: 'steps', heading: 'Steps', steps: [{ title: 'Show us', body: 'Send photos.', illustration: 'send' }, { title: 'We review', body: 'We reply.', illustration: 'review' }, { title: 'A kid plays', body: 'Gear is sold.', illustration: 'play' }] },
+  { _key: `${theme}-cards`, _type: 'card_grid', heading: 'Card grid', cards: [{ title: 'A card', body: 'With a link.', link }, { title: 'Another', body: 'Without one.' }] },
+  { _key: `${theme}-text`, _type: 'text', heading: 'Text', body: 'One paragraph.\n\nAnother paragraph.' },
+  { _key: `${theme}-stats`, _type: 'stats', heading: 'Stats' },
+  { _key: `${theme}-logos`, _type: 'logo_strip', heading: 'Logo strip', link: { label: 'About sponsoring', path: '/sponsors' } },
+  { _key: `${theme}-faq`, _type: 'faq', heading: 'FAQ' },
+  { _key: `${theme}-cta`, _type: 'cta', heading: 'Call to action', actions: [link, { label: 'Fields', path: '/fields' }] },
+];
+---
+
+<Base title="Components" description="Every component in all three themes.">
+  <div class="band"><div class="wrap band__inner">
+    <h1 class="display-lg">Components</h1>
+  </div></div>
+  <SectionList sections={[{ _key: 'scene', _type: 'paper_scene', heading: 'Paper scene' }]} ways={ways} />
+  {themes.map((theme) => (
+    <div class="gp" data-theme={theme}>
+      <SectionList
+        sections={[{ _key: `${theme}-hero`, _type: 'hero', heading: `${theme[0]!.toUpperCase()}${theme.slice(1)} theme`, body: 'Hero section.', actions: [link, { label: 'Donate', path: '/donate' }] }, ...sample(theme)]}
+        draft
+        report={report}
+        sponsors={sponsors}
+        faqs={faqs}
+      />
+      <div class="band"><div class="wrap band__inner">
+        <h2 class="display-md">Buttons and cards</h2>
+        <div class="actions">
+          <Button>Primary</Button>
+          <Button variant="sun">Sun</Button>
+          <Button variant="quiet">Quiet</Button>
+          <Button disabled>Bidding opens later</Button>
+        </div>
+        <div class="gp-steps">
+          {fields.slice(0, 2).map((field) => <FieldCard field={field} />)}
+          {gear.slice(0, 1).map((item) => <GearCard item={item} />)}
+          {merch.slice(0, 1).map((item) => <MerchCard item={item} />)}
+        </div>
+        <h2 class="display-md">Amount picker</h2>
+        <AmountPicker presets={[5, 10, 25, 50]} id={`${theme}-amount`} />
+        <h2 class="display-md">Form fields</h2>
+        <form class="gp-form">
+          <FormField id={`${theme}-name`} name="name" label="Brand and model" required />
+          <FormField id={`${theme}-condition`} name="condition" label="Condition" type="select" options={[{ value: 'good', label: 'Good' }]} />
+          <FormField id={`${theme}-email`} name="email" label="Email" type="email" error="Add the rest of your email address, such as sam@example.com." />
+          <FormField id={`${theme}-about`} name="about" label="Description" type="textarea" hint="Tell us what works." />
+        </form>
+        <FaqList items={[{ question: 'A single question?', answer: 'Its answer.' }]} />
+      </div></div>
+    </div>
+  ))}
+</Base>

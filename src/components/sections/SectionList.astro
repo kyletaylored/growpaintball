@@ -1,0 +1,123 @@
+---
+// Draws a page's ordered sections. The page loads the data; nothing below this reads content.
+import type { Faq, ImpactReport, Section as PageSection, Sponsor, WayToPlay } from '../../lib/content';
+import { withBase } from '../../lib/url';
+import AmountPicker from '../AmountPicker.astro';
+import Button from '../Button.astro';
+import FaqList from '../FaqList.astro';
+import ImpactStats from '../ImpactStats.astro';
+import PaperScene from '../PaperScene.astro';
+import StepCards from '../StepCards.astro';
+import Tag from '../Tag.astro';
+import Hero from './Hero.astro';
+import Section from './Section.astro';
+
+interface Props {
+  sections: PageSection[];
+  /** True while the page's words are still drafts. */
+  draft?: boolean;
+  report?: ImpactReport;
+  sponsors?: Sponsor[];
+  faqs?: Faq[];
+  ways?: WayToPlay[];
+}
+const { sections, draft = false, report, sponsors = [], faqs = [], ways = [] } = Astro.props;
+const label = draft ? 'Draft copy' : undefined;
+---
+
+{sections.map((section) => {
+  switch (section._type) {
+    case 'hero':
+      return <Hero section={section} draft={label} />;
+    case 'action_chooser':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
+          <ul class="gp-steps">
+            {section.choices.map((choice) => (
+              <li class="gp-card gp-cut">
+                <h3>{choice.label}</h3>
+                <p>{choice.body}</p>
+                <Button path={choice.path}>Go to {choice.label}</Button>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      );
+    case 'steps':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
+          <StepCards steps={section.steps} />
+        </Section>
+      );
+    case 'card_grid':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
+          <ul class="gp-steps">
+            {section.cards.map((card) => (
+              <li class="gp-card gp-cut">
+                <h3>{card.title}</h3>
+                <p>{card.body}</p>
+                {card.link && <Button path={card.link.path}>{card.link.label}</Button>}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      );
+    case 'text':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
+          {section.body.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+        </Section>
+      );
+    case 'paper_scene':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key}>
+          <PaperScene ways={ways} />
+        </Section>
+      );
+    case 'amount_picker':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
+          <AmountPicker presets={section.presets} id={section._key} />
+        </Section>
+      );
+    case 'stats':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
+          <ImpactStats report={report} />
+        </Section>
+      );
+    case 'logo_strip':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
+          <ul class="logo-strip">
+            {sponsors.map((sponsor) => (
+              <li>
+                <span class="logo-strip__name">{sponsor.name}</span>
+                {sponsor.preview && <Tag>Sample</Tag>}
+              </li>
+            ))}
+          </ul>
+          {section.link && <p><a class="text-link" href={withBase(section.link.path)}>{section.link.label}</a></p>}
+        </Section>
+      );
+    case 'faq': {
+      const shown = faqs.filter((f) => !section.audiences || section.audiences.includes(f.audience));
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} draft={label ?? (shown.some((f) => f.preview) ? 'Draft answers' : undefined)}>
+          <FaqList items={shown} />
+        </Section>
+      );
+    }
+    case 'cta':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} draft={label}>
+          <div class="actions">
+            {section.actions.map((action, i) => (
+              <Button path={action.path} variant={i === 0 ? 'primary' : 'quiet'}>{action.label}</Button>
+            ))}
+          </div>
+        </Section>
+      );
+  }
+})}

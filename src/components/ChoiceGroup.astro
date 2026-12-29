@@ -1,0 +1,23 @@
+---
+// Radio buttons or checkboxes drawn as paper choices.
+interface Props {
+  legend: string;
+  name: string;
+  options: { value: string; label: string }[];
+  type?: 'radio' | 'checkbox';
+  checked?: string;
+}
+const { legend, name, options, type = 'radio', checked } = Astro.props;
+---
+
+<fieldset>
+  <legend class="gp-label">{legend}</legend>
+  <div class="gp-choices">
+    {options.map((option) => (
+      <label class="gp-choice">
+        <input type={type} name={name} value={option.value} checked={option.value === checked} />
+        <span>{option.label}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>

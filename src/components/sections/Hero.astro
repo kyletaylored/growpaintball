@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import type { Section } from '../../lib/content';
+import Button from '../Button.astro';
+import Tag from '../Tag.astro';
+
+interface Props {
+  section: Extract<Section, { _type: 'hero' }>;
+  draft?: string;
+}
+const { section, draft } = Astro.props;
+---
+
+<section class="band">
+  <div class:list={['wrap', 'hero', { 'hero--split': section.image }]}>
+    <div class="band__inner">
+      {draft && <p><Tag>{draft}</Tag></p>}
+      <h1 class="display-xl">{section.heading}</h1>
+      <p class="body-lg">{section.body}</p>
+      {section.actions.length > 0 && (
+        <div class="actions">
+          {section.actions.map((action, i) => (
+            <Button path={action.path} variant={i === 0 ? 'primary' : 'sun'}>{action.label}</Button>
+          ))}
+        </div>
+      )}
+    </div>
+    {section.image && (
+      <Image
+        class="hero__art"
+        src={section.image.src}
+        alt={section.image.alt}
+        widths={[480, 800, 1200, 1600]}
+        sizes="(max-width: 899px) 100vw, 560px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    )}
+  </div>
+</section>

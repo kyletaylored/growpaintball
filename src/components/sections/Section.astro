@@ -1,0 +1,21 @@
+---
+import Tag from '../Tag.astro';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  id?: string;
+  /** Shows that the words or entries here aren't approved yet. */
+  draft?: string;
+}
+const { heading, intro, id, draft } = Astro.props;
+---
+
+<section class="band" id={id}>
+  <div class="wrap band__inner">
+    {draft && <p><Tag>{draft}</Tag></p>}
+    {heading && <h2 class="display-md">{heading}</h2>}
+    {intro && <p class="body-lg">{intro}</p>}
+    <slot />
+  </div>
+</section>

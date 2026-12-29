@@ -1,0 +1,29 @@
+---
+import type { Field } from '../lib/content';
+import { sentenceCase } from '../lib/format';
+import Button from './Button.astro';
+import Tag from './Tag.astro';
+
+interface Props {
+  field: Field;
+  /** Set once field pages exist. */
+  path?: string;
+}
+const { field, path } = Astro.props;
+---
+
+<article class="gp-card gp-cut" data-field={field.slug}>
+  {field.preview && <div class="gp-tags"><Tag>Sample field</Tag></div>}
+  <h3>{field.name}</h3>
+  <p>{field.summary}</p>
+  <dl class="gp-facts">
+    <dt>Where</dt>
+    <dd>{field.city}, {field.state}</dd>
+    <dt>Ages</dt>
+    <dd>{field.minimum_age} and up</dd>
+    <dt>Rentals</dt>
+    <dd>{field.rentals ? 'Included or available' : 'Bring your own'}</dd>
+  </dl>
+  <div class="gp-tags">{field.ways_to_play.map((way) => <Tag plain>{sentenceCase(way)}</Tag>)}</div>
+  {path && <Button path={path}>See this field</Button>}
+</article>

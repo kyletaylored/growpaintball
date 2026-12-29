@@ -1,0 +1,37 @@
+---
+import { formatMoney } from '../lib/format';
+import ChoiceGroup from './ChoiceGroup.astro';
+import FormField from './FormField.astro';
+
+interface Props {
+  presets: number[];
+  /** Keeps ids and radio names unique on the page. */
+  id: string;
+}
+const { presets, id } = Astro.props;
+const amounts = [...presets.map((p) => ({ value: String(p), label: formatMoney(p) })), { value: 'other', label: 'Other' }];
+---
+
+<form class="gp-form amount-picker" novalidate>
+  <ChoiceGroup legend="How often?" name={`${id}-frequency`} options={[{ value: 'monthly', label: 'Monthly' }, { value: 'once', label: 'One time' }]} checked="monthly" />
+  <ChoiceGroup legend="How much?" name={`${id}-amount`} options={amounts} checked={amounts[0]?.value} />
+  <div class="amount-other" hidden>
+    <FormField id={`${id}-other`} name={`${id}-other`} label="Other amount in dollars" type="number" />
+  </div>
+  <p class="amount-status" role="status"></p>
+  <p class="gp-small">Contributions are voluntary and are not tax-deductible.</p>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('.amount-picker')) {
+    const other = form.querySelector<HTMLElement>('.amount-other');
+    const status = form.querySelector<HTMLElement>('.amount-status');
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('change', (event) => {
+      const input = event.target as HTMLInputElement;
+      if (!input.name.endsWith('-amount')) return;
+      if (other) other.hidden = input.value !== 'other';
+      if (status) status.textContent = 'Support isn’t open yet, so nothing has been charged.';
+    });
+  }
+</script>

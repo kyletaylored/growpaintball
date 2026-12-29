@@ -1,0 +1,38 @@
+---
+import type { ImpactReport } from '../lib/content';
+import { formatDate, formatMoney } from '../lib/format';
+import Tag from './Tag.astro';
+
+interface Props {
+  report?: ImpactReport;
+}
+const { report } = Astro.props;
+const spent = report?.money_spent.reduce((sum, row) => sum + row.amount, 0) ?? 0;
+---
+
+{report ? (
+  <>
+    {report.preview && <p><Tag>Preview</Tag></p>}
+    <div class="gp-stats">
+      <p class="gp-stat"><b>{report.kids_sponsored}</b>kids sponsored</p>
+      <p class="gp-stat"><b>{formatMoney(report.money_raised)}</b>raised</p>
+      <p class="gp-stat"><b>{formatMoney(spent)}</b>spent</p>
+      <p class="gp-stat"><b>{report.gear_sold}</b>gear items sold</p>
+    </div>
+    {report.money_spent.length > 0 && (
+      <dl class="gp-facts">
+        {report.money_spent.map((row) => (
+          <>
+            <dt>{row.category}</dt>
+            <dd>{formatMoney(row.amount)}</dd>
+          </>
+        ))}
+      </dl>
+    )}
+    <p class="gp-small">
+      {report.notes} Period: {report.period}. Last updated {formatDate(report.date_updated)}.
+    </p>
+  </>
+) : (
+  <p>First report coming soon.</p>
+)}

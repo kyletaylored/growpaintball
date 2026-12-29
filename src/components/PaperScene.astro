@@ -1,0 +1,117 @@
+---
+import { getImage } from 'astro:assets';
+import type { WayToPlay } from '../lib/content';
+import Tag from './Tag.astro';
+
+interface Props {
+  ways: WayToPlay[];
+}
+const { ways } = Astro.props;
+const sizes = '(max-width: 1080px) 100vw, 1048px';
+
+const scenes = await Promise.all(
+  ways.map(async (way) => {
+    const layer = way.scene_layers[0]!;
+    const image = await getImage({ src: layer.src, widths: [480, 800, 1200, 1600], format: 'webp' });
+    return { way, alt: layer.alt, focus: layer.focus_y ?? 50, image };
+  }),
+);
+---
+
+{/* One per page: its choices are also the page's #recreational, #scenario and #tournament links. */}
+<div class="gp paper-scene" data-theme={ways[0]?.theme}>
+  <div class="gp-scene">
+    {scenes.map(({ way, alt, focus, image }, i) => (
+      <img
+        data-scene={way.slug}
+        alt={alt}
+        src={i === 0 ? image.src : undefined}
+        srcset={i === 0 ? image.srcSet.attribute : undefined}
+        data-src={i === 0 ? undefined : image.src}
+        data-srcset={i === 0 ? undefined : image.srcSet.attribute}
+        sizes={sizes}
+        width={image.attributes.width}
+        height={image.attributes.height}
+        style={`object-position: 50% ${focus}%`}
+        hidden={i !== 0}
+      />
+    ))}
+  </div>
+  <div class="gp-scene-copy">
+    <fieldset class="scene-controls" hidden>
+      <legend class="gp-label">Choose a way to play</legend>
+      <div class="gp-choices">
+        {ways.map((way, i) => (
+          <label class="gp-choice">
+            <input type="radio" name="way" value={way.slug} data-theme-name={way.theme} checked={i === 0} />
+            <span>{way.name}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    {ways.map((way) => (
+      <div class="scene-text" id={way.slug}>
+        {way.preview && <p><Tag>Draft copy</Tag></p>}
+        <h3>{way.name}</h3>
+        <p>{way.summary}</p>
+        <p><strong>What to expect:</strong> {way.what_to_expect}</p>
+        <p class="gp-small">Good for: {way.good_for}</p>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.paper-scene');
+
+  if (root) {
+    const controls = root.querySelector<HTMLElement>('.scene-controls')!;
+    const radios = [...controls.querySelectorAll<HTMLInputElement>('input')];
+    const images = [...root.querySelectorAll<HTMLImageElement>('[data-scene]')];
+    const texts = [...root.querySelectorAll<HTMLElement>('.scene-text')];
+
+    const load = (img: HTMLImageElement) => {
+      if (img.dataset.srcset && !img.srcset) {
+        img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src!;
+      }
+    };
+
+    const show = (slug: string, animate: boolean) => {
+      const radio = radios.find((r) => r.value === slug);
+      if (!radio) return false;
+      radio.checked = true;
+      root.dataset.theme = radio.dataset.themeName;
+      for (const img of images) {
+        const on = img.dataset.scene === slug;
+        if (on) load(img);
+        img.hidden = !on;
+        img.classList.toggle('is-entering', on && animate);
+      }
+      for (const text of texts) text.hidden = text.id !== slug;
+      return true;
+    };
+
+    // Without this script, the first scene and all three descriptions stay visible.
+    controls.hidden = false;
+    const fromHash = () => {
+      if (show(location.hash.slice(1), true)) root.scrollIntoView({ block: 'start' });
+    };
+    show(radios[0]!.value, false);
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    controls.addEventListener('change', (event) => {
+      const { value } = event.target as HTMLInputElement;
+      show(value, true);
+      history.replaceState(null, '', `#${value}`);
+    });
+
+    const near = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        images.forEach(load);
+        near.disconnect();
+      }
+    }, { rootMargin: '200px' });
+    near.observe(root);
+  }
+</script>
