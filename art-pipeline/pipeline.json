@@ -1,0 +1,128 @@
+{
+  "project": "Grow Paintball",
+  "engine": "other",
+  "default_tier": "draft",
+  "fixed_seeds": true,
+  "concept": {
+    "style": "Handmade miniature stage built from matte construction paper, photographed straight on: scenes are layered sheets of solid-colored paper, single objects are simple rolled, folded and stacked paper models, crisp slightly uneven scissor-cut edges, short soft shadows, subtle paper grain, even soft daylight from the upper left, bold simple playful silhouettes",
+    "style_lock": "Avoid: text, letters, numbers, logos, watermarks, people, animals, realistic weapons, military symbols, camouflage, blood, gradients printed on the paper, drawn outlines, glossy plastic, 3D cartoon rendering, torn fuzzy edges, clutter.",
+    "aspect_ratio": "16:9",
+    "image_size": "2K",
+    "models": {
+      "default": "gemini-3.1-flash-image-preview",
+      "draft": "gemini-3.1-flash-image-preview",
+      "standard": "gemini-3.1-flash-image-preview",
+      "hero": "gemini-3-pro-image-preview"
+    },
+    "templates": {
+      "default": "Model sheet for a 3D game asset: {name}. {description}. {style}. Main colors: {palette}. Front view, three-quarter view and back view of the same object at the same scale, plain light gray background, small unlabeled color swatch strip on the side.",
+      "character": "Character model sheet for a 3D game: {name}. {description}. {style}. Main colors: {palette}. Front view, three-quarter view and back view of the same character at the same scale, neutral A-pose, full body with feet visible, plain light gray background, small unlabeled color swatch strip on the side.",
+      "creature": "Creature model sheet for a 3D game: {name}. {description}. {style}. Main colors: {palette}. Front view, side view and three-quarter view at the same scale, neutral standing pose, whole body visible, plain light gray background, small unlabeled color swatch strip on the side.",
+      "prop": "Prop model sheet for a 3D game: {name}. {description}. {style}. Main colors: {palette}. Front view, three-quarter view and top view, plain light gray background, small unlabeled color swatch strip on the side.",
+      "weapon": "Weapon model sheet for a 3D game: {name}. {description}. {style}. Main colors: {palette}. Side view and three-quarter view laid flat against a plain light gray background, small unlabeled color swatch strip on the side."
+    }
+  },
+  "prep": {
+    "image_model": null,
+    "t_pose_for_rigged": true,
+    "params": {},
+    "prompts": {
+      "default": "Use only the front view of the {name} from image[1]. One single object, centered, whole object visible with a small margin, three-quarter front angle, plain light gray background, no text, no labels, no color swatches, no other views. Keep the exact shapes, colors and style.",
+      "character": "Use only the front view of the character from image[1]. One single full-body character, front view, centered, arms out to the sides, legs slightly apart, feet visible, hands empty with nothing held, plain light gray background, no text, no labels, no color swatches, no other views. Keep the exact proportions, colors and style.",
+      "creature": "Use only the creature from image[1]. One single creature, three-quarter front view, centered, whole body visible, legs and wings clearly separated from the body, plain light gray background, no text, no labels, no color swatches, no other views. Keep the exact proportions, colors and style.",
+      "boss": "Use only the {name} from image[1]. One single creature, three-quarter front view, centered, whole body visible with a small margin, standing pose, wings spread and clearly separated from the body, tail visible, plain light gray background, no text, no labels, no color swatches, no other views. Keep the exact proportions, colors and style."
+    }
+  },
+  "tiers": {
+    "draft": {
+      "model": "tripo-v3.1",
+      "input": "single",
+      "params": {
+        "texture_quality": "standard"
+      },
+      "note": "cheapest usable model: horde enemies, background props"
+    },
+    "standard": {
+      "model": "tripo-v3.1",
+      "input": "single",
+      "params": {
+        "texture_quality": "detailed",
+        "smart_low_poly": true
+      },
+      "note": "most assets: cleaner low-poly mesh and sharper textures"
+    },
+    "hero": {
+      "model": "tripo-p2",
+      "input": "multiview",
+      "params": {
+        "texture_quality": "detailed"
+      },
+      "note": "player characters and bosses: 4-view input, editable topology"
+    }
+  },
+  "face_limits": {
+    "character": 10000,
+    "creature": 12000,
+    "boss": 20000,
+    "prop": 3000,
+    "weapon": 2000,
+    "environment": 15000
+  },
+  "rig": {
+    "spec": "tripo",
+    "out_format": "glb",
+    "animate_in_place": true,
+    "default_animations": {
+      "auto": [
+        "preset:idle",
+        "preset:walk"
+      ],
+      "biped": [
+        "preset:idle",
+        "preset:walk"
+      ],
+      "quadruped": [
+        "preset:quadruped:walk"
+      ],
+      "hexapod": [
+        "preset:hexapod:walk"
+      ],
+      "octopod": [
+        "preset:octopod:walk"
+      ],
+      "serpentine": [
+        "preset:serpentine:march"
+      ],
+      "aquatic": [
+        "preset:aquatic:march"
+      ],
+      "avian": [],
+      "others": []
+    }
+  },
+  "blender": {
+    "path": null
+  },
+  "export": {
+    "format": "glb",
+    "dir": "assets/models",
+    "subdirs": {
+      "character": "characters",
+      "creature": "characters",
+      "boss": "characters",
+      "prop": "props",
+      "weapon": "weapons",
+      "environment": "environment"
+    },
+    "convert": {},
+    "optimize": {
+      "geometry": "meshopt",
+      "textures": "webp",
+      "texture_size": 1024,
+      "lods": [],
+      "max_kb": {
+        "default": 1500
+      }
+    }
+  }
+}

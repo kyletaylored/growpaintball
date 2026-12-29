@@ -1,0 +1,10 @@
+# Tripo working folders are large and reproducible from task ids; keep the approved files.
+assets/*/prep/
+assets/*/model/
+assets/*/rig/
+assets/*/anim/
+assets/*/export/
+review/
+# Superseded takes stay local
+assets/*/concept-*.png
+assets/*/board-v*.png
