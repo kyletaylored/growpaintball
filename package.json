@@ -1,0 +1,13 @@
+{
+  "name": "growpaintball",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "art": "node scripts/export-art.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

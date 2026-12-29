@@ -1,2 +1,6 @@
 .env
 .claude/worktrees/
+
+node_modules/
+dist/
+.astro/
