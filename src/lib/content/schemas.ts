@@ -94,6 +94,7 @@ export const schemas = (image: ImageHelper) => ({
   }).refine((s) => s.preview || s.approval_date, { message: 'A real sponsor needs an approval_date.', path: ['approval_date'] }),
   impact_reports: z.strictObject({
     period: text,
+    period_end: calendarDate,
     money_raised: money,
     money_spent: z.array(z.strictObject({ category: text, amount: money })).default([]),
     kids_sponsored: count,
