@@ -95,12 +95,13 @@
       },
       "stages": {
         "concept": {
-          "status": "done",
+          "status": "approved",
           "image": "art-pipeline/assets/scene_castle/concept.png",
           "model": "gemini-3-pro-image-preview",
           "prompt": "A paper castle in purple and plum at sunset in front of dark ridges, with a pennant flag and wooden crates. Colors: purple #4B356F, plum #8B4F7D, orange #FF8A5C, rust #C2603F. The sky is separate flat bands of paper. A single full-bleed scene that fills the whole frame, no border, frame or panels. Matte solid-colored paper only, no wood grain, even soft light with no flare. Style: Handmade miniature stage built from matte construction paper, photographed straight on: scenes are layered sheets of solid-colored paper, single objects are simple rolled, folded and stacked paper models, crisp slightly uneven scissor-cut edges, short soft shadows, subtle paper grain, even soft daylight from the upper left, bold simple playful silhouettes.. Avoid: text, letters, numbers, logos, watermarks, people, animals, realistic weapons, military symbols, camouflage, blood, gradients printed on the paper, drawn outlines, glossy plastic, 3D cartoon rendering, torn fuzzy edges, clutter.",
           "error": null,
-          "updated": "2026-12-29T14:19:42"
+          "updated": "2026-12-29T14:19:42",
+          "reviewed": "2026-12-29T14:22:56"
         }
       }
     },
@@ -122,12 +123,13 @@
       },
       "stages": {
         "concept": {
-          "status": "done",
+          "status": "approved",
           "image": "art-pipeline/assets/scene_turf/concept.png",
           "model": "gemini-3-pro-image-preview",
           "prompt": "A bright turf field with exactly mirrored inflatable bunkers (cones, cylinders and low beams) in front of stadium stands and string pennants. Colors: blue #3F7FDC, pale blue #CFE6FF, pink #F0476F, yellow #FFD23C. A single full-bleed scene that fills the whole frame, no border, frame or panels. Matte solid-colored paper only, no wood grain, even soft light with no flare. Style: Handmade miniature stage built from matte construction paper, photographed straight on: scenes are layered sheets of solid-colored paper, single objects are simple rolled, folded and stacked paper models, crisp slightly uneven scissor-cut edges, short soft shadows, subtle paper grain, even soft daylight from the upper left, bold simple playful silhouettes.. Avoid: text, letters, numbers, logos, watermarks, people, animals, realistic weapons, military symbols, camouflage, blood, gradients printed on the paper, drawn outlines, glossy plastic, 3D cartoon rendering, torn fuzzy edges, clutter.",
           "error": null,
-          "updated": "2026-12-29T14:20:10"
+          "updated": "2026-12-29T14:20:10",
+          "reviewed": "2026-12-29T14:22:56"
         }
       }
     },
@@ -178,12 +180,13 @@
       },
       "stages": {
         "concept": {
-          "status": "done",
+          "status": "approved",
           "image": "art-pipeline/assets/prop_spool/concept.png",
           "model": "gemini-3-pro-image-preview",
           "prompt": "A single wooden cable spool made of wood-colored paper (#C98B4E). Alone and centered on a perfectly plain, flat off-white paper background, whole object visible with a generous margin, photographed straight on. No ground, no other objects, no frame or border. Style: Handmade miniature stage built from matte construction paper, photographed straight on: scenes are layered sheets of solid-colored paper, single objects are simple rolled, folded and stacked paper models, crisp slightly uneven scissor-cut edges, short soft shadows, subtle paper grain, even soft daylight from the upper left, bold simple playful silhouettes.. Avoid: text, letters, numbers, logos, watermarks, people, animals, realistic weapons, military symbols, camouflage, blood, gradients printed on the paper, drawn outlines, glossy plastic, 3D cartoon rendering, torn fuzzy edges, clutter.",
           "error": null,
-          "updated": "2026-12-29T14:20:28"
+          "updated": "2026-12-29T14:20:28",
+          "reviewed": "2026-12-29T14:22:56"
         }
       }
     },
@@ -205,12 +208,14 @@
       },
       "stages": {
         "concept": {
-          "status": "done",
+          "status": "approved",
           "image": "art-pipeline/assets/prop_cone/concept.png",
           "model": "gemini-3-pro-image-preview",
           "prompt": "A single inflatable cone paintball bunker made of matte blue (#3F7FDC) paper. Alone and centered on a perfectly plain, flat off-white paper background, whole object visible with a generous margin, photographed straight on. No ground, no other objects, no frame or border. Style: Handmade miniature stage built from matte construction paper, photographed straight on: scenes are layered sheets of solid-colored paper, single objects are simple rolled, folded and stacked paper models, crisp slightly uneven scissor-cut edges, short soft shadows, subtle paper grain, even soft daylight from the upper left, bold simple playful silhouettes.. Avoid: text, letters, numbers, logos, watermarks, people, animals, realistic weapons, military symbols, camouflage, blood, gradients printed on the paper, drawn outlines, glossy plastic, 3D cartoon rendering, torn fuzzy edges, clutter.",
           "error": null,
-          "updated": "2026-12-29T14:20:46"
+          "updated": "2026-12-29T14:20:46",
+          "reviewed": "2026-12-29T14:22:56",
+          "note": "Approved as is; reads as an open paper cone, not an inflatable bunker"
         }
       }
     },
@@ -232,12 +237,13 @@
       },
       "stages": {
         "concept": {
-          "status": "done",
+          "status": "approved",
           "image": "art-pipeline/assets/fx_paint_splat/concept.png",
           "model": "gemini-3-pro-image-preview",
           "prompt": "A single paint splat shape cut from bright red-orange (#C43A24) paper. Alone and centered on a perfectly plain, flat off-white paper background, whole object visible with a generous margin, photographed straight on. No ground, no other objects, no frame or border. Style: Handmade miniature stage built from matte construction paper, photographed straight on: scenes are layered sheets of solid-colored paper, single objects are simple rolled, folded and stacked paper models, crisp slightly uneven scissor-cut edges, short soft shadows, subtle paper grain, even soft daylight from the upper left, bold simple playful silhouettes.. Avoid: text, letters, numbers, logos, watermarks, people, animals, realistic weapons, military symbols, camouflage, blood, gradients printed on the paper, drawn outlines, glossy plastic, 3D cartoon rendering, torn fuzzy edges, clutter.",
           "error": null,
-          "updated": "2026-12-29T14:21:04"
+          "updated": "2026-12-29T14:21:04",
+          "reviewed": "2026-12-29T14:22:56"
         }
       }
     },
@@ -259,12 +265,14 @@
       },
       "stages": {
         "concept": {
-          "status": "done",
+          "status": "approved",
           "image": "art-pipeline/assets/prop_paintball/concept.png",
           "model": "gemini-3-pro-image-preview",
           "prompt": "A single round red-orange (#C43A24) paper ball with two green paper leaves sprouting from it. Alone and centered on a perfectly plain, flat off-white paper background, whole object visible with a generous margin, photographed straight on. No ground, no other objects, no frame or border. Style: Handmade miniature stage built from matte construction paper, photographed straight on: scenes are layered sheets of solid-colored paper, single objects are simple rolled, folded and stacked paper models, crisp slightly uneven scissor-cut edges, short soft shadows, subtle paper grain, even soft daylight from the upper left, bold simple playful silhouettes.. Avoid: text, letters, numbers, logos, watermarks, people, animals, realistic weapons, military symbols, camouflage, blood, gradients printed on the paper, drawn outlines, glossy plastic, 3D cartoon rendering, torn fuzzy edges, clutter.",
           "error": null,
-          "updated": "2026-12-29T14:21:21"
+          "updated": "2026-12-29T14:21:21",
+          "reviewed": "2026-12-29T14:22:56",
+          "note": "Approved as is; surface looks crumpled and torn"
         }
       }
     }
