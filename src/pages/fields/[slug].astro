@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../../components/Button.astro';
+import Section from '../../components/sections/Section.astro';
+import Tag from '../../components/Tag.astro';
+import Base from '../../layouts/Base.astro';
+import { getFields, type Field } from '../../lib/content';
+import { formatDate, sentenceCase } from '../../lib/format';
+
+export async function getStaticPaths() {
+  return (await getFields()).map((field) => ({ params: { slug: field.slug }, props: { field } }));
+}
+
+interface Props {
+  field: Field;
+}
+const { field } = Astro.props;
+const address = `${field.street_address}, ${field.city}, ${field.state} ${field.zip}`;
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${field.latitude},${field.longitude}`)}`;
+---
+
+<Base title={field.name} description={`${field.name} in ${field.city}, ${field.state}: hours, ages, rentals and ways to play.`} path={`/fields/${field.slug}`}>
+  <Section>
+    {field.preview && <p><Tag>Sample field</Tag></p>}
+    <h1 class="display-lg">{field.name}</h1>
+    <p class="body-lg">{field.summary}</p>
+    <div class="actions">
+      <a class="gp-button gp-cut" href={directions}>Get directions</a>
+      <Button path="/fields" variant="quiet">All fields</Button>
+    </div>
+  </Section>
+  <Section heading="Visit">
+    <dl class="gp-facts">
+      <dt>Address</dt>
+      <dd>{address}</dd>
+      <dt>Hours</dt>
+      <dd>{field.hours}</dd>
+      <dt>Phone</dt>
+      <dd><a class="text-link" href={`tel:${field.phone.replace(/[^+\d]/g, '')}`}>{field.phone}</a></dd>
+      <dt>Website</dt>
+      <dd><a class="text-link" href={field.website}>Visit the field’s website</a></dd>
+      <dt>Ways to play</dt>
+      <dd>{field.ways_to_play.map(sentenceCase).join(', ')}</dd>
+      <dt>Ages</dt>
+      <dd>{field.minimum_age} and up</dd>
+      <dt>Rentals</dt>
+      <dd>{field.rentals ? 'Included or available' : 'Bring your own'}</dd>
+      <dt>Group bookings</dt>
+      <dd>{field.group_bookings ? 'Yes' : 'Ask the field'}</dd>
+    </dl>
+    {field.amenities.length > 0 && (
+      <>
+        <h3>Amenities</h3>
+        <ul>{field.amenities.map((amenity) => <li>{amenity}</li>)}</ul>
+      </>
+    )}
+  </Section>
+  <Section heading="Photos">
+    <ul class="photo-grid">
+      {field.photos.length > 0 ? (
+        field.photos.map((photo) => (
+          <li><Image src={photo.src} alt={photo.alt} widths={[320, 640]} sizes="(max-width: 639px) 100vw, 340px" /></li>
+        ))
+      ) : (
+        <li><div class="photo-slot"><Tag>Photo to come</Tag><p>Photos of {field.name}</p></div></li>
+      )}
+    </ul>
+  </Section>
+  <Section heading="Why we list it">
+    <p>{field.why_selected}</p>
+    <p class="gp-small">Last reviewed {formatDate(field.date_reviewed)}.</p>
+  </Section>
+</Base>

@@ -1,0 +1,54 @@
+{
+  "title": "Fields",
+  "search_description": "Find a paintball field by name, city or state, with ages, rentals and ways to play.",
+  "sections": [
+    {
+      "_key": "hero",
+      "_type": "hero",
+      "heading": "Find a good field",
+      "body": "Places to play that we’d send a friend to. The fields shown now are samples.",
+      "actions": []
+    },
+    {
+      "_key": "find",
+      "_type": "field_finder",
+      "heading": "Fields"
+    },
+    {
+      "_key": "standard",
+      "_type": "card_grid",
+      "heading": "What we look for",
+      "intro": "A proposed standard, not yet approved.",
+      "cards": [
+        {
+          "title": "Gear",
+          "body": "Clean rental gear, full air tanks and fresh paint."
+        },
+        {
+          "title": "Safety",
+          "body": "Safe bunkers and referees who pay attention."
+        },
+        {
+          "title": "Beginners",
+          "body": "Kids play separately from experienced adults."
+        },
+        {
+          "title": "Families",
+          "body": "Parents feel welcome and can ask questions."
+        }
+      ]
+    },
+    {
+      "_key": "apply",
+      "_type": "cta",
+      "heading": "Know a good field?",
+      "actions": [
+        {
+          "label": "Suggest or apply",
+          "path": "/contact?topic=field"
+        }
+      ]
+    }
+  ],
+  "preview": true
+}
