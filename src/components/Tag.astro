@@ -1,0 +1,8 @@
+---
+interface Props {
+  plain?: boolean;
+}
+const { plain = false } = Astro.props;
+---
+
+<span class:list={['gp-tag', { 'gp-tag--plain': plain }]}><slot /></span>

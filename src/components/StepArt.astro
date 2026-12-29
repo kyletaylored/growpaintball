@@ -1,0 +1,45 @@
+---
+// Flat cut-paper pictures for the three donation steps, from design/reference.html.
+interface Props {
+  name: 'send' | 'review' | 'play';
+}
+const { name } = Astro.props;
+---
+
+<div class="gp-well">
+  <svg viewBox="0 0 300 170" aria-hidden="true">
+    {name === 'send' && (
+      <>
+        <rect width="300" height="170" fill="var(--scene-sky)" />
+        <polygon points="62,48 116,45 128,28 176,27 188,45 240,48 243,142 60,145" fill="var(--scene-near)" />
+        <polygon points="150,58 178,66 192,92 181,120 151,130 121,119 109,93 122,66" fill="var(--paper-raised)" />
+        <polygon points="150,72 168,78 176,94 168,110 150,116 132,110 125,93 133,78" fill="var(--field)" />
+        <polygon points="206,58 228,57 229,72 207,73" fill="var(--sun)" />
+      </>
+    )}
+    {name === 'review' && (
+      <>
+        <rect width="300" height="170" fill="var(--scene-far)" />
+        <polygon points="82,22 216,18 221,154 79,157" fill="var(--scene-prop)" />
+        <polygon points="94,36 205,33 209,144 91,146" fill="var(--paper-raised)" />
+        <polygon points="126,14 173,12 176,34 124,36" fill="var(--scene-near)" />
+        {[0, 30, 60].map((y) => (
+          <g transform={`translate(0 ${y})`}>
+            <polygon points="104,64 111,58 119,66 134,49 140,54 120,78" fill="var(--field)" />
+            <polygon points="150,58 194,56 194,65 150,67" fill="var(--paper-sunk)" />
+          </g>
+        ))}
+      </>
+    )}
+    {name === 'play' && (
+      <>
+        <rect width="300" height="170" fill="var(--sun)" />
+        <polygon points="-5,175 -5,128 70,114 160,126 240,112 305,124 305,175" fill="var(--scene-mid)" />
+        <polygon points="146,132 144,80 156,79 158,131" fill="var(--scene-near)" />
+        <polygon points="150,84 118,78 98,52 128,50 150,64" fill="var(--field)" />
+        <polygon points="152,82 160,52 186,34 208,36 200,62 178,80" fill="var(--scene-near)" />
+        <path d="M150 118c7 0 5 9 13 9s13-10 19-5-5 10-3 15 17 2 17 10-14 3-19 8 4 13-4 16-9-9-17-9-10 14-18 10 2-13-2-18-20 0-20-9 15-4 18-9-9-13-2-17 11 8 18 0z" fill="var(--scene-paint)" />
+      </>
+    )}
+  </svg>
+</div>

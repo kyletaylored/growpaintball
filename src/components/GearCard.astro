@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import type { GearItem } from '../lib/content';
+import { formatDate, formatMoney, sentenceCase } from '../lib/format';
+import { withBase } from '../lib/url';
+import Tag from './Tag.astro';
+
+interface Props {
+  item: GearItem;
+  /** Set once gear pages exist. */
+  path?: string;
+}
+const { item, path } = Astro.props;
+const photo = item.photos[0];
+---
+
+<article class="gp-card gp-cut">
+  <div class="gp-well">
+    {photo ? (
+      <Image src={photo.src} alt={photo.alt} widths={[320, 640]} sizes="(max-width: 560px) 90vw, 320px" />
+    ) : (
+      <svg viewBox="0 0 300 170" aria-hidden="true">
+        <rect width="300" height="170" fill="var(--scene-far)" />
+        <polygon points="86,52 214,48 222,132 80,136" fill="var(--scene-prop)" />
+        <polygon points="86,52 112,30 190,28 214,48" fill="var(--scene-prop-light)" />
+        <polygon points="138,50 164,49 166,134 140,135" fill="var(--sun)" />
+      </svg>
+    )}
+  </div>
+  {item.preview && <div class="gp-tags"><Tag>Preview</Tag></div>}
+  <h3>{path ? <a href={withBase(path)}>{item.title}</a> : item.title}</h3>
+  <p class="gp-small">{item.description}</p>
+  <dl class="gp-facts">
+    <dt>Condition</dt>
+    <dd>{sentenceCase(item.condition)}</dd>
+    <dt>Current bid</dt>
+    <dd>{formatMoney(item.starting_bid)}</dd>
+    <dt>Time left</dt>
+    <dd data-ends={item.end_date}>Ends {formatDate(item.end_date)}</dd>
+  </dl>
+  <button class="gp-button gp-cut" type="button" disabled>Bidding opens later</button>
+</article>
+
+<script>
+  // Counted in the visitor's browser, because a static build would go stale.
+  for (const el of document.querySelectorAll<HTMLElement>('[data-ends]')) {
+    const days = Math.ceil((Date.parse(`${el.dataset.ends}T23:59:59`) - Date.now()) / 86_400_000);
+    el.textContent = days < 1 ? 'Ended' : days === 1 ? '1 day' : `${days} days`;
+  }
+</script>

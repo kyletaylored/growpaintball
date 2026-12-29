@@ -1,0 +1,35 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'number' | 'file' | 'textarea' | 'select';
+  options?: { value: string; label: string }[];
+  hint?: string;
+  required?: boolean;
+  autocomplete?: 'name' | 'email' | 'address-level1' | 'address-level2';
+  /** Only for the reference page: show the field in its error state. */
+  error?: string;
+  accept?: string;
+  multiple?: boolean;
+}
+const { id, name, label, type = 'text', options = [], hint, required, autocomplete, error, accept, multiple } = Astro.props;
+const describedBy = [hint && `${id}-hint`, `${id}-error`].filter(Boolean).join(' ');
+const shared = { id, name, required, class: 'gp-input', 'aria-describedby': describedBy, 'aria-invalid': error ? ('true' as const) : undefined };
+---
+
+<div class="form-field">
+  <label class="gp-label" for={id}>{label}{!required && ' (optional)'}</label>
+  {hint && <p class="gp-small" id={`${id}-hint`}>{hint}</p>}
+  {type === 'textarea' ? (
+    <textarea {...shared} rows="4"></textarea>
+  ) : type === 'select' ? (
+    <select {...shared}>
+      <option value="">Choose one</option>
+      {options.map((option) => <option value={option.value}>{option.label}</option>)}
+    </select>
+  ) : (
+    <input {...shared} type={type} autocomplete={autocomplete} accept={accept} multiple={multiple} />
+  )}
+  <p class="gp-error" id={`${id}-error`} hidden={!error}>{error}</p>
+</div>

@@ -1,0 +1,19 @@
+---
+import { withBase } from '../lib/url';
+
+interface Props {
+  /** A site path makes a link; without it this is a button. */
+  path?: string;
+  variant?: 'primary' | 'sun' | 'quiet';
+  type?: 'button' | 'submit';
+  disabled?: boolean;
+}
+const { path, variant = 'primary', type = 'button', disabled = false } = Astro.props;
+const classes = ['gp-button', 'gp-cut', variant !== 'primary' && `gp-button--${variant}`];
+---
+
+{path ? (
+  <a class:list={classes} href={withBase(path)}><slot /></a>
+) : (
+  <button class:list={classes} type={type} disabled={disabled}><slot /></button>
+)}

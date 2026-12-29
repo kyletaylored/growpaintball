@@ -18,10 +18,42 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 
 .site-header .menu-button { display: none; }
 
-.site-main { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding-block: var(--space-7); }
+.site-main { flex: 1; }
 .site-main:focus { outline: none; }
-.site-main h1 { margin: 0; }
+.site-main h1, .site-main h2 { margin: 0; text-wrap: balance; }
 .site-main p { max-width: 68ch; }
+
+/* Sections: 64px apart on phones, 104px on desktop, told apart by a change of paper. */
+.band { padding-block: calc(var(--space-7) / 2); }
+.band:nth-of-type(even) { background: var(--paper-sunk); }
+.band__inner { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.band__inner > .gp-steps, .band__inner > .gp-stats, .band__inner > .gp-faq, .band__inner > .paper-scene { align-self: stretch; }
+.gp ul.gp-steps { padding: 0; }
+/* components.css colours every link button like the primary one; give the other styles their own text back. */
+.gp a.gp-button--quiet { color: var(--ink); }
+.gp a.gp-button--sun { color: var(--on-sun); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.hero { display: grid; gap: var(--space-5); align-items: center; }
+.hero__art { width: 100%; height: auto; }
+@media (min-width: 900px) { .hero--split { grid-template-columns: 1fr 1.2fr; } }
+.gp ul.logo-strip { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.logo-strip li { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--paper-raised); border-radius: var(--radius-cut); }
+.logo-strip__name { font-weight: 700; }
+.gp a.text-link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
+.logo-strip__logo { display: block; height: 48px; width: auto; }
+/* Sunk dividers would vanish on the sunk bands. */
+.band:nth-of-type(even) .gp-faq details { border-bottom-color: var(--paper-shadow); }
+/* Forced colours drop backgrounds and shadows, so choices need a real border and fill. */
+@media (forced-colors: active) {
+  .gp .gp-choice span { border: 2px solid ButtonText; }
+  .gp .gp-choice input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+}
+.merch-art img { display: block; width: 100%; height: 200px; object-fit: contain; padding: var(--space-3); }
+.paper-scene { background: var(--paper); }
+.scene-text { display: grid; gap: var(--space-2); }
+.scene-text[hidden], .amount-other[hidden] { display: none; }
+.form-field textarea { resize: vertical; }
+.gp-form .gp-choice input { min-width: 0; }
 
 .site-footer { background: var(--paper-sunk); padding-block: var(--space-4); }
 
@@ -33,7 +65,7 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
   .site-header.has-menu.is-open .main-nav { display: block; }
   .main-nav ul { flex-direction: column; padding-top: var(--space-2) !important; }
   .main-nav a { width: 100%; justify-content: flex-start; }
-  .site-main { padding-block: var(--space-6); }
+  .band { padding-block: calc(var(--space-6) / 2); }
 }
 
 @media (max-width: 560px) {

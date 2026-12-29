@@ -7,7 +7,23 @@ const SITE_URL = 'https://kyletaylored.com/growpaintball/';
 
 const { origin, pathname } = new URL(SITE_URL);
 
+/**
+ * /dev/components shows every component. It is left out of the production build.
+ * @type {import('astro').AstroIntegration}
+ */
+const devPages = {
+  name: 'dev-pages',
+  hooks: {
+    'astro:config:setup': ({ command, injectRoute }) => {
+      if (command === 'dev' || process.env.DEV_PAGES === '1') {
+        injectRoute({ pattern: '/dev/components', entrypoint: './src/dev/components.astro' });
+      }
+    },
+  },
+};
+
 export default defineConfig({
+  integrations: [devPages],
   site: origin,
   base: pathname.replace(/\/$/, '') || '/',
   output: 'static',
