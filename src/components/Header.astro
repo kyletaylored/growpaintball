@@ -1,0 +1,55 @@
+---
+import { withBase } from '../lib/url';
+import type { NavLink } from '../lib/navigation';
+
+interface Props {
+  links: NavLink[];
+  current?: string;
+}
+
+const { links, current } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="wordmark" href={withBase('/')}>Grow Paintball</a>
+    <button class="menu-button gp-button gp-button--quiet gp-cut" type="button" aria-expanded="false" aria-controls="main-nav">
+      Menu
+    </button>
+    <nav id="main-nav" class="main-nav" aria-label="Main">
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={withBase(link.path)} aria-current={link.path === current ? 'page' : undefined}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const button = header?.querySelector<HTMLButtonElement>('.menu-button');
+
+  if (header && button) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      header.classList.toggle('is-open', open);
+    };
+
+    // Without this script the links stay visible and the button stays hidden.
+    header.classList.add('has-menu');
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    header.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.classList.contains('is-open')) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    // Close when keyboard focus moves out of the header.
+    header.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget)) setOpen(false);
+    });
+  }
+</script>

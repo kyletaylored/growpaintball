@@ -1,0 +1,40 @@
+---
+import '../styles/tokens.css';
+import '../styles/components.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { footerNav, mainNav } from '../lib/navigation';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The page's own path, such as "/play". Marks the current link in the navigation. */
+  path?: string;
+}
+
+const { title, description, path } = Astro.props;
+const fullTitle = path === '/' ? title : `${title} | Grow Paintball`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="recreational">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Remove at launch (build plan step 7). -->
+    <meta name="robots" content="noindex" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <!-- No logo yet, so no icon. This stops the browser asking for /favicon.ico. -->
+    <link rel="icon" href="data:," />
+  </head>
+  <body class="gp">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header links={mainNav} current={path} />
+    <main id="main" class="site-main wrap" tabindex="-1">
+      <slot />
+    </main>
+    <Footer links={footerNav} current={path} />
+  </body>
+</html>
