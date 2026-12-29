@@ -38,6 +38,22 @@
       ]
     },
     {
+      "_key": "photos",
+      "_type": "photos",
+      "heading": "See it for yourself",
+      "photos": [
+        {
+          "wanted": "Rental masks and markers laid out on a table"
+        },
+        {
+          "wanted": "A first-timer getting their mask fitted"
+        },
+        {
+          "wanted": "A team planning its next game"
+        }
+      ]
+    },
+    {
       "_key": "why",
       "_type": "text",
       "heading": "Why paintball",

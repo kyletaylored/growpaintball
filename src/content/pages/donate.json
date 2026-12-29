@@ -52,6 +52,19 @@
       ]
     },
     {
+      "_key": "photos",
+      "_type": "photos",
+      "heading": "Gear that gets a second life",
+      "photos": [
+        {
+          "wanted": "Used masks and markers, cleaned and ready"
+        },
+        {
+          "wanted": "A kid playing in donated gear"
+        }
+      ]
+    },
+    {
       "_key": "sales",
       "_type": "text",
       "heading": "How sales help",

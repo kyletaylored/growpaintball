@@ -1,4 +1,5 @@
-/* Page frame: header, navigation, footer. Colors, type and spacing come from tokens.css. */
+/* Page frame: header, navigation, footer. Colors, type and spacing come from tokens.css.
+   Base styles are for phones; min-width queries add to them for wider screens. */
 html { background: var(--paper); }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 
@@ -7,16 +8,31 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 .skip-link { position: absolute; left: var(--space-2); top: var(--space-2); z-index: 10; padding: var(--space-3); background: var(--paper-raised); font-weight: 700; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 
-.site-header__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-4); padding-block: var(--space-3); }
-.gp a.wordmark { display: inline-flex; align-items: center; min-height: 48px; font-family: var(--font-display); font-size: 22px; line-height: 26px; color: var(--ink); text-decoration: none; }
+.site-header__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-2); padding-block: var(--space-3); }
+/* Two lines on a phone, so the action and the menu fit beside it. */
+.gp a.wordmark { display: inline-flex; align-items: center; min-height: 48px; width: min-content; font-family: var(--font-display); font-size: 20px; line-height: 22px; color: var(--ink); text-decoration: none; }
+.site-header__controls { display: flex; align-items: center; gap: var(--space-2); }
+.gp .site-header__controls .gp-button { padding-inline: var(--space-3); }
+.gp a.header-action { color: var(--on-field); text-decoration: none; }
 
 .main-nav ul, .site-footer ul { list-style: none; display: flex; flex-wrap: wrap; column-gap: var(--space-4); }
 .main-nav a, .site-footer a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; font-weight: 700; text-underline-offset: 6px; }
-.main-nav a { justify-content: center; text-decoration: none; }
+.main-nav a { text-decoration: none; }
 .main-nav a:hover { text-decoration: underline; }
 .main-nav a[aria-current='page'], .site-footer a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 3px; }
+.main-nav { width: 100%; }
+.main-nav__action { display: none; }
+.main-nav ul { flex-direction: column; }
+.main-nav a { width: 100%; }
 
+/* Without the script the links stay in the page and the menu button stays hidden. */
 .site-header .menu-button { display: none; }
+.site-header.has-menu .menu-button { display: inline-flex; }
+/* The open menu lies over the page, so closing it never moves what is underneath. */
+.site-header.has-menu { position: relative; }
+.site-header.has-menu .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 5; padding: 0 var(--space-3) var(--space-3); background: var(--paper-raised); box-shadow: 0 6px 0 var(--paper-shadow); }
+.site-header.has-menu.is-open .main-nav { display: block; }
+.main-nav ul { padding-top: var(--space-2) !important; }
 
 .site-main { flex: 1; }
 .site-main:focus { outline: none; }
@@ -24,7 +40,7 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 .site-main p { max-width: 68ch; }
 
 /* Sections: 64px apart on phones, 104px on desktop, told apart by a change of paper. */
-.band { padding-block: calc(var(--space-7) / 2); }
+.band { padding-block: calc(var(--space-6) / 2); }
 .band:nth-of-type(even) { background: var(--paper-sunk); }
 .band__inner { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
 .band__inner > .gp-steps, .band__inner > .gp-stats, .band__inner > .gp-faq, .band__inner > .paper-scene { align-self: stretch; }
@@ -38,9 +54,12 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .hero { display: grid; gap: var(--space-5); align-items: center; }
 .hero__art { width: 100%; height: auto; }
-/* On phones the scene comes first, with the words below it. */
-@media (max-width: 899px) { .hero--split .hero__art { order: -1; } }
-@media (min-width: 900px) { .hero--split { grid-template-columns: 1fr 1.2fr; } }
+/* The scene comes first, with the words below it, until there is room to sit side by side. */
+.hero--split .hero__art { order: -1; }
+@media (min-width: 900px) {
+  .hero--split { grid-template-columns: 1fr 1.2fr; }
+  .hero--split .hero__art { order: 0; }
+}
 .gp ul.logo-strip { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .logo-strip li { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--paper-raised); border-radius: var(--radius-cut); }
 .logo-strip__name { font-weight: 700; }
@@ -53,6 +72,11 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
   .gp .gp-choice span { border: 2px solid ButtonText; }
   .gp .gp-choice input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
 }
+/* A slot waiting for a real photo. */
+.photo-grid { align-self: stretch; display: grid; gap: var(--space-4); list-style: none; padding: 0 !important; }
+@media (min-width: 640px) { .photo-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
+.photo-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.photo-slot { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-2); aspect-ratio: 4 / 3; padding: var(--space-4); border: 2px dashed var(--line); background: var(--paper-raised); }
 .merch-art img { display: block; width: 100%; height: 200px; object-fit: contain; padding: var(--space-3); }
 .paper-scene { background: var(--paper); }
 .scene-text { display: grid; gap: var(--space-2); }
@@ -70,17 +94,20 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 
 .site-footer { background: var(--paper-sunk); padding-block: var(--space-4); }
 
-@media (max-width: 759px) {
-  .site-header.has-menu .menu-button { display: inline-flex; }
-  /* The open menu lies over the page, so closing it never moves what is underneath. */
-  .site-header.has-menu { position: relative; }
-  .site-header.has-menu .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 5; padding: 0 var(--space-3) var(--space-3); background: var(--paper-raised); box-shadow: 0 6px 0 var(--paper-shadow); }
-  .site-header.has-menu.is-open .main-nav { display: block; }
-  .main-nav ul { flex-direction: column; padding-top: var(--space-2) !important; }
-  .main-nav a { width: 100%; justify-content: flex-start; }
-  .band { padding-block: calc(var(--space-6) / 2); }
+@media (min-width: 560px) {
+  .gp a.wordmark { width: auto; font-size: 22px; line-height: 26px; }
 }
 
+@media (min-width: 760px) {
+  .site-header__controls, .site-header.has-menu .site-header__controls { display: none; }
+  .main-nav, .site-header.has-menu .main-nav { display: block; position: static; width: auto; padding: 0; background: none; box-shadow: none; }
+  .main-nav ul { flex-direction: row; align-items: center; padding-top: 0 !important; }
+  .main-nav a { width: auto; justify-content: center; }
+  .main-nav__action { display: list-item; }
+  .band { padding-block: calc(var(--space-7) / 2); }
+}
+
+/* Headline sizes come from tokens.css; phones get the smaller ones from docs/DESIGN.md. */
 @media (max-width: 560px) {
   .display-xl { font-size: 40px; line-height: 44px; }
   .display-lg { font-size: 32px; line-height: 38px; }
