@@ -106,12 +106,9 @@ const scenes = await Promise.all(
       history.replaceState(null, '', `#${value}`);
     });
 
-    const near = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        images.forEach(load);
-        near.disconnect();
-      }
-    }, { rootMargin: '200px' });
-    near.observe(root);
+    // The other scenes download once someone reaches for the choices.
+    for (const type of ['pointerenter', 'focusin', 'touchstart']) {
+      controls.addEventListener(type, () => images.forEach(load), { once: true, passive: true });
+    }
   }
 </script>

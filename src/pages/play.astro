@@ -1,8 +1,11 @@
 ---
+import SectionList from '../components/sections/SectionList.astro';
 import Base from '../layouts/Base.astro';
-import Placeholder from '../components/Placeholder.astro';
+import { getPage, getWaysToPlay } from '../lib/content';
+
+const [page, ways] = await Promise.all([getPage('play'), getWaysToPlay()]);
 ---
 
-<Base title="Play" description="What a first day of paintball is like, and the different ways to play." path="/play">
-  <Placeholder heading="Play" />
+<Base title={page.title} description={page.search_description} path="/play">
+  <SectionList sections={page.sections} draft={page.preview} ways={ways} />
 </Base>

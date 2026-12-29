@@ -1,12 +1,12 @@
 {
   "title": "Grow Paintball",
-  "search_description": "Ways to help paintball grow: try it, support it, donate gear or find a field worth visiting.",
+  "search_description": "Help paintball grow: try it, support a kid’s first games, pass on your old gear or find a field worth visiting.",
   "sections": [
     {
       "_key": "hero",
       "_type": "hero",
       "heading": "Help paintball grow",
-      "body": "Try it, back it, pass on your gear or find a good field. A little from everyone adds up.",
+      "body": "Try it, back it, pass on your old gear or find a good field. Many hands make light work.",
       "actions": [
         {
           "label": "See how to play",
@@ -21,6 +21,58 @@
         "src": "../../assets/art/scene_woods.webp",
         "alt": "A sunny paper clearing with tall pines, a cardboard fort and cable spools"
       }
+    },
+    {
+      "_key": "choose",
+      "_type": "action_chooser",
+      "heading": "How do you want to grow paintball?",
+      "choices": [
+        {
+          "label": "Play",
+          "path": "/play",
+          "body": "See what a first day is like and pick a way to play."
+        },
+        {
+          "label": "Support",
+          "path": "/support",
+          "body": "Help pay for kids’ first games. Contributions are voluntary and are not tax-deductible."
+        },
+        {
+          "label": "Donate",
+          "path": "/donate",
+          "body": "Pass on gear you no longer use so it can help a kid play. Contributions are voluntary and are not tax-deductible."
+        },
+        {
+          "label": "Fields",
+          "path": "/fields",
+          "body": "Find a place to play that we’d send a friend to."
+        }
+      ]
+    },
+    {
+      "_key": "impact",
+      "_type": "stats",
+      "heading": "What we’ve done so far"
+    },
+    {
+      "_key": "about",
+      "_type": "text",
+      "heading": "Why we’re doing this",
+      "body": "Paintball gets people outside, on a team and moving. A lot of kids never get a first game, because nobody around them plays or the cost is too high.\n\nWe’d like to change that a little at a time. One person brings a friend, another passes on an old mask, a field opens its gate to beginners. Many hands make light work.\n\nTo be written: who runs Grow Paintball."
+    },
+    {
+      "_key": "sponsors",
+      "_type": "logo_strip",
+      "heading": "Companies pitching in",
+      "link": {
+        "label": "About sponsoring",
+        "path": "/sponsors"
+      }
+    },
+    {
+      "_key": "faq",
+      "_type": "faq",
+      "heading": "Common questions"
     }
   ],
   "preview": true

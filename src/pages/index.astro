@@ -1,8 +1,11 @@
 ---
+import SectionList from '../components/sections/SectionList.astro';
 import Base from '../layouts/Base.astro';
-import Placeholder from '../components/Placeholder.astro';
+import { getFaqs, getLatestImpactReport, getPage, getSponsors } from '../lib/content';
+
+const [page, report, sponsors, faqs] = await Promise.all([getPage('home'), getLatestImpactReport(), getSponsors(), getFaqs()]);
 ---
 
-<Base title="Grow Paintball" description="Ways to help paintball grow: try it, support it, donate gear or find a field worth visiting." path="/">
-  <Placeholder heading="Grow Paintball" />
+<Base title={page.title} description={page.search_description} path="/">
+  <SectionList sections={page.sections} draft={page.preview} report={report} sponsors={sponsors} faqs={faqs} />
 </Base>

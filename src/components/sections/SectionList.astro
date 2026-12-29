@@ -23,10 +23,12 @@ interface Props {
   ways?: WayToPlay[];
 }
 const { sections, draft = false, report, sponsors = [], faqs = [], ways = [] } = Astro.props;
-const label = draft ? 'Draft copy' : undefined;
+// One notice at the top of the page, not one per section.
+const notice = draft ? 'Draft copy, not yet approved' : undefined;
 ---
 
-{sections.map((section) => {
+{sections.map((section, index) => {
+  const label = index === 0 ? notice : undefined;
   switch (section._type) {
     case 'hero':
       return <Hero section={section} draft={label} />;
