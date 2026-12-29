@@ -1,0 +1,9 @@
+{
+  "name": "Paint splat sticker",
+  "image": {
+    "src": "../../assets/art/fx_paint_splat.webp",
+    "alt": "A red paint splat cut from paper"
+  },
+  "availability": "coming_soon",
+  "preview": true
+}

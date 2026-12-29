@@ -1,9 +1,9 @@
 ---
 import { withBase } from '../lib/url';
-import type { NavLink } from '../lib/navigation';
+import type { SiteSettings } from '../lib/content';
 
 interface Props {
-  links: NavLink[];
+  links: SiteSettings['navigation'];
   current?: string;
 }
 

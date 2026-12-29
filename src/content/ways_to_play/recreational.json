@@ -1,0 +1,15 @@
+{
+  "name": "Recreational",
+  "summary": "Walk-on games in the woods or a field, with rental gear and a referee. The easiest place to start.",
+  "what_to_expect": "A short safety talk, then several quick games with breaks between them.",
+  "good_for": "First-timers, families and birthday groups",
+  "theme": "recreational",
+  "scene_layers": [
+    {
+      "src": "../../assets/art/scene_woods.webp",
+      "alt": "A sunny paper clearing with tall pines, a cardboard fort and cable spools"
+    }
+  ],
+  "order": 0,
+  "preview": true
+}

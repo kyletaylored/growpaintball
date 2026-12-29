@@ -1,0 +1,9 @@
+{
+  "name": "Paintball sprout patch",
+  "image": {
+    "src": "../../assets/art/prop_paintball.webp",
+    "alt": "A red paper ball with two green leaves"
+  },
+  "availability": "coming_soon",
+  "preview": true
+}

@@ -1,0 +1,134 @@
+// One schema per content type in the PRD. Names and value shapes follow EmDash field types
+// (string, text, url, number, integer, boolean, select, multiSelect, image, repeater, blocks),
+// so the same entries can move there later. `slug`, `id` and `status` are reserved by EmDash:
+// the slug is the file name, and status fields have their own names.
+import type { SchemaContext } from 'astro:content';
+import { z } from 'astro/zod';
+
+type ImageHelper = SchemaContext['image'];
+
+const text = z.string().trim().min(1);
+const calendarDate = z.iso.date();
+const money = z.number().nonnegative();
+const count = z.number().int().nonnegative();
+const path = z.string().regex(/^\/(?!\/)/, 'Use a site path that starts with one slash, such as "/play".');
+
+export const wayToPlayValues = ['recreational', 'scenario', 'tournament'] as const;
+export const audienceValues = ['newcomers', 'parents', 'donors', 'fields'] as const;
+export const gearCategoryValues = ['mask', 'marker', 'air', 'pack', 'clothing', 'other'] as const;
+export const conditionValues = ['new', 'good', 'worn', 'needs_repair'] as const;
+
+const picture = (image: ImageHelper) => z.strictObject({ src: image(), alt: text });
+const link = z.strictObject({ label: text, path });
+
+/** Page sections, shaped like EmDash `blocks`: `_type` picks the section, `_key` is unique on the page. */
+const section = (image: ImageHelper) => {
+  const base = { _key: text };
+  const heading = { heading: text, intro: text.optional() };
+  return z.discriminatedUnion('_type', [
+    z.strictObject({ ...base, _type: z.literal('hero'), heading: text, body: text, actions: z.array(link).max(2).default([]), image: picture(image).optional() }),
+    z.strictObject({ ...base, _type: z.literal('action_chooser'), ...heading, choices: z.array(link.extend({ body: text })).min(2) }),
+    z.strictObject({ ...base, _type: z.literal('steps'), ...heading, steps: z.array(z.strictObject({ title: text, body: text })).min(2) }),
+    z.strictObject({ ...base, _type: z.literal('card_grid'), ...heading, cards: z.array(z.strictObject({ title: text, body: text, link: link.optional() })).min(1) }),
+    z.strictObject({ ...base, _type: z.literal('stats'), ...heading }),
+    z.strictObject({ ...base, _type: z.literal('logo_strip'), ...heading, link: link.optional() }),
+    z.strictObject({ ...base, _type: z.literal('faq'), ...heading, audiences: z.array(z.enum(audienceValues)).optional() }),
+    z.strictObject({ ...base, _type: z.literal('cta'), ...heading, actions: z.array(link).min(1).max(2) }),
+  ]);
+};
+
+export const schemas = (image: ImageHelper) => ({
+  fields: z.strictObject({
+    name: text,
+    listing_status: z.enum(['draft', 'approved', 'archived']),
+    street_address: text,
+    city: text,
+    state: z.string().regex(/^[A-Z]{2}$/),
+    zip: z.string().regex(/^\d{5}$/),
+    latitude: z.number().min(-90).max(90),
+    longitude: z.number().min(-180).max(180),
+    phone: text,
+    website: z.url(),
+    hours: text,
+    ways_to_play: z.array(z.enum(wayToPlayValues)).min(1),
+    minimum_age: z.number().int().min(0).max(21),
+    rentals: z.boolean(),
+    group_bookings: z.boolean(),
+    amenities: z.array(text).default([]),
+    photos: z.array(picture(image)).default([]),
+    summary: text,
+    why_selected: text,
+    date_reviewed: calendarDate,
+    preview: z.boolean(),
+  }),
+  gear_items: z.strictObject({
+    title: text,
+    category: z.enum(gearCategoryValues),
+    brand: text,
+    condition: z.enum(conditionValues),
+    description: text,
+    photos: z.array(picture(image)).default([]),
+    starting_bid: money,
+    end_date: calendarDate,
+    gear_status: z.enum(['draft', 'listed', 'sold', 'closed']),
+    preview: z.boolean(),
+  }),
+  ways_to_play: z.strictObject({
+    name: text,
+    summary: text,
+    what_to_expect: text,
+    good_for: text,
+    theme: z.enum(wayToPlayValues),
+    scene_layers: z.array(picture(image)).min(1),
+    order: count,
+    preview: z.boolean(),
+  }),
+  sponsors: z.strictObject({
+    name: text,
+    logo: picture(image).optional(),
+    website: z.url(),
+    contribution: z.enum(['gear', 'swag', 'money', 'prizes']),
+    order: count,
+    approval_date: calendarDate.optional(),
+    preview: z.boolean(),
+  }).refine((s) => s.preview || s.approval_date, { message: 'A real sponsor needs an approval_date.', path: ['approval_date'] }),
+  impact_reports: z.strictObject({
+    period: text,
+    period_end: calendarDate,
+    money_raised: money,
+    money_spent: z.array(z.strictObject({ category: text, amount: money })).default([]),
+    kids_sponsored: count,
+    gear_sold: count,
+    notes: text.optional(),
+    date_updated: calendarDate,
+    preview: z.boolean(),
+  }),
+  merch_items: z.strictObject({
+    name: text,
+    image: picture(image).optional(),
+    price: money.optional(),
+    availability: z.enum(['coming_soon', 'available', 'retired']),
+    store_link: z.url().optional(),
+    preview: z.boolean(),
+  }),
+  faqs: z.strictObject({
+    question: text,
+    answer: text,
+    audience: z.enum(audienceValues),
+    order: count,
+    preview: z.boolean(),
+  }),
+  pages: z.strictObject({
+    title: text,
+    search_description: text,
+    sections: z.array(section(image)).refine((s) => new Set(s.map((x) => x._key)).size === s.length, 'Section _key values must be unique.'),
+    preview: z.boolean(),
+  }),
+  site_settings: z.strictObject({
+    navigation: z.array(link).min(1),
+    footer: z.array(link).min(1),
+    contact_email: z.email().optional(),
+    social_links: z.array(z.strictObject({ label: text, url: z.url() })).default([]),
+    preview: z.boolean(),
+  }),
+});

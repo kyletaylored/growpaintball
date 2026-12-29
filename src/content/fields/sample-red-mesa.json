@@ -1,0 +1,29 @@
+{
+  "name": "Sample field: Red Mesa",
+  "listing_status": "approved",
+  "street_address": "300 Sample Road",
+  "city": "Placeholder",
+  "state": "ZZ",
+  "zip": "00003",
+  "latitude": 33.5,
+  "longitude": -112.1,
+  "phone": "555-0100",
+  "website": "https://example.com/",
+  "hours": "Saturday and Sunday, 9 to 4",
+  "ways_to_play": [
+    "recreational",
+    "scenario",
+    "tournament"
+  ],
+  "minimum_age": 8,
+  "rentals": false,
+  "group_bookings": true,
+  "amenities": [
+    "Food on site"
+  ],
+  "photos": [],
+  "summary": "A made-up field used to preview the site: all-day games in open country.",
+  "why_selected": "Sample text. A real listing explains how the field meets our standard.",
+  "date_reviewed": "2026-12-29",
+  "preview": true
+}

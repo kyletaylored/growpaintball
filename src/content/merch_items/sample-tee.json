@@ -1,0 +1,9 @@
+{
+  "name": "Paper pines T-shirt",
+  "image": {
+    "src": "../../assets/art/prop_pine.webp",
+    "alt": "A pine tree made of layered green paper"
+  },
+  "availability": "coming_soon",
+  "preview": true
+}
