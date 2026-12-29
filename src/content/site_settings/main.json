@@ -13,13 +13,13 @@
       "path": "/support"
     },
     {
-      "label": "Fields",
-      "path": "/fields"
-    },
-    {
       "label": "Donate gear",
       "path": "/donate",
       "button": true
+    },
+    {
+      "label": "Fields",
+      "path": "/fields"
     }
   ],
   "footer": [

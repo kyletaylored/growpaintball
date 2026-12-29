@@ -23,7 +23,7 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 .main-nav a[aria-current='page'], .site-footer a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 3px; }
 .main-nav { width: 100%; }
 /* The phone menu lists the action too, so the Main navigation is complete. */
-.main-nav__action { margin-top: var(--space-2); }
+.main-nav__action { margin-block: var(--space-2); }
 .main-nav ul { flex-direction: column; }
 .main-nav a { width: 100%; }
 
@@ -134,7 +134,7 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
   .main-nav, .site-header.has-menu .main-nav { display: block; position: static; width: auto; padding: 0; background: none; box-shadow: none; }
   .main-nav ul { flex-direction: row; align-items: center; padding-top: 0 !important; }
   .main-nav a { width: auto; justify-content: center; }
-  .main-nav__action { margin-top: 0; }
+  .main-nav__action { margin-block: 0; }
   .band { padding-block: calc(var(--space-7) / 2); }
 }
 

@@ -9,14 +9,13 @@ interface Props {
 
 const { links, current } = Astro.props;
 const action = links.find((link) => link.button);
-const pages = links.filter((link) => !link.button);
 const here = (path: string) => (path === current ? 'page' : undefined);
 ---
 
 <header class="site-header">
   <div class="wrap site-header__bar">
     <a class="wordmark" href={withBase('/')}>Grow Paintball</a>
-    {/* The action stays in view on phones; wider screens show it at the end of the links. */}
+    {/* The action stays in view on phones; wider screens show it in its place among the links. */}
     <div class="site-header__controls">
       {action && (
         <a class="header-action header-action--phone gp-button gp-cut" href={withBase(action.path)} aria-current={here(action.path)}>{action.label}</a>
@@ -27,16 +26,11 @@ const here = (path: string) => (path === current ? 'page' : undefined);
     </div>
     <nav id="main-nav" class="main-nav" aria-label="Main">
       <ul>
-        {pages.map((link) => (
-          <li>
-            <a href={withBase(link.path)} aria-current={here(link.path)}>{link.label}</a>
+        {links.map((link) => (
+          <li class:list={{ 'main-nav__action': link.button }}>
+            <a class:list={{ 'header-action gp-button gp-cut': link.button }} href={withBase(link.path)} aria-current={here(link.path)}>{link.label}</a>
           </li>
         ))}
-        {action && (
-          <li class="main-nav__action">
-            <a class="header-action gp-button gp-cut" href={withBase(action.path)} aria-current={here(action.path)}>{action.label}</a>
-          </li>
-        )}
       </ul>
     </nav>
   </div>
