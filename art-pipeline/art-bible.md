@@ -5,8 +5,19 @@ Status: approved
 
 ## 1. The project
 
-A website for Grow Paintball (PRD still to be written). The art is a paintball world made of cut paper.
-Open: audience, page layout and the sizes the art appears at. These come with the PRD.
+A website for Grow Paintball ([PRD](../docs/PRD.md)). The art is a paintball world made of cut paper.
+
+Audience: parents and first-time players first, then supporters, gear donors and field owners.
+
+| Where art appears | Asset | Shown at |
+|---|---|---|
+| Home opening | `scene_woods` | Full width, up to 2400px |
+| Play, Recreational | `scene_woods` | Full width, cropped to 16:9 (3:2 on phones) |
+| Play, Scenario | `scene_castle` | Same |
+| Play, Tournament | `scene_turf` | Same |
+| Section accents | `prop_pine`, `prop_spool`, `fx_paint_splat` | 120 to 480px, as cutouts |
+
+Keep text beside or below scenes, not on top of them. The approved scenes fill the frame.
 
 ## 2. Look and feel
 
@@ -33,11 +44,16 @@ Playful, welcoming, family friendly, handmade, bold.
 | Castle at sunset | purple #4B356F, plum #8B4F7D, orange #FF8A5C, rust #C2603F |
 | Turf field (also cone bunker) | blue #3F7FDC, pale blue #CFE6FF, pink #F0476F, yellow #FFD23C |
 
-Open: colors for material close-ups and for site UI and text.
+Site UI and text colors live in [`design/tokens.json`](../design/tokens.json), with one theme per scene. The `scene-*` tokens there use the palettes above.
 
 ## 5. Technical budget
 
-Open: depends on whether the site uses flat images, layered parallax cutouts or live 3D.
+The MVP uses flat images. No parallax layers and no live 3D.
+
+- `npm run art` turns approved images into web versions in `src/assets/art/`: 2400px scenes, 1200px objects.
+- Budget: 250 KB per scene and 160 KB per object before Astro makes the smaller sizes.
+- An object with a `cutout.png` beside its `concept.png` is exported with a transparent background.
+- Later: separate layers for each scene, once cutouts exist. Export them at the same camera angle as the full scene.
 
 ## 6. Content rules
 
@@ -63,3 +79,24 @@ torn fuzzy edges; clutter.
 ## 8. Prompt fields
 
 In pipeline.json: `concept.style` and `concept.style_lock`.
+
+## 9. Known limits of approved assets
+
+| Asset | Limit | Use |
+|---|---|---|
+| `prop_paintball` | Looks like a tomato or apple | Don't use for the logo, home page or social images |
+| `prop_cone` | Looks like a party hat, not a bunker | Decoration only |
+| `prop_spool`, `fx_paint_splat` | No cutout yet | Needs `cutout.png` before use as an accent |
+
+## 10. Art still needed
+
+| Asset | Description | Needed for |
+|---|---|---|
+| Logo symbol | See [LOGO.md](../docs/LOGO.md) | Header, icon, share images |
+| `fx_paint_splat`, `prop_spool` cutouts | Transparent versions of the approved images | Section accents |
+| `step_camera` | A paper camera beside a folded paper jersey | Donate, step 1 |
+| `step_clipboard` | A cardboard clipboard with three paper check marks and blank lines | Donate, step 2 |
+| `step_sprout` | A two-leaf sprout growing from a flat red-orange paint splat | Donate, step 3 |
+| `prop_bunker_wedge`, `prop_bunker_can` | Padded inflatable tournament bunkers, tall wedge and fat cylinder, sitting directly on the ground | Tournament accents (optional) |
+
+The three step images should share one camera angle, scale and plain off-white background. Vector versions in `design/reference.html` fill in until then.

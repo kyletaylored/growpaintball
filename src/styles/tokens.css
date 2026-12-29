@@ -1,0 +1,141 @@
+/* Generated from design/tokens.json by npm run tokens. Do not edit. */
+@font-face {
+  font-family: "Bowlby One";
+  src: url("../assets/fonts/BowlbyOne-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../assets/fonts/AtkinsonHyperlegibleNext-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root,
+[data-theme="recreational"] {
+  --paper: #f6f3ee;
+  --paper-raised: #fffdfa;
+  --paper-sunk: #e5eadd;
+  --ink: #16302a;
+  --ink-muted: #475d56;
+  --line: #6c8078;
+  --field: #1c6b45;
+  --on-field: #ffffff;
+  --sun: #ffc22e;
+  --on-sun: #16302a;
+  --splat: #bd3822;
+  --on-splat: #ffffff;
+  --paper-shadow: #16302a30;
+  --scene-sky: #bfe3f2;
+  --scene-far: #8fc3a0;
+  --scene-mid: #4d9a68;
+  --scene-prop: #c98b4e;
+  --scene-prop-light: #e6b57a;
+  --scene-paint: #c43a24;
+  --scene-near: #1c5a3d;
+}
+[data-theme="scenario"] {
+  --paper: #241c36;
+  --paper-raised: #34294d;
+  --paper-sunk: #181226;
+  --ink: #fbf3f7;
+  --ink-muted: #cbbfda;
+  --line: #9889b0;
+  --field: #ff9f6e;
+  --on-field: #241c36;
+  --sun: #ff8a5c;
+  --on-sun: #241c36;
+  --splat: #ffa3bf;
+  --on-splat: #241c36;
+  --paper-shadow: #0b071499;
+  --scene-sky: #c2603f;
+  --scene-far: #2a1f38;
+  --scene-mid: #4b356f;
+  --scene-prop: #8b4f7d;
+  --scene-prop-light: #ff8a5c;
+  --scene-paint: #ffa3bf;
+  --scene-near: #1a1229;
+}
+[data-theme="tournament"] {
+  --paper: #f0f6fd;
+  --paper-raised: #ffffff;
+  --paper-sunk: #d3e5f7;
+  --ink: #0c2340;
+  --ink-muted: #42577a;
+  --line: #6480a8;
+  --field: #1f5bbf;
+  --on-field: #ffffff;
+  --sun: #ffd23c;
+  --on-sun: #0c2340;
+  --splat: #c4245a;
+  --on-splat: #ffffff;
+  --paper-shadow: #0c23402e;
+  --scene-sky: #3f7fdc;
+  --scene-far: #cfe6ff;
+  --scene-mid: #a4dd62;
+  --scene-prop: #f0476f;
+  --scene-prop-light: #ffd23c;
+  --scene-paint: #f0476f;
+  --scene-near: #1f4f9e;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 104px;
+  --radius-cut: 2px;
+  --radius-ball: 999px;
+  --font-display: "Bowlby One", "Arial Black", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: 400;
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 400;
+}
+.display-md {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 400;
+}
+.display-sm {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 400;
+}
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 31px;
+  font-weight: 400;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 27px;
+  font-weight: 400;
+}
+.label {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+}
+.small {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+}

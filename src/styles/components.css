@@ -1,0 +1,61 @@
+/* Component styles. Every color, font and space comes from tokens.css.
+   See them in use: design/reference.html */
+.gp{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:27px;box-sizing:border-box}
+.gp *,.gp *::before,.gp *::after{box-sizing:border-box}
+.gp h2,.gp h3,.gp p,.gp ul,.gp ol,.gp dl,.gp dd,.gp fieldset{margin:0;padding:0;border:0}
+.gp h3{font-family:var(--font-display);font-size:20px;line-height:26px;font-weight:400;text-wrap:balance}
+.gp a{color:var(--field)}
+.gp :focus-visible{outline:3px solid var(--field);outline-offset:3px}
+.gp-small{font-size:15px;line-height:22px;color:var(--ink-muted)}
+/* The cut-paper shape: ::after is the sheet, ::before the offset sheet under it */
+.gp-cut{position:relative;isolation:isolate}
+.gp-cut::before,.gp-cut::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 5px,38% 0,100% 4px,calc(100% - 4px) 61%,100% calc(100% - 3px),57% 100%,3px calc(100% - 5px),5px 44%)}
+.gp-cut::before{background:var(--paper-shadow);transform:translate(4px,6px)}
+.gp-cut::after{background:var(--sheet,var(--paper-raised))}
+.gp-cut:nth-child(2n)::before,.gp-cut:nth-child(2n)::after{clip-path:polygon(4px 0,64% 5px,calc(100% - 3px) 0,100% 36%,calc(100% - 5px) 100%,42% calc(100% - 4px),0 100%,4px 58%)}
+.gp-button{appearance:none;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;font:700 16px/22px var(--font-body);color:var(--on-field);--sheet:var(--field);cursor:pointer;text-decoration:none}
+.gp a.gp-button{color:var(--on-field)}
+.gp-button:hover::before{transform:translate(6px,9px)}
+.gp-button:active::before{transform:translate(1px,2px)}
+.gp-button--quiet{color:var(--ink);--sheet:var(--paper-raised)}
+.gp-button--sun{color:var(--on-sun);--sheet:var(--sun)}
+.gp-button:disabled{cursor:not-allowed;color:var(--ink-muted);--sheet:var(--paper-sunk)}
+.gp-button:disabled::before{display:none}
+.gp-tag{display:inline-block;padding:2px 10px;font-weight:700;font-size:15px;line-height:22px;background:var(--sun);color:var(--on-sun);clip-path:polygon(0 0,100% 2px,calc(100% - 4px) 100%,3px calc(100% - 1px))}
+.gp-tag--plain{background:var(--paper-sunk);color:var(--ink)}
+.gp-card{display:flex;flex-direction:column;gap:8px;padding:24px;min-width:0}
+.gp-card .gp-button{align-self:flex-start;margin-top:8px}
+.gp-well{background:var(--paper-sunk);clip-path:polygon(0 3px,45% 0,100% 4px,calc(100% - 3px) 100%,52% calc(100% - 4px),3px 100%);margin-bottom:8px;overflow:hidden}
+.gp-well svg{display:block;width:100%;height:auto}
+.gp-steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.gp-facts{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:15px;line-height:22px}
+.gp-facts dt{color:var(--ink-muted)}.gp-facts dd{font-weight:700}
+.gp-tags{display:flex;flex-wrap:wrap;gap:8px}
+.gp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px}
+.gp-stat b{display:block;font:400 44px/48px var(--font-display);font-variant-numeric:tabular-nums}
+.gp-choices{display:flex;flex-wrap:wrap;gap:12px}
+.gp-choice{position:relative;display:inline-flex}
+.gp-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.gp-choice span{min-height:48px;min-width:72px;display:flex;align-items:center;justify-content:center;padding:8px 20px;font-weight:700;font-size:16px;line-height:22px;box-shadow:inset 0 0 0 2px var(--line);border-radius:var(--radius-cut);background:var(--paper-raised)}
+.gp-choice input:checked+span{background:var(--field);color:var(--on-field);box-shadow:none}
+.gp-choice input:focus-visible+span{outline:3px solid var(--field);outline-offset:3px}
+.gp-form{display:grid;gap:16px;max-width:480px}
+.gp-label{display:block;font-weight:700;font-size:16px;line-height:22px;margin-bottom:8px}
+.gp-input{width:100%;min-height:48px;padding:10px 14px;font:400 17px/26px var(--font-body);color:var(--ink);background:var(--paper-raised);border:2px solid var(--line);border-radius:var(--radius-cut)}
+.gp-input[aria-invalid=true]{border-color:var(--splat)}
+.gp-error{color:var(--splat);font-weight:700;font-size:15px;line-height:22px;margin-top:4px!important}
+.gp-faq details{border-bottom:2px solid var(--paper-sunk)}
+.gp-faq summary{min-height:56px;padding:14px 0;display:flex;justify-content:space-between;gap:16px;font-weight:700;cursor:pointer;list-style:none}
+.gp-faq summary::-webkit-details-marker{display:none}
+.gp-faq summary::after{content:"";flex:none;width:14px;height:14px;margin-top:6px;border-radius:var(--radius-ball);background:var(--paper);box-shadow:inset 0 0 0 4px var(--field)}
+.gp-faq details[open] summary::after{background:var(--field)}
+.gp-faq p{padding:0 32px 20px 0;max-width:62ch}
+/* Paper scene: full scene images that swap like stage sets */
+.gp-scene{position:relative;overflow:hidden;background:var(--scene-sky);aspect-ratio:16/9}
+.gp-scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.gp-scene>img[hidden]{display:none}
+.gp-scene-copy{padding:24px 32px 32px;display:grid;gap:16px}
+@keyframes gp-set-rise{from{transform:translateY(18%)}to{transform:none}}
+.gp-scene>img.is-entering{animation:gp-set-rise .5s cubic-bezier(.2,.8,.3,1)}
+@media (prefers-reduced-motion:reduce){.gp-scene>img{animation:none!important}}
+@media (max-width:560px){.gp-scene{aspect-ratio:3/2}.gp-scene-copy{padding:20px}.gp-stat b{font-size:36px;line-height:40px}}

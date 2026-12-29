@@ -1,6 +1,21 @@
 # Grow Paintball
 
-Website for Grow Paintball. Current stage: art direction. The PRD is not written yet.
+Website for Grow Paintball. Current stage: ready to build the site shell.
+
+- [Product requirements](docs/PRD.md)
+- [Build plan](docs/BUILD_PLAN.md)
+- [Design guide](docs/DESIGN.md) and [logo brief](docs/LOGO.md)
+- [Component reference](design/reference.html): open it in a browser after cloning
+
+## Setup
+
+Requires Node 22 or later.
+
+```sh
+npm install
+npm run tokens   # design/tokens.json -> src/styles/tokens.css
+npm run art      # approved art -> src/assets/art/
+```
 
 ## Art
 
