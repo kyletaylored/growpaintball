@@ -73,12 +73,16 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 @media (forced-colors: active) {
   .gp .gp-choice span { border: 2px solid ButtonText; }
   .gp .gp-choice input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .field-pin::before { forced-color-adjust: none; background: CanvasText; }
+  .field-pin[aria-pressed='true']::before { background: Highlight; }
 }
 /* Fields: map on top, search and results below. */
 .field-finder { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-4); }
 .field-finder [hidden] { display: none !important; }
 .field-map__canvas { height: 320px; background: var(--paper-raised); }
 .field-map__status:empty { display: none; }
+/* The map clips anything outside it, so draw its focus ring inside. */
+.field-map .maplibregl-canvas:focus-visible { outline-offset: -3px; }
 .field-map .maplibregl-ctrl-group button { width: 48px; height: 48px; }
 .field-list { list-style: none; display: grid; gap: var(--space-4); padding: 0 !important; }
 .field-list > li { min-width: 0; }
