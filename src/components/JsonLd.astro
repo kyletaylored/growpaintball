@@ -1,0 +1,9 @@
+---
+// Structured data for search engines. Only real, approved entries may be passed in.
+interface Props {
+  data: Record<string, unknown>;
+}
+const json = JSON.stringify({ '@context': 'https://schema.org', ...Astro.props.data }).replaceAll('<', '\\u003c');
+---
+
+<script type="application/ld+json" is:inline set:html={json} />

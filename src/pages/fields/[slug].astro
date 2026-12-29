@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Button from '../../components/Button.astro';
+import JsonLd from '../../components/JsonLd.astro';
 import Section from '../../components/sections/Section.astro';
 import Tag from '../../components/Tag.astro';
 import Base from '../../layouts/Base.astro';
@@ -20,6 +21,19 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
 ---
 
 <Base title={field.name} description={`${field.name} in ${field.city}, ${field.state}: hours, ages, rentals and ways to play.`} path={`/fields/${field.slug}`}>
+  {!field.preview && (
+    <JsonLd
+      data={{
+        '@type': 'SportsActivityLocation',
+        name: field.name,
+        description: field.summary,
+        url: field.website,
+        telephone: field.phone,
+        address: { '@type': 'PostalAddress', streetAddress: field.street_address, addressLocality: field.city, addressRegion: field.state, postalCode: field.zip, addressCountry: 'US' },
+        geo: { '@type': 'GeoCoordinates', latitude: field.latitude, longitude: field.longitude },
+      }}
+    />
+  )}
   <Section>
     {field.preview && <p><Tag>Sample field</Tag></p>}
     <h1 class="display-lg">{field.name}</h1>

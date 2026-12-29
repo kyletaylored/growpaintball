@@ -1,0 +1,53 @@
+# Launch list
+
+Build plan steps 1 to 6 are done, plus the accessibility, speed and search-setup parts of step 7.
+The preview is still `noindex`.
+
+## Still needed before launch
+
+### Decisions
+- [ ] Which service receives forms and runs the review queue (Kyle)
+- [ ] First admins, and which inbox gets notifications (Matt)
+- [ ] Which fields are listed at launch (Matt)
+- [ ] Whether "Give It a Shot" is a program name, a tagline or neither (Matt)
+- [ ] Which gear and merch ideas appear as previews (Matt)
+
+### Content
+- [ ] Approve or rewrite all copy, then set `preview: false` on each page and FAQ
+- [ ] Write who runs Grow Paintball (Home, "Why we’re doing this")
+- [ ] Write the Privacy and Terms pages. Privacy must cover the forms and the map tile host
+- [ ] Replace sample fields, sponsors, gear and merch, or remove them
+- [ ] Written permission from every listed field and sponsor
+- [ ] Photos for the "Photo to come" slots, with written guardian permission for children and location data removed
+- [ ] Check the safety, waiver, air tank and accepted-gear wording with someone who runs a field
+- [ ] Approve the field standard
+
+### Technical
+- [ ] Set the `PUBLIC_INTAKE_URL` repository variable. The service must accept a multipart POST, allow the site's origin, check every field again and limit spam
+- [ ] Test on a real phone, in Safari and Firefox, and with a screen reader
+- [ ] A logo and favicon
+- [ ] Connect the domain: change `SITE_URL` in `astro.config.mjs` and turn on "Enforce HTTPS"
+- [ ] Remove `noindex` in `src/layouts/Base.astro`, add `robots.txt` and submit the sitemap
+
+## Decisions made while building
+
+Each is also in its pull request.
+
+| Area | Decision |
+| --- | --- |
+| Content | Site settings has one entry, not two. `status` is named `listing_status`, `gear_status` or `availability` because EmDash reserves `status`. Descriptions are plain text. |
+| Sections | Added `text`, `photos`, `merch`, `gear_list`, `form`, `field_finder`, `paper_scene` and `amount_picker` to the planned types. |
+| Draft marking | One "Draft copy" tag at the top of each page, plus tags on sample entries. |
+| Navigation | "Donate gear" is the button and sits last, after Fields. The build plan lists Donate before Fields. |
+| Phones | Base styles are for phones. The wordmark takes two lines on narrow screens. |
+| Forms | Closed until a service address is set. Up to six photos of 10 MB each. |
+| Fields | OpenFreeMap tiles, Google Maps for directions. The map starts after the page is idle so text shows first. |
+| Merch art | Only the pine has a transparent background, so other mockups show as square pictures. |
+| Share images | One per section of the site from approved art, not one per page. |
+| Structured data | Written only for entries that are not marked preview, so there is none yet. |
+
+## Measured
+
+Lighthouse, mobile profile, on a local copy: accessibility and best practices 100 on the pages measured;
+main content in about 1 s; performance 100 except Fields (84, from the map library). The only search
+finding is `noindex`. This is a lab measurement, not a real phone.

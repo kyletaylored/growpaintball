@@ -151,17 +151,21 @@ const { fields } = Astro.props;
       status.textContent = 'The map couldn’t load. Every field is in the list below.';
     };
     box.hidden = false;
-    import('../lib/field-map')
-      .then(({ createFieldMap }) =>
-        createFieldMap(canvas, facts, (slug) => select(slug, 'map')),
-      )
-      .then((created) => {
-        map = created;
-        status.textContent = '';
-        for (const li of items) li.querySelector<HTMLElement>('.field-show')!.hidden = false;
-        map.show(visible());
-        if (selected) map.select(selected, true);
-      })
-      .catch(failed);
+    // The map is a few megabytes. Start it once the page is shown and idle, so the text and list come first.
+    const start = () =>
+      import('../lib/field-map')
+        .then(({ createFieldMap }) => createFieldMap(canvas, facts, (slug) => select(slug, 'map')))
+        .then((created) => {
+          map = created;
+          status.textContent = '';
+          for (const li of items) li.querySelector<HTMLElement>('.field-show')!.hidden = false;
+          map.show(visible());
+          if (selected) map.select(selected, true);
+        })
+        .catch(failed);
+    const whenIdle = () =>
+      'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 3000 }) : setTimeout(start, 200);
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle, { once: true });
   }
 </script>
