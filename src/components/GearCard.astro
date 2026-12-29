@@ -2,12 +2,15 @@
 import { Image } from 'astro:assets';
 import type { GearItem } from '../lib/content';
 import { formatDate, formatMoney, sentenceCase } from '../lib/format';
+import { withBase } from '../lib/url';
 import Tag from './Tag.astro';
 
 interface Props {
   item: GearItem;
+  /** Set once gear pages exist. */
+  path?: string;
 }
-const { item } = Astro.props;
+const { item, path } = Astro.props;
 const photo = item.photos[0];
 ---
 
@@ -25,7 +28,7 @@ const photo = item.photos[0];
     )}
   </div>
   {item.preview && <div class="gp-tags"><Tag>Preview</Tag></div>}
-  <h3>{item.title}</h3>
+  <h3>{path ? <a href={withBase(path)}>{item.title}</a> : item.title}</h3>
   <p class="gp-small">{item.description}</p>
   <dl class="gp-facts">
     <dt>Condition</dt>

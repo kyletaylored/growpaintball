@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 // Draws a page's ordered sections. The page loads the data; nothing below this reads content.
 import type { Faq, ImpactReport, Section as PageSection, Sponsor, WayToPlay } from '../../lib/content';
 import { withBase } from '../../lib/url';
@@ -37,7 +38,7 @@ const label = draft ? 'Draft copy' : undefined;
               <li class="gp-card gp-cut">
                 <h3>{choice.label}</h3>
                 <p>{choice.body}</p>
-                <Button path={choice.path}>Go to {choice.label}</Button>
+                <Button path={choice.path} variant="quiet">Go to {choice.label}</Button>
               </li>
             ))}
           </ul>
@@ -57,7 +58,7 @@ const label = draft ? 'Draft copy' : undefined;
               <li class="gp-card gp-cut">
                 <h3>{card.title}</h3>
                 <p>{card.body}</p>
-                {card.link && <Button path={card.link.path}>{card.link.label}</Button>}
+                {card.link && <Button path={card.link.path} variant="quiet">{card.link.label}</Button>}
               </li>
             ))}
           </ul>
@@ -93,7 +94,11 @@ const label = draft ? 'Draft copy' : undefined;
           <ul class="logo-strip">
             {sponsors.map((sponsor) => (
               <li>
-                <span class="logo-strip__name">{sponsor.name}</span>
+                {sponsor.logo ? (
+                  <Image class="logo-strip__logo" src={sponsor.logo.src} alt={sponsor.logo.alt} height={48} />
+                ) : (
+                  <span class="logo-strip__name">{sponsor.name}</span>
+                )}
                 {sponsor.preview && <Tag>Sample</Tag>}
               </li>
             ))}
