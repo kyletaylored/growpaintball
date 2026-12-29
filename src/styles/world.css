@@ -1,0 +1,152 @@
+/* The paper world: edge-to-edge scenery, bold bands and the sheets that hold the words. */
+
+/* Header: one bold sheet with a cut lower edge, lying over the sky. */
+.site-header { position: relative; z-index: 6; background: var(--field); color: var(--on-field); }
+.site-header::after { content: ''; position: absolute; inset: 100% 0 auto; height: 12px; margin-top: -1px; background: inherit; clip-path: polygon(0 0, 100% 0, 100% 55%, 83% 100%, 64% 45%, 41% 90%, 22% 40%, 9% 85%, 0 50%); }
+.gp .site-header a.wordmark, .gp .main-nav a { color: var(--on-field); }
+.gp .site-header a.header-action { color: var(--on-sun); --sheet: var(--sun); }
+.gp .site-header :focus-visible { outline-color: var(--on-field); }
+.site-header.has-menu .main-nav { background: var(--field); }
+@media (min-width: 760px) { .site-header.has-menu .main-nav { background: none; } }
+
+/* Bands run edge to edge in solid paper colors; each one's cut edge overlaps the one above. */
+.band { position: relative; --tone: var(--paper); --on-tone: var(--ink); background: var(--tone); color: var(--on-tone); padding-block: var(--space-6); }
+.band--meadow { --tone: var(--paper-sunk); }
+.band--field { --tone: var(--field); --on-tone: var(--on-field); }
+.band--sun { --tone: var(--sun); --on-tone: var(--on-sun); }
+.band__edge { position: absolute; inset: auto 0 calc(100% - 1px); height: clamp(18px, 3vw, 40px); background: var(--tone); pointer-events: none; }
+.band__inner { position: relative; }
+.band--field .band__inner > :focus-visible { outline-color: var(--on-field); }
+.band .gp-card, .band .photo-slot, .sheet { color: var(--ink); }
+.band__decor { position: absolute; right: max(16px, calc(50% - 540px)); bottom: 0; width: 220px; height: auto; display: none; }
+.band__decor--floating { bottom: 28%; rotate: 12deg; }
+@media (min-width: 1000px) { .band__decor { display: block; } }
+@media (min-width: 760px) { .band { padding-block: var(--space-7); } }
+
+/* A sheet holds words that would otherwise float on the background. */
+.sheet { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); width: 100%; max-width: 760px; padding: var(--space-5) var(--space-4); }
+.sheet > .gp-steps, .sheet > .gp-stats, .sheet > .gp-faq { align-self: stretch; }
+.sheet .gp-button--quiet, .sheet .logo-strip li { --sheet: var(--paper-sunk); background-color: transparent; }
+.sheet .logo-strip li { background: var(--paper-sunk); }
+.sheet .gp-stats { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+@media (min-width: 760px) { .sheet { padding: var(--space-5); } }
+
+/* Opening */
+.opening { position: relative; isolation: isolate; overflow: clip; background: var(--scene-sky); }
+.opening__words { position: relative; z-index: 2; }
+.opening .sheet { max-width: 520px; }
+.opening--full { padding-block: var(--space-5) 380px; }
+.opening--short { padding-block: var(--space-5) 190px; }
+.world { position: absolute; inset: 0; z-index: 0; }
+.world__layer { position: absolute; inset: 0; }
+.world__sheet { position: absolute; inset: auto -2% 0; }
+.world__cast { position: absolute; inset: 0; filter: drop-shadow(0 -3px 2px var(--paper-shadow)); }
+/* --ground is the scene's height; everything in it is a share of that. */
+.world { --ground: 400px; }
+.world--short { --ground: 210px; }
+.world__sheet--far { height: calc(var(--ground) * .62); background: var(--scene-far); }
+.world__sheet--mid { height: calc(var(--ground) * .46); background: var(--scene-mid); }
+.world__sheet--near { height: calc(var(--ground) * .15); background: var(--scene-near); bottom: -12px; }
+.world__sun { inset: 14px 14px auto auto; width: 96px; }
+.world__sun img, .game__fort > img, .game__spool > img { display: block; width: 100%; height: auto; }
+.world__pine { position: absolute; bottom: calc(var(--ground) * .26); height: calc(var(--ground) * var(--tall) / 100); width: auto; transform-origin: 50% 100%; }
+.world__pine--far { bottom: calc(var(--ground) * .4); filter: brightness(1.18) saturate(.75); }
+
+/* The game: two players on popsicle sticks take turns popping up. */
+.game__fort { position: absolute; right: 9%; bottom: calc(var(--ground) * .13); width: calc(var(--ground) * .46); }
+.game__fort > .game__flag { position: absolute; left: 66%; bottom: 86%; width: 52%; transform-origin: 3% 100%; }
+/* Cover sits in front of the player, so the stick shows only above it. */
+.game__fort > img:not([class]), .game__spool > img:not([class]) { position: relative; }
+.game__spool { position: absolute; left: 7%; bottom: calc(var(--ground) * .13); width: calc(var(--ground) * .24); }
+.game__player { position: absolute; overflow: clip; pointer-events: none; }
+.game__player svg { display: block; width: 100%; height: auto; }
+.game__player--spool { left: 8%; bottom: 60%; width: 96%; }
+.game__player--fort { left: 8%; bottom: 72%; width: 40%; }
+.game__player--fort svg { scale: -1 1; }
+.game__splat { position: absolute; }
+.game__fort > .game__splat { left: 4%; top: 28%; width: 24%; opacity: 0; }
+.game__spool > .game__splat { left: 30%; top: 34%; width: 44%; opacity: 0; }
+.game__shot { position: absolute; left: calc(7% + var(--ground) * .25); right: calc(9% + var(--ground) * .42); bottom: calc(var(--ground) * .39); opacity: 0; }
+.game__shot i { display: block; width: 16px; height: 16px; border-radius: var(--radius-ball); background: var(--splat); }
+.game__shot--left i { background: var(--sun); margin-left: auto; }
+
+.world__toggle { position: absolute !important; right: var(--space-3); bottom: calc(var(--space-5) + var(--space-2)); z-index: 3; }
+/* Two rings, so one always shows against light sky or dark ground. */
+.gp .world__toggle:focus-visible { outline-color: var(--paper-raised); box-shadow: 0 0 0 10px var(--ink); }
+.world__toggle[hidden] { display: none; }
+
+@media (min-width: 1100px) {
+  .opening--full { min-height: min(86vh, 820px); display: flex; align-items: center; padding-block: var(--space-6) 180px; }
+  .opening--short { padding-block: var(--space-6) 170px; }
+  .world--full { --ground: clamp(460px, 43vw, 640px); }
+  .world--short { --ground: 330px; }
+  .world__sun { inset: 6% 34% auto auto; width: 190px; }
+  .world--short .world__sun { inset: 10% 14% auto auto; width: 130px; }
+  .world__sheet--near { height: calc(var(--ground) * .2); }
+  .game__fort { right: 4%; width: calc(var(--ground) * .56); }
+  .game__spool { left: calc(50% + 50px); }
+  .game__shot { left: calc(50% + 50px + var(--ground) * .25); right: calc(4% + var(--ground) * .5); }
+}
+
+/* Motion is off until the script allows it. Transforms only, so it stays smooth. */
+[data-motion='on'] .world__pine { animation: pine-sway var(--pace) ease-in-out infinite alternate; }
+[data-motion='on'] .game__flag { animation: flag-wave 3.4s ease-in-out infinite alternate; }
+[data-motion='on'] .game__player svg { animation: pop-up 11s cubic-bezier(.3, .9, .4, 1) infinite; }
+[data-motion='on'] .game__player--fort svg { animation-delay: -5.5s; }
+[data-motion='on'] .game__shot { animation: shot-right 11s linear infinite; }
+[data-motion='on'] .game__shot--left { animation-name: shot-left; animation-delay: -5.5s; }
+[data-motion='on'] .game__splat { animation: splat-land 11s ease-out infinite; }
+[data-motion='on'] .game__splat--spool { animation-delay: -5.5s; }
+[data-motion='on'] .is-away * { animation-play-state: paused !important; }
+@keyframes pine-sway { from { transform: rotate(-1.1deg); } to { transform: rotate(1.3deg); } }
+@keyframes flag-wave { from { transform: skewY(-3deg); } to { transform: skewY(4deg) scaleX(.95); } }
+@keyframes pop-up { 0%, 4% { transform: translateY(102%); } 9%, 24% { transform: none; } 30%, 100% { transform: translateY(102%); } }
+/* The strip is as wide as the gap, so moving it by its own width lands the ball on the other side. */
+@keyframes shot-right { 0%, 14.9% { opacity: 0; transform: none; } 15% { opacity: 1; transform: none; } 21% { opacity: 1; transform: translateX(100%); } 21.1%, 100% { opacity: 0; transform: translateX(100%); } }
+/* The fort player stands higher, so this one drops as it flies. */
+@keyframes shot-left { 0%, 14.9% { opacity: 0; transform: translateY(calc(var(--ground) * -.2)); } 15% { opacity: 1; transform: translateY(calc(var(--ground) * -.2)); } 21% { opacity: 1; transform: translateX(-100%); } 21.1%, 100% { opacity: 0; transform: translateX(-100%); } }
+@keyframes splat-land { 0%, 21% { opacity: 0; transform: scale(.2); } 22.5% { opacity: 1; transform: scale(1.08); } 24%, 60% { opacity: 1; transform: none; } 68%, 100% { opacity: 0; transform: none; } }
+
+/* Each depth drifts at its own speed while scrolling. Browsers without this keep the still layers. */
+@supports (animation-timeline: scroll()) {
+  [data-motion='on'] .world__layer { animation: drift linear both; animation-range: 0 900px; }
+  @keyframes drift { to { transform: translateY(var(--drift)); } }
+}
+
+/* Ways to play: the scene runs edge to edge and the words overlap its foot on a sheet. */
+.band--scene { padding-block: var(--space-6) 0; }
+.band--scene > .wrap { padding-bottom: var(--space-4); }
+.band--scene .paper-scene { padding-bottom: var(--space-6); }
+.band--scene .gp-scene { aspect-ratio: auto; height: clamp(300px, 62vw, 78vh); }
+.band--scene .gp-scene-copy { position: relative; width: calc(100% - 2 * var(--space-3)); max-width: 1048px; margin: calc(-1 * var(--space-5)) auto 0; }
+
+/* The stage: each way to play is a set of props. The old set leaves by the wings, then the new sky drops
+   and its pieces come on one after another. --off is where a piece waits. */
+.stage__set { position: absolute; inset: 0; z-index: 1; visibility: hidden; }
+.stage__set.is-on { z-index: 2; visibility: visible; }
+.stage__sky { position: absolute; inset: 0; --off: translateY(-101%); }
+.stage__hills { position: absolute; inset: auto 0 0; height: 58%; --off: translateY(101%); }
+.stage__floor { position: absolute; inset: auto 0 0; height: 34%; --off: translateY(101%); }
+.stage__prop { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--foot) * 1%); height: calc(var(--tall) * 1%); translate: -50% 0; }
+.stage__prop > * { display: block; height: 100%; width: auto; max-width: none; }
+.stage__prop--mirror > * { scale: -1 1; }
+.from-left { --off: translateX(-75vw); }
+.from-right { --off: translateX(75vw); }
+/* Far enough to clear the stage's lower edge, however high the piece stands. */
+.from-below { --off: translateY(calc(110% + 100% * var(--foot) / var(--tall))); }
+.from-above { --off: translateY(-220%); }
+.stage__set:not(.is-on) > * { transform: var(--off); }
+@media (max-width: 599px) { .stage__prop--wide { display: none; } }
+[data-motion='on'] .stage__set { transition: visibility 0s .9s; }
+[data-motion='on'] .stage__set.is-on { transition: none; }
+[data-motion='on'] .stage__set > * { transition: transform 0s .9s; }
+[data-motion='on'] .stage__set > .stage__prop { transition: transform .45s cubic-bezier(.5, 0, .9, .4) calc(var(--turn) * 20ms); }
+[data-motion='on'] .stage__set.is-on > * { transition: transform .5s cubic-bezier(.2, .8, .3, 1) .35s; }
+[data-motion='on'] .stage__set.is-on > .stage__prop { transition: transform .65s cubic-bezier(.2, .9, .3, 1.08) calc(.65s + var(--turn) * 80ms); }
+
+/* Footer: the ground everything stands on. */
+.site-footer { position: relative; margin-top: 0; border: 0 !important; background: var(--scene-near); color: var(--on-field); padding-block: var(--space-5); }
+.site-footer__edge { position: absolute; inset: auto 0 calc(100% - 1px); height: clamp(28px, 5vw, 64px); background: var(--scene-near); pointer-events: none; }
+.gp .site-footer a { color: var(--on-field); }
+.gp .site-footer :focus-visible { outline-color: var(--on-field); }
+.site-main > :last-child { padding-bottom: calc(var(--space-7) + 32px); }

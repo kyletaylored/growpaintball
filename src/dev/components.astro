@@ -38,7 +38,7 @@ const sample = (theme: string): Section[] => [
   {themes.map((theme) => (
     <div class="gp" data-theme={theme}>
       <SectionList
-        sections={[{ _key: `${theme}-hero`, _type: 'hero', heading: `${theme[0]!.toUpperCase()}${theme.slice(1)} theme`, body: 'Hero section.', actions: [link, { label: 'Donate', path: '/donate' }] }, ...sample(theme)]}
+        sections={[{ _key: `${theme}-hero`, _type: 'hero', heading: `${theme[0]!.toUpperCase()}${theme.slice(1)} theme`, body: 'Hero section.', actions: [link, { label: 'Donate', path: '/donate' }], scene: 'short' }, ...sample(theme)]}
         draft
         report={report}
         sponsors={sponsors}

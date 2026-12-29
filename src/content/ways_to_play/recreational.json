@@ -7,7 +7,6 @@
   "scene_layers": [
     {
       "src": "../../assets/art/scene_woods.webp",
-      "focus_y": 20,
       "alt": "A sunny paper clearing with tall pines, a cardboard fort and cable spools"
     }
   ],

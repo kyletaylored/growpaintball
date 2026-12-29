@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../lib/url';
+import { paperEdge } from '../lib/paper';
 import type { SiteSettings } from '../lib/content';
 
 interface Props {
@@ -11,6 +12,7 @@ const { links, current } = Astro.props;
 ---
 
 <footer class="site-footer">
+  <span class="site-footer__edge" style={`clip-path:${paperEdge('bushes', 5, 17)}`} aria-hidden="true"></span>
   <nav class="wrap" aria-label="Footer">
     <ul>
       {links.map((link) => (

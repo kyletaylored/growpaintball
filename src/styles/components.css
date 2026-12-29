@@ -50,12 +50,7 @@
 .gp-faq summary::after{content:"";flex:none;width:14px;height:14px;margin-top:6px;border-radius:var(--radius-ball);background:var(--paper);box-shadow:inset 0 0 0 4px var(--field)}
 .gp-faq details[open] summary::after{background:var(--field)}
 .gp-faq p{padding:0 32px 20px 0;max-width:62ch}
-/* Paper scene: full scene images that swap like stage sets */
+/* Paper scene. The moving stage is in world.css. */
 .gp-scene{position:relative;overflow:hidden;background:var(--scene-sky);aspect-ratio:16/9}
-.gp-scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.gp-scene>img[hidden]{display:none}
 .gp-scene-copy{padding:24px 32px 32px;display:grid;gap:16px}
-@keyframes gp-set-rise{from{transform:translateY(18%)}to{transform:none}}
-.gp-scene>img.is-entering{animation:gp-set-rise .5s cubic-bezier(.2,.8,.3,1)}
-@media (prefers-reduced-motion:reduce){.gp-scene>img{animation:none!important}}
 @media (max-width:560px){.gp-scene{aspect-ratio:3/2}.gp-scene-copy{padding:20px}.gp-stat b{font-size:36px;line-height:40px}}

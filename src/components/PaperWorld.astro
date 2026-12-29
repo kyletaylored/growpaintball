@@ -1,0 +1,96 @@
+---
+// The layered paper scenery behind a page opening. Decoration only: the words sit on their own sheet.
+// Every depth is a separate layer, so it can drift as the page scrolls and sway on its own.
+// animation-timeline stays inline: the CSS minifier folds it into a shorthand that browsers reject.
+import { Image } from 'astro:assets';
+import { paperEdge } from '../lib/paper';
+import PaperKid from './PaperKid.astro';
+import pine from '../assets/art/prop_pine.webp';
+import flag from '../assets/art/layers/woods_flag.webp';
+import fort from '../assets/art/layers/woods_fort.webp';
+import spool from '../assets/art/layers/woods_spool.webp';
+import splat from '../assets/art/layers/splat.webp';
+import sun from '../assets/art/layers/woods_sun.webp';
+
+interface Props {
+  /** `full` adds the fort and the game; `short` is a quiet treeline. */
+  size: 'full' | 'short';
+}
+const { size } = Astro.props;
+const full = size === 'full';
+// left %, height as a share of the scene, sway pace in seconds
+const far = [[3, 50, 7], [13, 38, 9], [24, 44, 8], [37, 34, 10], [50, 40, 7.5], [61, 33, 9.5], [72, 45, 8.5], [84, 38, 7], [94, 50, 9]];
+const near = full ? [[-4, 78, 9], [8, 56, 7.5], [88, 82, 8.5], [79, 58, 10]] : [[-3, 84, 9], [9, 60, 7.5], [90, 88, 8.5], [80, 62, 10]];
+---
+
+<div class:list={['world', `world--${size}`]} aria-hidden="true">
+  <div class="world__layer world__sun" style="--drift: 140px; animation-timeline: scroll(root)">
+    <Image src={sun} alt="" width={240} loading="eager" />
+  </div>
+  <div class="world__layer" style="--drift: 90px; animation-timeline: scroll(root)">
+    <div class="world__sheet world__sheet--far" style={`clip-path:${paperEdge('hills', 4, 5, 28)}`}></div>
+    {far.map(([left, height, pace]) => (
+      <Image class="world__pine world__pine--far" src={pine} alt="" widths={[120, 240]} sizes="120px" loading="eager" style={`left:${left}%;--tall:${height};--pace:${pace}s`} />
+    ))}
+  </div>
+  <div class="world__layer" style="--drift: 45px; animation-timeline: scroll(root)">
+    <div class="world__cast"><div class="world__sheet world__sheet--mid" style={`clip-path:${paperEdge('hills', 9, 3, 38)}`}></div></div>
+    {near.map(([left, height, pace]) => (
+      <Image class="world__pine" src={pine} alt="" widths={[200, 400, 600]} sizes="(max-width: 899px) 160px, 320px" loading="eager" style={`left:${left}%;--tall:${height};--pace:${pace}s`} />
+    ))}
+  </div>
+  {full && (
+    <div class="world__layer world__game" style="--drift: 20px; animation-timeline: scroll(root)">
+      <div class="game__fort">
+        <Image class="game__flag" src={flag} alt="" width={352} loading="eager" />
+        <div class="game__player game__player--fort"><PaperKid jersey="var(--splat)" marker="var(--scene-near)" /></div>
+        <Image src={fort} alt="" width={625} loading="eager" />
+        <Image class="game__splat game__splat--fort" src={splat} alt="" width={160} loading="eager" />
+      </div>
+      <div class="game__spool">
+        <div class="game__player game__player--spool"><PaperKid jersey="var(--sun)" marker="var(--splat)" /></div>
+        <Image src={spool} alt="" width={183} loading="eager" />
+        <Image class="game__splat game__splat--spool" src={splat} alt="" width={120} loading="eager" />
+      </div>
+      <div class="game__shot game__shot--right"><i></i></div>
+      <div class="game__shot game__shot--left"><i></i></div>
+    </div>
+  )}
+  <div class="world__layer" style="--drift: -12px; animation-timeline: scroll(root)">
+    <div class="world__cast"><div class="world__sheet world__sheet--near" style={`clip-path:${paperEdge('bushes', 3, 13)}`}></div></div>
+  </div>
+</div>
+<button class="world__toggle gp-button gp-button--quiet gp-cut" type="button" hidden>Pause motion</button>
+
+<script>
+  // Motion starts only here: without the script, or with reduced motion on, the scene is a still picture.
+  const root = document.documentElement;
+  const worlds = [...document.querySelectorAll<HTMLElement>('.world')];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.world__toggle')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const KEY = 'paper-motion';
+  let paused = false;
+  try { paused = localStorage.getItem(KEY) === 'off'; } catch { /* Storage can be blocked; the button still works. */ }
+
+  const apply = () => {
+    root.dataset.motion = paused || calm.matches ? 'off' : 'on';
+    for (const button of buttons) {
+      button.hidden = calm.matches;
+      button.textContent = paused ? 'Play motion' : 'Pause motion';
+    }
+  };
+  apply();
+  calm.addEventListener('change', apply);
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      paused = !paused;
+      try { localStorage.setItem(KEY, paused ? 'off' : 'on'); } catch { /* See above. */ }
+      apply();
+    });
+  }
+  // Nothing moves while it is scrolled out of view.
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) entry.target.classList.toggle('is-away', !entry.isIntersecting);
+  });
+  worlds.forEach((world) => seen.observe(world));
+</script>

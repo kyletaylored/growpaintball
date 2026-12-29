@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { paperEdge } from '../../lib/paper';
 import Tag from '../Tag.astro';
 
 interface Props {
@@ -7,15 +10,29 @@ interface Props {
   id?: string;
   /** Shows that the words or entries here aren't approved yet. */
   draft?: string;
+  /** The band's paper color. */
+  tone?: 'paper' | 'meadow' | 'field' | 'sun' | 'scene';
+  /** Puts everything on one sheet. Leave off when the contents are already cards. */
+  sheet?: boolean;
+  /** A paper cutout beside the sheet on wide screens. */
+  decor?: { src: ImageMetadata; floating?: boolean };
 }
-const { heading, intro, id, draft } = Astro.props;
+const { heading, intro, id, draft, tone = 'paper', sheet = false, decor } = Astro.props;
+const seed = [...(id ?? heading ?? 'edge')].reduce((sum, c) => sum + c.charCodeAt(0), 1);
+const Inner = sheet ? 'div' : Fragment;
+const inner = sheet ? { class: 'sheet gp-cut' } : {};
 ---
 
-<section class="band" id={id}>
+<section class:list={['band', `band--${tone}`]} id={id}>
+  <span class="band__edge" style={`clip-path:${paperEdge(seed % 2 ? 'hills' : 'cuts', seed, seed % 2 ? 4 : 11)}`} aria-hidden="true"></span>
+  {decor && <Image class:list={['band__decor', { 'band__decor--floating': decor.floating }]} src={decor.src} alt="" width={440} />}
   <div class="wrap band__inner">
-    {draft && <p><Tag>{draft}</Tag></p>}
-    {heading && <h2 class="display-md">{heading}</h2>}
-    {intro && <p class="body-lg">{intro}</p>}
-    <slot />
+    <Inner {...inner}>
+      {draft && <p><Tag>{draft}</Tag></p>}
+      {heading && <h2 class="display-md">{heading}</h2>}
+      {intro && <p class="body-lg">{intro}</p>}
+      {tone !== 'scene' && <slot />}
+    </Inner>
   </div>
+  {tone === 'scene' && <slot />}
 </section>

@@ -7,7 +7,7 @@ Values live in [`design/tokens.json`](../design/tokens.json), components in [`de
 ## The three rules
 
 1. **Everything is made of paper or cardboard.** In the interface, that means flat sheets with straight, slightly uneven scissor edges. In artwork, it means textured paper and simple cardboard models.
-2. **Scenes are loud; reading is calm.** Color and layers belong in scenes, cards and buttons. Text sits on plain paper.
+2. **Scenes are loud; reading is calm.** Color and layers belong in scenes, cards and buttons. Text sits on a plain paper sheet, even when the sheet floats over a scene.
 3. **One way to play, one theme.** Recreational is the default for the whole site. Scenario and Tournament appear only inside the Ways to play section.
 
 ## Voice
@@ -32,12 +32,12 @@ Use token names, never raw hex values. Changing `data-theme` updates every token
 
 | Job | Tokens |
 | --- | --- |
-| Backgrounds | `paper` for the page, `paper-sunk` for alternate bands, `paper-raised` for cards |
+| Backgrounds | Bands take turns in `field`, `sun`, `paper-sunk` and `paper`; `paper-raised` for sheets and cards |
 | Text | `ink`, and `ink-muted` for secondary text |
 | Action | `field` with `on-field` |
 | Highlight | `sun` with `on-sun`, as a fill only |
 | Energy and errors | `splat` with `on-splat`, in small amounts |
-| Artwork | `scene-*` tokens, only in illustrations and behind loading scenes |
+| Artwork | `scene-*` tokens, only in illustrations, scenery and the footer's ground |
 
 Text pairs meet 4.5:1 contrast in all three themes. Input borders meet 3:1 on `paper` and `paper-raised`.
 
@@ -54,13 +54,21 @@ Text pairs meet 4.5:1 contrast in all three themes. Input borders meet 3:1 on `p
 - Use the spacing scale only: 24px inside cards, 64px between sections on phones, 104px on desktop.
 - Cards and buttons use the `gp-cut` shape with one offset sheet beneath. Don't add borders, gradients or blurry shadows to them.
 - Don't nest cut cards. Use plain paper inside a card.
-- Use one full-width scene per page.
-- A torn paper edge may divide two sections, at most twice per page. Cards and buttons always have cut edges.
-- Separate sections with a faceted paper edge or a change of paper color, not a line.
+- Everything runs edge to edge. Pages open on layered scenery, and the header is one bold `field` sheet with a cut lower edge.
+- Sections are full-width bands in solid paper colors. Each band's cut edge (hills or scissor cuts, from `src/lib/paper.ts`) overlaps the one above; don't use lines.
+- Words that would float on a band go on a sheet. Cards sit straight on the band under a heading.
+- Every page ends on the bushes and dark ground of the footer.
 
 ## Motion
 
-Paper slides and settles; it never bounces or floats forever. A new scene rises into place in half a second. With reduced motion on, show the finished state immediately.
+The page is a paper stage, so scenery moves the way a hand would move it: pines sway, the flag waves, players pop up on popsicle sticks and take turns shooting across the scene, and each depth drifts at its own speed while scrolling.
+
+- Choosing a way to play changes the set like a stage play: old props leave by the wings, a new sky drops, and the new props come on from the sides, the floor and above. The sets are in `src/lib/stage-sets.ts`.
+- Only the scenery at the top of a page moves by itself. Never move anything a visitor has to read.
+- Players aim across the scene at cover, never at the visitor, and always wear masks.
+- Use transforms and opacity only, and stop when the scene is out of view.
+- A Pause motion button stops everything and is remembered. With reduced motion on, or without JavaScript, show the still scene.
+- Styles are in `src/styles/world.css`.
 
 ## Icons and photos
 

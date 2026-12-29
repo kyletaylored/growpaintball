@@ -1,45 +1,43 @@
 ---
-import { getImage } from 'astro:assets';
+// The Ways to play stage. Picking a way strikes one set and brings on the next, like props in a play.
+import { Image } from 'astro:assets';
 import type { WayToPlay } from '../lib/content';
+import { paperEdge } from '../lib/paper';
+import { stageSets, type Prop } from '../lib/stage-sets';
+import PaperKid from './PaperKid.astro';
 import Tag from './Tag.astro';
 
 interface Props {
   ways: WayToPlay[];
 }
 const { ways } = Astro.props;
-const sizes = '(max-width: 1080px) 100vw, 1048px';
-
-const scenes = await Promise.all(
-  ways.map(async (way) => {
-    const layer = way.scene_layers[0]!;
-    const image = await getImage({ src: layer.src, widths: [480, 800, 1200, 1600], format: 'webp' });
-    return { way, alt: layer.alt, focus: layer.focus_y ?? 50, image };
-  }),
-);
+const place = (prop: Prop, i: number) => `--x:${prop.x};--foot:${prop.foot};--tall:${prop.tall};--turn:${i}`;
 ---
 
 {/* One per page: its choices are also the page's #recreational, #scenario and #tournament links. */}
 <div class="gp paper-scene" data-theme={ways[0]?.theme}>
   {/* The link targets sit at the top, so #scenario never scrolls past the scene. */}
   {ways.map((way) => <span id={way.slug} />)}
-  <div class="gp-scene">
-    {scenes.map(({ way, alt, focus, image }, i) => (
-      <img
-        data-scene={way.slug}
-        alt={alt}
-        src={i === 0 ? image.src : undefined}
-        srcset={i === 0 ? image.srcSet.attribute : undefined}
-        data-src={i === 0 ? undefined : image.src}
-        data-srcset={i === 0 ? undefined : image.srcSet.attribute}
-        sizes={sizes}
-        width={image.attributes.width}
-        height={image.attributes.height}
-        style={`object-position: 50% ${focus}%`}
-        hidden={i !== 0}
-      />
-    ))}
+  <div class="gp-scene stage" role="img" aria-label={ways[0]?.scene_layers[0]!.alt}>
+    {ways.map((way, w) => {
+      const set = stageSets[way.theme];
+      const draw = (prop: Prop, i: number) => (
+        <div class:list={['stage__prop', `from-${prop.from}`, { 'stage__prop--mirror': prop.mirror, 'stage__prop--wide': prop.wide }]} style={place(prop, i)}>
+          {'jersey' in prop.art ? <PaperKid {...prop.art} /> : <Image src={prop.art} alt="" height={Math.min(prop.art.height, 760)} loading={w === 0 ? 'eager' : 'lazy'} />}
+        </div>
+      );
+      return (
+        <div class:list={['stage__set', { 'is-on': w === 0 }]} data-scene={way.slug} data-theme={way.theme} data-alt={way.scene_layers[0]!.alt}>
+          <div class="stage__sky" style={`background:var(--${set.sky})`}></div>
+          <div class="stage__hills" style={`background:var(--${set.hills});clip-path:${paperEdge(w === 1 ? 'cuts' : 'hills', w + 4, w === 1 ? 14 : 4, 40)}`}></div>
+          {set.props.filter((prop) => prop.behind).map(draw)}
+          <div class="stage__floor" style={`background:var(--${set.floor});clip-path:${paperEdge('hills', w + 8, 3, 14)}`}></div>
+          {set.props.filter((prop) => !prop.behind).map(draw)}
+        </div>
+      );
+    })}
   </div>
-  <div class="gp-scene-copy">
+  <div class="gp-scene-copy sheet gp-cut">
     <fieldset class="scene-controls" hidden>
       <legend class="gp-label">Choose a way to play</legend>
       <div class="gp-choices">
@@ -69,49 +67,42 @@ const scenes = await Promise.all(
   if (root) {
     const controls = root.querySelector<HTMLElement>('.scene-controls')!;
     const radios = [...controls.querySelectorAll<HTMLInputElement>('input')];
-    const images = [...root.querySelectorAll<HTMLImageElement>('[data-scene]')];
+    const stage = root.querySelector<HTMLElement>('.stage')!;
+    const sets = [...stage.querySelectorAll<HTMLElement>('.stage__set')];
     const texts = [...root.querySelectorAll<HTMLElement>('.scene-text')];
 
-    const load = (img: HTMLImageElement) => {
-      if (img.dataset.srcset && !img.srcset) {
-        img.srcset = img.dataset.srcset;
-        img.src = img.dataset.src!;
-      }
-    };
-
-    const show = (slug: string, animate: boolean) => {
+    const show = (slug: string) => {
       const radio = radios.find((r) => r.value === slug);
       if (!radio) return false;
       radio.checked = true;
       root.dataset.theme = radio.dataset.themeName;
-      for (const img of images) {
-        const on = img.dataset.scene === slug;
-        if (on) load(img);
-        img.hidden = !on;
-        img.classList.toggle('is-entering', on && animate);
+      for (const set of sets) {
+        const on = set.dataset.scene === slug;
+        set.classList.toggle('is-on', on);
+        if (on) stage.setAttribute('aria-label', set.dataset.alt!);
       }
       for (const text of texts) text.hidden = text.dataset.text !== slug;
       return true;
     };
 
-    // Without this script, the first scene and all three descriptions stay visible.
+    // Without this script, the first set and all three descriptions stay visible.
     controls.hidden = false;
     const fromHash = () => {
-      if (show(location.hash.slice(1), true)) root.scrollIntoView({ block: 'start' });
+      if (show(location.hash.slice(1))) root.scrollIntoView({ block: 'start' });
     };
-    show(radios[0]!.value, false);
+    show(radios[0]!.value);
     fromHash();
     window.addEventListener('hashchange', fromHash);
     controls.addEventListener('change', (event) => {
       const { value } = event.target as HTMLInputElement;
-      show(value, true);
+      show(value);
       history.replaceState(null, '', `#${value}`);
     });
 
-    // The other scenes download when the section comes near.
+    // The other sets download when the section comes near.
     const near = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) {
-        images.forEach(load);
+        for (const img of stage.querySelectorAll('img')) img.loading = 'eager';
         near.disconnect();
       }
     }, { rootMargin: '200px' });
