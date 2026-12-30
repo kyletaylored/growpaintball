@@ -101,7 +101,7 @@ In pipeline.json: `concept.style` and `concept.style_lock`.
 |---|---|---|
 | Logo symbol | See [LOGO.md](../docs/LOGO.md) | Header, icon, share images |
 | `fx_paint_splat`, `prop_spool` cutouts | Transparent versions of the approved images | Section accents |
-| `sheet_woods`, `sheet_castle`, `sheet_turf` | Players and loose scenery for each way to play. Flat stand-in players in `PaperKid.astro` until then | Animated openings, layered Ways to play |
+| `sheet_castle`, `sheet_turf` | Players and loose scenery for Woodsball and Tournament. Cut with `scripts/cut-sheet.py` once approved. The players from the approved `sheet_woods` stand in until then | Animated openings, layered Ways to play |
 | `step_camera` | A paper camera beside a folded paper jersey | Donate, step 1 |
 | `step_clipboard` | A cardboard clipboard with three paper check marks and blank lines | Donate, step 2 |
 | `step_sprout` | A two-leaf sprout growing from a flat red-orange paint splat | Donate, step 3 |

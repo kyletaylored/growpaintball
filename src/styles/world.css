@@ -48,7 +48,7 @@
 .world__sheet--mid { height: calc(var(--ground) * .46); background: var(--scene-mid); }
 .world__sheet--near { height: calc(var(--ground) * .15); background: var(--scene-near); bottom: -12px; }
 .world__sun { inset: 14px 14px auto auto; width: 96px; }
-.world__sun img, .game__fort > img, .game__spool > img { display: block; width: 100%; height: auto; }
+.world__sun img, .game__fort > img, .game__logs > img { display: block; width: 100%; height: auto; }
 .world__pine { position: absolute; bottom: calc(var(--ground) * .26); height: calc(var(--ground) * var(--tall) / 100); width: auto; transform-origin: 50% 100%; }
 .world__pine--far { bottom: calc(var(--ground) * .4); filter: brightness(1.18) saturate(.75); }
 
@@ -56,19 +56,20 @@
 .game__fort { position: absolute; right: 9%; bottom: calc(var(--ground) * .13); width: calc(var(--ground) * .46); }
 .game__fort > .game__flag { position: absolute; left: 66%; bottom: 86%; width: 52%; transform-origin: 3% 100%; }
 /* Cover sits in front of the player, so the stick shows only above it. */
-.game__fort > img:not([class]), .game__spool > img:not([class]) { position: relative; }
-.game__spool { position: absolute; left: 7%; bottom: calc(var(--ground) * .13); width: calc(var(--ground) * .24); }
+.game__fort > img:not([class]), .game__logs > img:not([class]) { position: relative; }
+.game__logs { position: absolute; left: 1%; bottom: calc(var(--ground) * .13); width: calc(var(--ground) * .34); }
 .game__player { position: absolute; overflow: clip; pointer-events: none; }
-.game__player svg { display: block; width: 100%; height: auto; }
-.game__player--spool { left: 8%; bottom: 60%; width: 96%; }
-.game__player--fort { left: 8%; bottom: 72%; width: 40%; }
-.game__player--fort svg { scale: -1 1; }
+.game__player img { display: block; width: 100%; height: auto; }
+.game__player--logs { left: 6%; bottom: 34%; width: 82%; }
+.game__player--fort { left: 6%; bottom: 54%; width: 48%; }
+.game__player--fort img { scale: -1 1; }
 .game__splat { position: absolute; }
 .game__fort > .game__splat { left: 4%; top: 28%; width: 24%; opacity: 0; }
-.game__spool > .game__splat { left: 30%; top: 34%; width: 44%; opacity: 0; }
-.game__shot { position: absolute; left: calc(7% + var(--ground) * .25); right: calc(9% + var(--ground) * .42); bottom: calc(var(--ground) * .39); opacity: 0; }
+.game__logs > .game__splat { left: 66%; top: 16%; width: 30%; opacity: 0; }
+/* Runs from one marker to the other cover. --rise is how much higher the fort player's marker is. */
+.game__shot { --rise: .04; position: absolute; left: calc(1% + var(--ground) * .3); right: calc(9% + var(--ground) * .4); bottom: calc(var(--ground) * .51); opacity: 0; }
 .game__shot i { display: block; width: 16px; height: 16px; border-radius: var(--radius-ball); background: var(--splat); }
-.game__shot--left i { background: var(--sun); margin-left: auto; }
+.game__shot--left i { margin-left: auto; }
 
 .world__toggle { position: absolute !important; right: var(--space-3); bottom: calc(var(--space-5) + var(--space-2)); z-index: 3; }
 /* Two rings, so one always shows against light sky or dark ground. */
@@ -84,27 +85,27 @@
   .world--short .world__sun { inset: 10% 14% auto auto; width: 130px; }
   .world__sheet--near { height: calc(var(--ground) * .2); }
   .game__fort { right: 4%; width: calc(var(--ground) * .56); }
-  .game__spool { left: calc(50% + 50px); }
-  .game__shot { left: calc(50% + 50px + var(--ground) * .25); right: calc(4% + var(--ground) * .5); }
+  .game__logs { left: calc(50% + 6px); }
+  .game__shot { --rise: .13; left: calc(50% + 6px + var(--ground) * .3); right: calc(4% + var(--ground) * .5); }
 }
 
 /* Motion is off until the script allows it. Transforms only, so it stays smooth. */
 [data-motion='on'] .world__pine { animation: pine-sway var(--pace) ease-in-out infinite alternate; }
 [data-motion='on'] .game__flag { animation: flag-wave 3.4s ease-in-out infinite alternate; }
-[data-motion='on'] .game__player svg { animation: pop-up 11s cubic-bezier(.3, .9, .4, 1) infinite; }
-[data-motion='on'] .game__player--fort svg { animation-delay: -5.5s; }
+[data-motion='on'] .game__player img { animation: pop-up 11s cubic-bezier(.3, .9, .4, 1) infinite; }
+[data-motion='on'] .game__player--fort img { animation-delay: -5.5s; }
 [data-motion='on'] .game__shot { animation: shot-right 11s linear infinite; }
 [data-motion='on'] .game__shot--left { animation-name: shot-left; animation-delay: -5.5s; }
 [data-motion='on'] .game__splat { animation: splat-land 11s ease-out infinite; }
-[data-motion='on'] .game__splat--spool { animation-delay: -5.5s; }
+[data-motion='on'] .game__splat--logs { animation-delay: -5.5s; }
 [data-motion='on'] .is-away * { animation-play-state: paused !important; }
 @keyframes pine-sway { from { transform: rotate(-1.1deg); } to { transform: rotate(1.3deg); } }
 @keyframes flag-wave { from { transform: skewY(-3deg); } to { transform: skewY(4deg) scaleX(.95); } }
 @keyframes pop-up { 0%, 4% { transform: translateY(102%); } 9%, 24% { transform: none; } 30%, 100% { transform: translateY(102%); } }
 /* The strip is as wide as the gap, so moving it by its own width lands the ball on the other side. */
-@keyframes shot-right { 0%, 14.9% { opacity: 0; transform: none; } 15% { opacity: 1; transform: none; } 21% { opacity: 1; transform: translateX(100%); } 21.1%, 100% { opacity: 0; transform: translateX(100%); } }
-/* The fort player stands higher, so this one drops as it flies. */
-@keyframes shot-left { 0%, 14.9% { opacity: 0; transform: translateY(calc(var(--ground) * -.2)); } 15% { opacity: 1; transform: translateY(calc(var(--ground) * -.2)); } 21% { opacity: 1; transform: translateX(-100%); } 21.1%, 100% { opacity: 0; transform: translateX(-100%); } }
+@keyframes shot-right { 0%, 14.9% { opacity: 0; transform: none; } 15% { opacity: 1; transform: none; } 21% { opacity: 1; transform: translate(100%, calc(var(--ground) * .13)); } 21.1%, 100% { opacity: 0; transform: translate(100%, calc(var(--ground) * .13)); } }
+/* Both shots drop onto the cover as they fly. */
+@keyframes shot-left { 0%, 14.9% { opacity: 0; transform: translateY(calc(var(--ground) * var(--rise) * -1)); } 15% { opacity: 1; transform: translateY(calc(var(--ground) * var(--rise) * -1)); } 21% { opacity: 1; transform: translate(-100%, calc(var(--ground) * .23)); } 21.1%, 100% { opacity: 0; transform: translate(-100%, calc(var(--ground) * .23)); } }
 @keyframes splat-land { 0%, 21% { opacity: 0; transform: scale(.2); } 22.5% { opacity: 1; transform: scale(1.08); } 24%, 60% { opacity: 1; transform: none; } 68%, 100% { opacity: 0; transform: none; } }
 
 /* Each depth drifts at its own speed while scrolling. Browsers without this keep the still layers. */

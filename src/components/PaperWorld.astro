@@ -4,12 +4,13 @@
 // animation-timeline stays inline: the CSS minifier folds it into a shorthand that browsers reject.
 import { Image } from 'astro:assets';
 import { paperEdge } from '../lib/paper';
-import PaperKid from './PaperKid.astro';
 import pine from '../assets/art/prop_pine.webp';
 import flag from '../assets/art/layers/woods_flag.webp';
 import fort from '../assets/art/layers/woods_fort.webp';
-import spool from '../assets/art/layers/woods_spool.webp';
-import splat from '../assets/art/layers/splat.webp';
+import kidRed from '../assets/art/layers/woods_kid_red.webp';
+import kidYellow from '../assets/art/layers/woods_kid_yellow.webp';
+import logs from '../assets/art/layers/woods_logs.webp';
+import splat from '../assets/art/layers/woods_splat.webp';
 import sun from '../assets/art/layers/woods_sun.webp';
 
 interface Props {
@@ -43,14 +44,14 @@ const near = full ? [[-4, 78, 9], [8, 56, 7.5], [88, 82, 8.5], [79, 58, 10]] : [
     <div class="world__layer world__game" style="--drift: 20px; animation-timeline: scroll(root)">
       <div class="game__fort">
         <Image class="game__flag" src={flag} alt="" width={352} loading="eager" />
-        <div class="game__player game__player--fort"><PaperKid jersey="var(--splat)" marker="var(--scene-near)" /></div>
+        <div class="game__player game__player--fort"><Image src={kidRed} alt="" width={340} loading="eager" /></div>
         <Image src={fort} alt="" width={625} loading="eager" />
         <Image class="game__splat game__splat--fort" src={splat} alt="" width={160} loading="eager" />
       </div>
-      <div class="game__spool">
-        <div class="game__player game__player--spool"><PaperKid jersey="var(--sun)" marker="var(--splat)" /></div>
-        <Image src={spool} alt="" width={183} loading="eager" />
-        <Image class="game__splat game__splat--spool" src={splat} alt="" width={120} loading="eager" />
+      <div class="game__logs">
+        <div class="game__player game__player--logs"><Image src={kidYellow} alt="" width={340} loading="eager" /></div>
+        <Image src={logs} alt="" width={440} loading="eager" />
+        <Image class="game__splat game__splat--logs" src={splat} alt="" width={120} loading="eager" />
       </div>
       <div class="game__shot game__shot--right"><i></i></div>
       <div class="game__shot game__shot--left"><i></i></div>
