@@ -1,6 +1,6 @@
 # Logo
 
-The logo says "something is growing here" and "paint" at the same moment: the "o" in Grow is a blue paint splat with a sprout growing out of it. On its own, the splat and sprout are the symbol.
+The logo says "something is growing here" and "paintball" at the same moment. The "o" in Grow is a two-tone paintball that has split open like a seed, with a sprout growing from the seam. On its own, the paintball and sprout are the symbol.
 
 It's flat, with small straight facets as if cut with scissors. Paper texture belongs in the artwork and on mockups, not in the logo files.
 
@@ -25,16 +25,17 @@ npm run merch
 
 ## Using it
 
-- Leave clear space around it at least as wide as the stem of the sprout is tall.
+- Leave clear space around it of at least half the ball's width.
 - Use the full logo at 104px wide or more, and the symbol below that.
-- On yellow, use a one-color version or `symbol-on-color.svg`; the yellow leaf disappears without its paper edge.
+- On yellow, blue or green, use `symbol-on-color.svg` or a one-color version; without the paper edge, part of the ball or sprout disappears.
+- Keep blue on top and the seam tilted. Yellow on top looks like an orange, and a level seam looks like a game logo.
 - Don't recolor the parts, tilt the full logo on the site, or add shadows and outlines.
 - Don't put it next to the red paintball with leaves. That one looks like a tomato.
 
 ## Colors
 
-Splat `#3F7FDC` (the logo's own blue), stem and large leaf `scene-near`, small leaf `sun`, letters `ink` or `paper-raised`.
+Upper shell `#3F7FDC` (the logo's own blue), lower shell `sun`, sprout `scene-near`, letters `ink` or `paper-raised`.
 
 ## Before printing
 
-Search for similar marks. Sprouts, leaves and splats are common in logos.
+Search for similar marks. Sprouts, leaves and split circles are common in logos.

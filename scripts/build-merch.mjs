@@ -45,7 +45,7 @@ const items = {
     + (await place('symbol-on-color', 400, 460, 226)),
   stickers:
     cut(c['paper-raised'], 'M96 154L560 74L604 316L138 396Z') + (await place('logo', 350, 234, 380, -9.6))
-    + `<g filter="url(#lift)">${await place('symbol-on-color', 262, 560, 320, 8)}</g>`
+    + `<g filter="url(#lift)">${await place('symbol-on-color', 262, 560, 320, -4)}</g>`
     + cut(c.field, 'M470 430L730 462L700 690L442 660Z') + (await place('logo-one-color-white', 586, 560, 208, 7)),
   patch: cut(c.field, 'M400 70L522 90L628 154L700 254L728 376L706 500L640 606L540 682L418 714L294 700L186 640L108 544L74 424L88 300L146 190L238 110Z')
     + cut(c['paper-raised'], 'M400 112L506 130L598 186L660 274L684 378L666 484L608 578L522 644L416 670L308 658L214 606L148 522L118 420L130 312L180 216L260 146Z')

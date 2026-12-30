@@ -12,7 +12,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from shapely import affinity
-from shapely.geometry import Point, Polygon
+from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
 tokens = {t["name"]: t["value"]["recreational"] for t in json.loads(Path("design/tokens.json").read_text("utf8"))["color"]["tokens"]}
@@ -21,23 +21,7 @@ PAINT = "#3f7fdc"  # The logo's own blue; it isn't a site token.
 FONT = TTFont("src/assets/fonts/BowlbyOne-Regular.woff2")
 OUT = Path("src/assets/logo")
 
-# Paint arms: angle, reach, size of the round end, neck. Uneven on purpose, or it looks like a gear.
-ARMS = [(14, 108, 15, 9), (48, 86, 9, 7), (-22, 86, 8, 8), (-52, 112, 17, 10), (-98, 90, 9, 8),
-        (-128, 108, 14, 9), (-166, 84, 8, 8), (166, 110, 16, 10), (128, 92, 10, 8)]
-
-
-def splat(cx, cy, k, core=(63, 59), squash=.94):
-    parts = [affinity.translate(affinity.scale(Point(0, 0).buffer(1, quad_segs=32), core[0] * k, core[1] * k), cx, cy)]
-    for angle, reach, bulb, neck in ARMS:
-        c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle)) * squash
-        end = (cx + reach * k * c, cy - reach * k * s)
-        root = (cx + core[0] * k * .6 * c, cy - core[1] * k * .6 * s)
-        n = math.hypot(end[0] - root[0], end[1] - root[1])
-        px, py = -(end[1] - root[1]) / n * neck * k, (end[0] - root[0]) / n * neck * k
-        parts += [Polygon([(root[0] + px * 2, root[1] + py * 2), (end[0] + px * .7, end[1] + py * .7),
-                           (end[0] - px * .7, end[1] - py * .7), (root[0] - px * 2, root[1] - py * 2)]),
-                  Point(end).buffer(bulb * k)]
-    return unary_union(parts).buffer(13 * k).buffer(-13 * k).simplify(.7 * k)
+TILT = -15  # The seam leans; level, it looks like a game logo.
 
 
 def leaf(base, tip, bulge, tolerance, skew=.42):
@@ -49,14 +33,21 @@ def leaf(base, tip, bulge, tolerance, skew=.42):
     return affinity.translate(shape, *base).simplify(tolerance)
 
 
-def symbol(cx=0, cy=0, k=1.0, height=74):
-    """Splat, stem, big leaf, small leaf."""
-    x, y, h = cx - 2 * k, cy + 34 * k, height * k
-    stem = Polygon([(x - 12 * k, y), (x - 12 * k, y - h * .5), (x - 6 * k, y - h), (x + 12 * k, y - h),
-                    (x + 8 * k, y - h * .5), (x + 10 * k, y + 1 * k)])
-    big = leaf((x, y - h + 10 * k), (x + 82 * k, y - h - 88 * k), (33 * k, 31 * k), .6 * k)
-    small = leaf((x + 4 * k, y - h + 13 * k), (x - 72 * k, y - h - 52 * k), (27 * k, 27 * k), .6 * k)
-    return splat(cx, cy, k), stem, big, small
+def symbol(cx=0, cy=0, r=100):
+    """A two-tone paintball split like a seed: lower shell, cracked upper shell, sprout."""
+    k = r / 80
+    at = lambda points: Polygon([(cx + x * k, cy + y * k) for x, y in points])
+    lean = lambda shape: affinity.rotate(shape, TILT, origin=(cx, cy))
+    # A circle cut with scissors: 22 short straight edges, very slightly uneven.
+    wobble = [0, .5, -.6, .3, -.2, .7, -.5, .1, -.7, .4, 0]
+    ball = at([(80 * (1 + wobble[i % 11] / 100) * math.cos(math.tau * i / 22), 80 * (1 + wobble[i % 11] / 100) * math.sin(math.tau * i / 22)) for i in range(22)])
+    below, seam = lean(at([(-400, 0), (400, 0), (400, 400), (-400, 400)])), lean(at([(-400, -3.6), (400, -3.6), (400, 3.6), (-400, 3.6)]))
+    crack = at([(-38, -95), (-14, 8), (14, 8), (32, -95)])
+    stem = at([(-9, 4), (-9, -60), (-6, -104), (9, -104), (8, -60), (10, 2)]).difference(below).difference(seam)
+    big = leaf((cx - k, cy - 94 * k), (cx + 66 * k, cy - 166 * k), (27 * k, 25 * k), .5 * k)
+    small = leaf((cx + 4 * k, cy - 91 * k), (cx - 62 * k, cy - 136 * k), (22 * k, 22 * k), .5 * k)
+    sprout = unary_union([part.buffer(.05) for part in (stem, big, small)]).simplify(.1)
+    return ball.intersection(below).difference(seam), ball.difference(below).difference(seam).difference(crack), sprout
 
 
 def d(shape):
@@ -82,29 +73,25 @@ backing = lambda shapes, by: unary_union(shapes).buffer(by).buffer(by * .7).buff
 
 
 def paint(shapes):
-    s, stem, big, small = shapes
-    return path(d(s), PAINT) + path(d(unary_union([stem, big])), LEAF) + path(d(small), SUN)
+    lower, upper, sprout = shapes
+    return path(d(lower), SUN) + path(d(upper), PAINT) + path(d(sprout), LEAF)
 
 
-def single(shapes, gap, fill):
-    """One color: thin gaps keep the parts apart."""
-    s, stem, big, small = shapes
-    plant = unary_union([stem, big]).difference(small.buffer(gap))
-    return path(d(s.difference(unary_union([plant, small]).buffer(gap))) + d(plant) + d(small), fill)
+def single(shapes, fill):
+    """One color works as is, because the seam and the crack keep the parts apart."""
+    return path("".join(d(s) for s in shapes), fill)
 
 
 def wordmark(style, ink):
-    size, k, room = 150, .62, 8 if style == "backed" else 4
+    size, room = 150, 8 if style == "backed" else 5
     first, x = letters("GR", size)
-    shapes = symbol(0, -53, k, 88)
-    move = x + room - shapes[0].bounds[0]
-    shapes = [affinity.translate(s, move, 0) for s in shapes]
-    last, width = letters("W", size, shapes[0].bounds[2] + room)
+    shapes = symbol(x + room + 54, -53, 54)
+    last, width = letters("W", size, x + (room + 54) * 2)
     fit = size * width / letters("PAINTBALL", size)[1]
     second, _ = letters("PAINTBALL", fit, 0, fit * .85)
     body = path(first + last + second, ink)
     if style == "single":
-        body += single(shapes, 3, ink)
+        body += single(shapes, ink)
     else:
         body += (path(d(backing(shapes, 6)), ink) if style == "backed" else "") + paint(shapes)
     top = unary_union(shapes).bounds[1] - 8
@@ -133,7 +120,7 @@ save(OUT / "logo-one-color-white.svg", *wordmark("single", "#ffffff"))
 mark = symbol()
 save(OUT / "symbol.svg", paint(mark), square(mark, 8))
 save(OUT / "symbol-on-color.svg", path(d(backing(mark, 11)), PAPER) + paint(mark), square(mark, 14))
-save(OUT / "symbol-one-color-dark.svg", single(mark, 5, INK), square(mark, 8))
-save(OUT / "symbol-one-color-white.svg", single(mark, 5, "#ffffff"), square(mark, 8))
+save(OUT / "symbol-one-color-dark.svg", single(mark, INK), square(mark, 8))
+save(OUT / "symbol-one-color-white.svg", single(mark, "#ffffff"), square(mark, 8))
 Path("public").mkdir(exist_ok=True)
 save("public/favicon.svg", path(d(backing(mark, 9)), PAPER) + paint(mark), square(mark, 10))

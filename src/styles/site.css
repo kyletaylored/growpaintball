@@ -12,7 +12,7 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 /* Small enough on a phone that the action and the menu fit beside it from about 360px; narrower, they drop below. */
 .gp a.wordmark { display: inline-flex; align-items: center; min-height: 48px; color: var(--ink); }
 /* The letters take the link's color, so they stay visible in high-contrast modes. */
-.wordmark svg { display: block; width: 124px; height: auto; color: inherit; }
+.wordmark svg { display: block; width: 112px; height: auto; color: inherit; }
 .site-header__controls { display: flex; align-items: center; gap: var(--space-2); }
 .gp .site-header__controls .gp-button { padding-inline: var(--space-3); }
 .gp a.header-action { color: var(--on-field); text-decoration: none; }
@@ -145,7 +145,7 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 
 
 @media (min-width: 560px) {
-  .wordmark svg { width: 152px; }
+  .wordmark svg { width: 136px; }
 }
 
 @media (min-width: 760px) {
