@@ -1,0 +1,16 @@
+{
+  "name": "Sample: Discover Paintball at Pine Hollow",
+  "event_type": "discover_day",
+  "event_status": "scheduled",
+  "field": "sample-pine-hollow",
+  "start_date": "2027-03-13",
+  "start_time": "10:00",
+  "end_time": "14:00",
+  "summary": "A made-up day that shows how a Discover Paintball listing looks.",
+  "details": "Sample text. The field sets newcomers up in their own group, with one staff member to show them the ropes.\n\nYou’ll meet your group, get your gear, hear the safety talk and practice at the target range. Then you play short, easy games together, with breaks in between.",
+  "cost": "Sample: the field will list what’s included",
+  "minimum_age": 10,
+  "beginner_friendly": true,
+  "sign_up": "here",
+  "preview": true
+}

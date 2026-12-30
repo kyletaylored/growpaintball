@@ -5,6 +5,8 @@ import { getCollection, getEntry, type CollectionEntry, type CollectionKey } fro
 export type Entry<Name extends CollectionKey> = CollectionEntry<Name>['data'] & { slug: string };
 
 export type Field = Entry<'fields'>;
+/** An event together with the field that hosts it. */
+export type FieldEvent = Omit<Entry<'events'>, 'field'> & { field: Field; ends: string };
 export type GearItem = Entry<'gear_items'>;
 export type WayToPlay = Entry<'ways_to_play'>;
 export type Sponsor = Entry<'sponsors'>;
@@ -25,6 +27,20 @@ const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order;
 /** Only approved fields are ever listed. */
 export const getFields = async (): Promise<Field[]> =>
   (await all('fields')).filter((f) => f.listing_status === 'approved').sort((a, b) => a.name.localeCompare(b.name));
+
+/** Every announced event, soonest first, joined to its field. Past ones are hidden in the browser, so the site needn't be rebuilt daily. */
+export async function getEvents(): Promise<FieldEvent[]> {
+  const [events, fields] = await Promise.all([all('events'), getFields()]);
+  return events
+    .filter((event) => event.event_status !== 'draft')
+    .map((event) => {
+      const field = fields.find((f) => f.slug === event.field);
+      if (!field) throw new Error(`Event "${event.slug}" names a field that isn't approved or doesn't exist: ${event.field}`);
+      const ends = event.end_date ?? event.start_date;
+      return { ...event, field, ends, end_date: ends === event.start_date ? undefined : ends };
+    })
+    .sort((a, b) => `${a.start_date}${a.start_time}`.localeCompare(`${b.start_date}${b.start_time}`));
+}
 
 export const getGearItems = async (): Promise<GearItem[]> =>
   (await all('gear_items')).filter((g) => g.gear_status === 'listed').sort((a, b) => a.end_date.localeCompare(b.end_date));

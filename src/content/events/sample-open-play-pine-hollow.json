@@ -1,0 +1,16 @@
+{
+  "name": "Sample: Open play Saturday",
+  "event_type": "open_play",
+  "event_status": "scheduled",
+  "field": "sample-pine-hollow",
+  "start_date": "2027-03-27",
+  "start_time": "09:00",
+  "end_time": "16:00",
+  "summary": "A made-up walk-on day, when you turn up and the staff make the teams.",
+  "details": "Sample text. A real listing explains check-in, rentals and how teams are made.",
+  "cost": "Sample: set by the field",
+  "minimum_age": 10,
+  "beginner_friendly": true,
+  "sign_up": "none",
+  "preview": true
+}

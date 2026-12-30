@@ -1,6 +1,6 @@
 // The one place forms are sent from, and the definition of what each form holds.
 // Nothing is sent until PUBLIC_INTAKE_URL is set when the site is built.
-import { conditionValues, contactTopicValues, gearCategoryValues } from './options';
+import { conditionValues, contactTopicValues, gearCategoryValues, groupSizeValues, youngestAgeValues } from './options';
 
 export interface FormFieldSpec {
   name: string;
@@ -44,6 +44,25 @@ export const forms = {
       name,
       email,
       { name: 'message', label: 'Message', type: 'textarea', required: true },
+    ],
+  },
+  discover: {
+    submitLabel: 'Tell me about days near me',
+    success: 'Thanks. We’ll email you when there’s a Discover Paintball day near you.',
+    fields: [email, { name: 'city_state', label: 'City and state', type: 'text', required: true, autocomplete: 'address-level2' }],
+  },
+  // Sent with the event's and field's slugs, so the service can pass each sign-up to the right field.
+  event_signup: {
+    submitLabel: 'Save my spot',
+    success: 'Thanks. Your sign-up has been received. The field will email you what to do next.',
+    fields: [
+      name,
+      email,
+      { name: 'group_size', label: 'Group size', type: 'select', required: true, options: choices(groupSizeValues) },
+      { name: 'youngest_age', label: 'Age group of the youngest player', type: 'select', required: true, options: choices(youngestAgeValues) },
+      { name: 'note', label: 'Anything the field should know?', type: 'textarea', required: false, hint: 'For example, “I’m coming alone and feeling nervous.” Please leave out children’s names and medical details.' },
+      { name: 'confirm_adult', label: 'I’m 18 or older. Any children in my group will have a parent or guardian with them.', type: 'checkbox', required: true },
+      { name: 'confirm_share', label: 'Share these answers with the field that hosts this day.', type: 'checkbox', required: true },
     ],
   },
   donation: {

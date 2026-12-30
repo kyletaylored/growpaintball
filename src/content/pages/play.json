@@ -164,6 +164,14 @@
       "heading": "Ways to play"
     },
     {
+      "_key": "discover",
+      "_type": "event_list",
+      "heading": "Don’t want to go alone?",
+      "intro": "Join a Discover Paintball day and play with other people who are new.",
+      "event_type": "discover_day",
+      "limit": 3
+    },
+    {
       "_key": "questions",
       "_type": "faq",
       "heading": "First-timer questions",
@@ -178,12 +186,12 @@
       "heading": "Ready to try it?",
       "actions": [
         {
-          "label": "Find a field",
-          "path": "/fields"
+          "label": "Discover Paintball",
+          "path": "/discover"
         },
         {
-          "label": "Ask us a question",
-          "path": "/contact"
+          "label": "Find a field",
+          "path": "/fields"
         }
       ]
     }

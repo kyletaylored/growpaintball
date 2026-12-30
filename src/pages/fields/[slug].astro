@@ -1,23 +1,26 @@
 ---
 import { Image } from 'astro:assets';
 import Button from '../../components/Button.astro';
+import EventList from '../../components/EventList.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import Section from '../../components/sections/Section.astro';
 import Tag from '../../components/Tag.astro';
 import Base from '../../layouts/Base.astro';
-import { getFields, type Field } from '../../lib/content';
+import { getEvents, getFields, type Field, type FieldEvent } from '../../lib/content';
 import { formatDate, sentenceCase } from '../../lib/format';
 import { breadcrumbs } from '../../lib/seo';
 import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
-  return (await getFields()).map((field) => ({ params: { slug: field.slug }, props: { field } }));
+  const [fields, events] = await Promise.all([getFields(), getEvents()]);
+  return fields.map((field) => ({ params: { slug: field.slug }, props: { field, events: events.filter((event) => event.field.slug === field.slug) } }));
 }
 
 interface Props {
   field: Field;
+  events: FieldEvent[];
 }
-const { field } = Astro.props;
+const { field, events } = Astro.props;
 const address = `${field.street_address}, ${field.city}, ${field.state} ${field.zip}`;
 const absolute = (path: string) => new URL(withBase(path), Astro.site).href;
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${field.latitude},${field.longitude}`)}`;
@@ -81,6 +84,10 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
       </>
     )}
   </Section>
+  <Section heading="Coming up here" id="events">
+    <EventList events={events} showField={false} empty="No events are listed here right now. Ask the field about its regular days." />
+    <Button path="/events" variant="quiet">All events</Button>
+  </Section>
   <Section heading="Photos" tone="sun" center>
     <ul class="photo-grid">
       {field.photos.length > 0 ? (
@@ -92,7 +99,7 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
       )}
     </ul>
   </Section>
-  <Section heading="Why we list it" sheet>
+  <Section heading="Why we list it" sheet tone="meadow">
     <p>{field.why_selected}</p>
     <p class="gp-small">Last reviewed {formatDate(field.date_reviewed)}.</p>
   </Section>

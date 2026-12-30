@@ -1,0 +1,170 @@
+---
+import type { FieldEvent } from '../lib/content';
+import type { EventFacts } from '../lib/events';
+import { eventTypeNames, eventTypeValues } from '../lib/options';
+import { withBase } from '../lib/url';
+import EventCard from './EventCard.astro';
+import FormField from './FormField.astro';
+
+interface Props {
+  events: FieldEvent[];
+}
+const { events } = Astro.props;
+const facts = (event: FieldEvent): EventFacts => ({
+  start: event.start_date, end: event.ends, type: event.event_type, name: event.name,
+  place: `${event.field.name} ${event.field.city} ${event.field.state}`, beginner: event.beginner_friendly,
+  note: event.event_status === 'scheduled' ? undefined : event.event_status,
+});
+const days = [['Sun', 'Sunday'], ['Mon', 'Monday'], ['Tue', 'Tuesday'], ['Wed', 'Wednesday'], ['Thu', 'Thursday'], ['Fri', 'Friday'], ['Sat', 'Saturday']];
+---
+
+{/* One per page. The list is complete on its own; the script adds the search and the calendar. */}
+<div class="event-finder">
+  <form class="gp-form event-search" role="search" aria-label="Search events" hidden>
+    <FormField id="event-text" name="text" label="Field, city or state" markOptional={false} />
+    <FormField id="event-type" name="type" label="Kind of event" type="select" options={eventTypeValues.map((value) => ({ value, label: eventTypeNames[value] }))} emptyLabel="Any" markOptional={false} />
+    <label class="check"><input type="checkbox" name="beginner" /><span>Good for beginners</span></label>
+  </form>
+
+  <div class="calendar gp-cut" hidden>
+    <div class="calendar__bar">
+      <button class="gp-button gp-button--quiet gp-cut" type="button" data-move="-1" aria-label="Previous month">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <h3 class="calendar__month" id="calendar-month" aria-live="polite"></h3>
+      <button class="gp-button gp-button--quiet gp-cut" type="button" data-move="1" aria-label="Next month">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+    <table aria-labelledby="calendar-month">
+      <thead><tr>{days.map(([short, long]) => <th scope="col"><abbr title={long}>{short}</abbr></th>)}</tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="event-count">
+    <p role="status">{events.length} events</p>
+    <button class="gp-button gp-button--quiet gp-cut event-clear" type="button" hidden>Show all events</button>
+  </div>
+  <ul class="gp-steps event-results">
+    {events.map((event) => <li data-ends={event.ends} data-facts={JSON.stringify(facts(event))}><EventCard event={event} /></li>)}
+  </ul>
+  <p class="event-none" hidden={events.length > 0}>Nothing to show here. Try another search, or <a class="text-link" href={withBase('/discover#near-me')}>hear about beginner days near you</a>.</p>
+</div>
+
+<script>
+  import { eventMatches, monthWeeks, moveMonth, onDay, today, type EventFacts } from '../lib/events';
+
+  const root = document.querySelector<HTMLElement>('.event-finder');
+  if (root) {
+    const now = today();
+    const items = [...root.querySelectorAll<HTMLElement>('.event-results > li')]
+      .map((li) => ({ li, facts: JSON.parse(li.dataset.facts!) as EventFacts }));
+    for (const { li, facts } of items) li.hidden = facts.end < now;
+    const coming = items.filter(({ facts }) => facts.end >= now);
+    const form = root.querySelector<HTMLFormElement>('.event-search')!;
+    const calendar = root.querySelector<HTMLElement>('.calendar')!;
+    const title = calendar.querySelector<HTMLElement>('.calendar__month')!;
+    const body = calendar.querySelector<HTMLElement>('tbody')!;
+    const moves = [...calendar.querySelectorAll<HTMLButtonElement>('[data-move]')];
+    const status = root.querySelector<HTMLElement>('[role=status]')!;
+    const clear = root.querySelector<HTMLButtonElement>('.event-clear')!;
+    const none = root.querySelector<HTMLElement>('.event-none')!;
+    const say = (date: string, options: Intl.DateTimeFormatOptions) =>
+      new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...options }).format(new Date(`${date}T00:00:00Z`));
+
+    // Open on the month of the next event, and stop at the last one.
+    const firstMonth = now.slice(0, 7);
+    const lastMonth = coming.reduce((last, { facts }) => (facts.end.slice(0, 7) > last ? facts.end.slice(0, 7) : last), firstMonth);
+    const nextStart = coming[0]?.facts.start ?? now;
+    let month = (nextStart < now ? now : nextStart).slice(0, 7);
+    let day = '';
+
+    const filters = () => {
+      const data = new FormData(form);
+      return { text: String(data.get('text') ?? ''), type: String(data.get('type') ?? ''), beginner: data.has('beginner'), day };
+    };
+
+    const draw = () => {
+      title.textContent = say(`${month}-01`, { month: 'long', year: 'numeric' });
+      const match = { ...filters(), day: '' };
+      const shown = coming.filter(({ facts }) => eventMatches(facts, match));
+      body.replaceChildren(...monthWeeks(month).map((week) => {
+        const row = document.createElement('tr');
+        for (const date of week) {
+          const cell = row.insertCell();
+          if (!date) continue;
+          const number = String(Number(date.slice(8)));
+          const found = date < now ? [] : shown.filter(({ facts }) => onDay(facts, date));
+          if (found.length === 0) {
+            cell.textContent = number;
+            if (date === now) cell.setAttribute('aria-current', 'date');
+            continue;
+          }
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.dataset.day = date;
+          if (date === now) button.setAttribute('aria-current', 'date');
+          button.setAttribute('aria-pressed', String(date === day));
+          const big = document.createElement('b');
+          const spoken = document.createElement('i');
+          spoken.className = 'visually-hidden';
+          spoken.textContent = `${say(date, { weekday: 'long' })}, ${say(date, { month: 'long' })} `;
+          big.append(spoken, number);
+          button.append(big, ...found.map(({ facts }) => {
+            const chip = document.createElement('span');
+            chip.dataset.type = facts.type;
+            chip.textContent = `${facts.name}${facts.note ? ` (${facts.note})` : ''} `;
+            return chip;
+          }));
+          cell.append(button);
+        }
+        return row;
+      }));
+      for (const button of moves) {
+        const to = moveMonth(month, Number(button.dataset.move));
+        button.setAttribute('aria-disabled', String(to < firstMonth || to > lastMonth));
+      }
+    };
+
+    const search = () => {
+      const match = filters();
+      let count = 0;
+      for (const { li, facts } of coming) {
+        li.hidden = !eventMatches(facts, match);
+        if (!li.hidden) count += 1;
+      }
+      status.textContent = `${count} ${count === 1 ? 'event' : 'events'}${day ? ` on ${say(day, { month: 'long', day: 'numeric' })}` : ''}`;
+      none.hidden = count > 0;
+      clear.hidden = !(match.text || match.type || match.beginner || day);
+    };
+
+    const update = () => { day = ''; search(); draw(); };
+    form.hidden = false;
+    calendar.hidden = false;
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('input', update);
+    for (const button of moves) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        month = moveMonth(month, Number(button.dataset.move));
+        // A chosen day belongs to the month it was chosen in.
+        update();
+      });
+    }
+    body.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-day]');
+      if (!button) return;
+      day = day === button.dataset.day ? '' : button.dataset.day!;
+      for (const other of body.querySelectorAll('button')) other.setAttribute('aria-pressed', String(other.dataset.day === day));
+      search();
+    });
+    clear.addEventListener('click', () => {
+      form.reset();
+      update();
+      // The button hides itself, so give the keyboard somewhere to be.
+      form.querySelector<HTMLElement>('input')!.focus();
+    });
+    update();
+  }
+</script>

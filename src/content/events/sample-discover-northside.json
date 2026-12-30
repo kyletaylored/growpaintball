@@ -1,0 +1,16 @@
+{
+  "name": "Sample: Discover Paintball at Northside",
+  "event_type": "discover_day",
+  "event_status": "scheduled",
+  "field": "sample-northside",
+  "start_date": "2027-04-10",
+  "start_time": "09:30",
+  "end_time": "13:00",
+  "summary": "A made-up day for newcomers on a smaller, open field.",
+  "details": "Sample text. The field sets newcomers up in their own group, with one staff member to show them the ropes.\n\nYou’ll meet your group, get your gear, hear the safety talk and practice at the target range. Then you play short, easy games together, with breaks in between.",
+  "cost": "Sample: the field will list what’s included",
+  "minimum_age": 12,
+  "beginner_friendly": true,
+  "sign_up": "here",
+  "preview": true
+}

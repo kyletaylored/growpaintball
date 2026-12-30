@@ -1,0 +1,41 @@
+{
+  "title": "Events",
+  "search_title": "Paintball events: beginner days, scenario games and tournaments",
+  "search_description": "Find paintball events by date, place and kind: Discover Paintball days for beginners, open play, scenario games and tournaments at fields we list.",
+  "sections": [
+    {
+      "_key": "hero",
+      "_type": "hero",
+      "heading": "Find a day to play",
+      "body": "Beginner days, open play, scenario games and tournaments. The events shown now are samples.",
+      "actions": [
+        {
+          "label": "New to paintball?",
+          "path": "/discover"
+        }
+      ]
+    },
+    {
+      "_key": "calendar",
+      "_type": "event_finder",
+      "heading": "What’s coming up"
+    },
+    {
+      "_key": "host",
+      "_type": "cta",
+      "heading": "Run a field?",
+      "intro": "Tell us about your event, or host a Discover Paintball day.",
+      "actions": [
+        {
+          "label": "Add an event",
+          "path": "/contact?topic=event"
+        },
+        {
+          "label": "About Discover Paintball",
+          "path": "/discover#host"
+        }
+      ]
+    }
+  ],
+  "preview": true
+}

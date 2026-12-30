@@ -1,0 +1,98 @@
+{
+  "title": "Discover Paintball",
+  "search_title": "Discover Paintball: a first day with other beginners",
+  "search_description": "Want to try paintball but don’t want to go alone? A Discover Paintball day puts you in a group of beginners, with rental gear and someone to help.",
+  "sections": [
+    {
+      "_key": "hero",
+      "_type": "hero",
+      "heading": "Discover Paintball",
+      "body": "Want to try it, but not alone? Join a group of people who are new too. Come as a stranger, leave with friends.",
+      "actions": [
+        {
+          "label": "Find a day",
+          "path": "/discover#days"
+        },
+        {
+          "label": "Tell me about days near me",
+          "path": "/discover#near-me"
+        }
+      ]
+    },
+    {
+      "_key": "how",
+      "_type": "steps",
+      "heading": "How it works",
+      "steps": [
+        {
+          "title": "Save your spot",
+          "body": "Pick a day at a field near you. Come alone, or bring a friend or your family."
+        },
+        {
+          "title": "Meet your group",
+          "body": "The field puts newcomers together, with one person to show you around."
+        },
+        {
+          "title": "Play together",
+          "body": "Learn the rules, try the target range, then play short, easy games."
+        }
+      ]
+    },
+    {
+      "_key": "included",
+      "_type": "card_grid",
+      "heading": "What to count on",
+      "cards": [
+        {
+          "title": "People like you",
+          "body": "Everyone in your group is new, or close to it."
+        },
+        {
+          "title": "Someone to ask",
+          "body": "One staff member stays with your group all day."
+        },
+        {
+          "title": "Gear to borrow",
+          "body": "A mask, a marker (the tool that shoots paintballs) and air."
+        },
+        {
+          "title": "Your own pace",
+          "body": "Sit out a game whenever you like. No one will mind."
+        }
+      ]
+    },
+    {
+      "_key": "days",
+      "_type": "event_list",
+      "heading": "Coming up",
+      "event_type": "discover_day",
+      "limit": 3
+    },
+    {
+      "_key": "near-me",
+      "_type": "form",
+      "heading": "Nothing near you yet?",
+      "intro": "Tell us where you are, and we’ll let you know.",
+      "form": "discover"
+    },
+    {
+      "_key": "questions",
+      "_type": "faq",
+      "heading": "Good to know",
+      "audiences": [
+        "discover"
+      ]
+    },
+    {
+      "_key": "host",
+      "_type": "text",
+      "heading": "Host a day at your field",
+      "body": "Discover Paintball is a simple way to turn curious people into regulars. We list your day and take sign-ups. You get to know who’s coming before they arrive.\n\nWe ask that newcomers get their own group, a staff member who stays with them, clean rental gear and games kept apart from experienced players.",
+      "link": {
+        "label": "Ask about hosting",
+        "path": "/contact?topic=event"
+      }
+    }
+  ],
+  "preview": true
+}

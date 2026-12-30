@@ -118,6 +118,45 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
   .field-search > .actions, .field-search > p { grid-column: 1 / -1; }
 }
 
+[data-live][hidden] { display: none !important; }
+/* Events: a search and a month on top, matching events below. */
+.event-finder { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-5); }
+.event-finder [hidden], .event-list [hidden] { display: none !important; }
+.event-list { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+.event-list > .gp-steps { align-self: stretch; }
+.event-list > .gp-steps, .event-results { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+.event-list li, .event-results li { display: flex; min-width: 0; }
+.event-card { flex: 1; }
+.gp .event-card .gp-button { margin-top: auto; }
+/* One or two events sit in the middle instead of leaving a gap on the right. */
+.event-list > .gp-steps:not(:has(> :nth-child(3))) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 360px)); justify-content: center; }
+.gp .event-date { align-self: flex-start; display: flex; flex-direction: column; min-width: 72px; padding: var(--space-2) var(--space-3); background: var(--field); color: var(--on-field); text-align: center; font-weight: 700; clip-path: polygon(0 3%, 100% 0, 97% 100%, 3% 97%); }
+.event-date b { font: 400 32px/36px var(--font-display); }
+.event-count { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 48px; font-weight: 700; }
+.calendar { padding: var(--space-3); }
+.calendar__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.calendar__bar .gp-button { --sheet: var(--paper-sunk); width: 48px; padding: 0; }
+.calendar__bar .gp-button[aria-disabled='true'] { color: var(--ink-muted); cursor: not-allowed; opacity: .5; }
+.calendar table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 2px; }
+.calendar th { padding-block: var(--space-2); font-size: 15px; }
+.calendar abbr { text-decoration: none; }
+.calendar td { height: 48px; padding: var(--space-1); background: var(--paper); text-align: center; vertical-align: top; }
+.calendar td:empty { background: none; }
+.calendar [aria-current] { box-shadow: inset 0 0 0 2px var(--field); }
+.calendar td:has(button) { padding: 0; }
+.calendar td button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; height: 100%; min-height: 48px; padding: var(--space-1); border: 0; background: var(--sun); color: var(--on-sun); font: inherit; cursor: pointer; }
+.calendar td button[aria-pressed='true'] { background: var(--field); color: var(--on-field); outline-offset: 1px; }
+/* On a phone the whole day is a yellow square; there is room for names from tablet size. */
+.calendar td span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 760px) {
+  .calendar { padding: var(--space-4); }
+  .calendar td { height: 88px; padding: var(--space-2); text-align: left; }
+  .calendar td button { align-items: flex-start; min-height: 88px; padding: var(--space-2); text-align: left; }
+  /* Two names fit; the rest are still read out. */
+  .calendar td span:not(:nth-of-type(n + 3)) { position: static; width: auto; height: auto; clip-path: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 15px; line-height: 19px; }
+  .gp .event-search { grid-template-columns: 1fr 1fr auto; align-items: end; max-width: none; column-gap: var(--space-4); }
+}
+
 /* A slot waiting for a real photo. */
 .photo-grid { align-self: stretch; display: grid; gap: var(--space-4); list-style: none; padding: 0 !important; }
 @media (min-width: 640px) { .photo-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }

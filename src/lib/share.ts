@@ -13,6 +13,7 @@ const fallback: Share = { image: logo, alt: 'The Grow Paintball logo on a paper 
 
 const sections: Record<string, Share> = {
   play: { image: castle, alt: 'A purple paper castle at sunset' },
+  events: { image: turf, alt: 'A bright paper arena with a green field and colorful bunkers' },
   fields: { image: turf, alt: 'A bright paper arena with a green field and colorful bunkers' },
 };
 

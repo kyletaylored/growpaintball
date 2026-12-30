@@ -1,10 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 // Draws a page's ordered sections. The page loads the data; nothing below this reads content.
-import type { Faq, Field, GearItem, ImpactReport, MerchItem, Section as PageSection, Sponsor, WayToPlay } from '../../lib/content';
+import type { Faq, Field, FieldEvent, GearItem, ImpactReport, MerchItem, Section as PageSection, Sponsor, WayToPlay } from '../../lib/content';
 import { withBase } from '../../lib/url';
 import AmountPicker from '../AmountPicker.astro';
 import Button from '../Button.astro';
+import EventFinder from '../EventFinder.astro';
+import EventList from '../EventList.astro';
 import FaqList from '../FaqList.astro';
 import FieldFinder from '../FieldFinder.astro';
 import GearCard from '../GearCard.astro';
@@ -34,8 +36,9 @@ interface Props {
   gear?: GearItem[];
   merch?: MerchItem[];
   fields?: Field[];
+  events?: FieldEvent[];
 }
-const { sections, draft = false, report, sponsors = [], faqs = [], ways = [], gear = [], merch = [], fields = [] } = Astro.props;
+const { sections, draft = false, report, sponsors = [], faqs = [], ways = [], gear = [], merch = [], fields = [], events = [] } = Astro.props;
 // Bands take turns, so no two neighbours share a color.
 const tones = ['paper', 'field', 'sun', 'meadow'] as const;
 const cutouts = [{ src: pine }, { src: spool }, { src: splat, floating: true }];
@@ -177,6 +180,23 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
       return (
         <Section heading={section.heading} intro={section.intro} id={section._key} tone="paper" draft={label}>
           <FieldFinder fields={fields} />
+        </Section>
+      );
+    case 'event_finder':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone="paper" draft={label}>
+          <EventFinder events={events} />
+        </Section>
+      );
+    case 'event_list':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} draft={label}>
+          <EventList
+            events={events.filter((event) => !section.event_type || event.event_type === section.event_type)}
+            limit={section.limit}
+            empty="Nothing is on the calendar yet. New days are added as fields sign up."
+          />
+          <Button path="/events" variant="quiet">See all events</Button>
         </Section>
       );
     case 'gear_list':

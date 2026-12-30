@@ -1,0 +1,114 @@
+---
+import Button from '../../components/Button.astro';
+import IntakeForm from '../../components/IntakeForm.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import Section from '../../components/sections/Section.astro';
+import Tag from '../../components/Tag.astro';
+import Base from '../../layouts/Base.astro';
+import { getEvents, type FieldEvent } from '../../lib/content';
+import { formatEventDates, formatTime } from '../../lib/format';
+import { eventTypeNames } from '../../lib/options';
+import { breadcrumbs, ORGANIZATION } from '../../lib/seo';
+import { withBase } from '../../lib/url';
+
+export async function getStaticPaths() {
+  return (await getEvents()).map((event) => ({ params: { slug: event.slug }, props: { event } }));
+}
+
+interface Props {
+  event: FieldEvent;
+}
+const { event } = Astro.props;
+const { field } = event;
+const dates = formatEventDates(event.start_date, event.ends);
+const absolute = (path: string) => new URL(withBase(path), Astro.site).href;
+const discover = event.event_type === 'discover_day';
+const open = event.event_status === 'scheduled';
+---
+
+<Base title={`${event.name}, ${field.city}, ${field.state}`} description={`${eventTypeNames[event.event_type]} at ${field.name} in ${field.city}, ${field.state} on ${dates}. Times, ages, cost and how to join.`} path={`/events/${event.slug}`}>
+  {!event.preview && !field.preview && (
+    <JsonLd
+      data={{
+        '@graph': [
+          {
+            '@type': 'SportsEvent',
+            name: event.name,
+            description: event.summary,
+            url: absolute(`/events/${event.slug}`),
+            startDate: `${event.start_date}T${event.start_time}`,
+            endDate: `${event.ends}T${event.end_time}`,
+            eventStatus: `https://schema.org/${event.event_status === 'cancelled' ? 'EventCancelled' : 'EventScheduled'}`,
+            eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+            location: {
+              '@type': 'Place',
+              name: field.name,
+              address: { '@type': 'PostalAddress', streetAddress: field.street_address, addressLocality: field.city, addressRegion: field.state, postalCode: field.zip, addressCountry: 'US' },
+            },
+            organizer: discover ? { '@type': 'Organization', name: ORGANIZATION, url: absolute('/') } : { '@type': 'Organization', name: field.name, url: field.website },
+          },
+          breadcrumbs([
+            { name: 'Home', url: absolute('/') },
+            { name: 'Events', url: absolute('/events') },
+            { name: event.name, url: absolute(`/events/${event.slug}`) },
+          ]),
+        ],
+      }}
+    />
+  )}
+  <Section sheet center tone="field">
+    <div class="gp-tags">
+      <Tag plain>{eventTypeNames[event.event_type]}</Tag>
+      {event.preview && <Tag>Sample event</Tag>}
+    </div>
+    <h1 class="display-lg">{event.name}</h1>
+    <p class="body-lg">{event.summary}</p>
+    <p class="event-over" data-ends={event.ends} hidden><strong>This event is over.</strong></p>
+    {event.event_status === 'full' && <p><strong>This event is full.</strong></p>}
+    {event.event_status === 'cancelled' && <p><strong>This event is cancelled.</strong></p>}
+    <div class="actions">
+      {open && event.sign_up === 'here' && <a class="gp-button gp-cut" href="#join" data-live>Save my spot</a>}
+      {open && event.sign_up === 'field' && <a class="gp-button gp-cut" href={event.sign_up_link} data-live>Sign up with the field</a>}
+      <Button path="/events" variant="quiet">All events</Button>
+    </div>
+  </Section>
+  <Section heading="When and where" sheet tone="meadow">
+    <dl class="gp-facts">
+      <dt>Date</dt>
+      <dd>{dates}</dd>
+      <dt>Time</dt>
+      <dd>{formatTime(event.start_time)} to {formatTime(event.end_time)}, local time{event.end_date ? ', on the first and last day' : ''}</dd>
+      <dt>Field</dt>
+      <dd><a class="text-link" href={withBase(`/fields/${field.slug}`)}>{field.name}</a></dd>
+      <dt>Address</dt>
+      <dd>{field.street_address}, {field.city}, {field.state} {field.zip}</dd>
+      <dt>Ages</dt>
+      <dd>{event.minimum_age} and up</dd>
+      <dt>Cost</dt>
+      <dd>{event.cost}</dd>
+      <dt>Rental gear</dt>
+      <dd>{field.rentals ? 'Included or available' : 'Bring your own'}</dd>
+    </dl>
+    {event.event_status !== 'cancelled' && <a class="text-link" href={withBase(`/events/${event.slug}.ics`)} download data-live>Add to my calendar</a>}
+  </Section>
+  <Section heading="What to expect" sheet>
+    {event.details.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+    {event.beginner_friendly && <p><a class="text-link" href={withBase('/play')}>What a first day is like</a></p>}
+  </Section>
+  {open && event.sign_up === 'here' && (
+    <Section heading="Save my spot" intro={discover ? 'Come alone or bring people. The field will put you in a group with other newcomers.' : undefined} id="join" sheet narrow tone="sun">
+      <IntakeForm form="event_signup" id="join" context={{ event: event.slug, field: field.slug }} />
+    </Section>
+  )}
+</Base>
+
+<script>
+  import { today } from '../../lib/events';
+
+  // Once the event is over, take away everything that is only for people who can still come.
+  const over = document.querySelector<HTMLElement>('.event-over');
+  if (over && over.dataset.ends! < today()) {
+    over.hidden = false;
+    for (const part of document.querySelectorAll<HTMLElement>('[data-live], #join')) part.hidden = true;
+  }
+</script>
