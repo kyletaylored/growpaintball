@@ -68,10 +68,11 @@ Text pairs meet 4.5:1 contrast in all three themes. Input borders meet 3:1 on `p
 The page is a paper stage, so scenery moves the way a hand would move it: pines sway, the flag waves, players pop up on popsicle sticks and take turns shooting across the scene, and each depth drifts at its own speed while scrolling.
 
 - Choosing a way to play changes the set like a stage play: old props leave by the wings, a new sky drops, and the new props come on from the sides, the floor and above. The sets are in `src/lib/stage-sets.ts`.
+- From 1000px wide, that stage fills the window: the title, choices and words stand in the middle, the players and their cover stand in the wings (`desk` in the sets), and nothing scrolls or jumps when the set changes. Below that, the words sit under the scene.
 - Only the scenery at the top of a page moves by itself. Never move anything a visitor has to read.
 - Players aim across the scene at cover, never at the visitor, and always wear masks.
 - Use transforms and opacity only, and stop when the scene is out of view.
-- A Pause motion button stops everything and is remembered. With reduced motion on, or without JavaScript, show the still scene.
+- A pause button (an icon, named "Pause motion" for screen readers) stops everything and is remembered. With reduced motion on, or without JavaScript, show the still scene.
 - Styles are in `src/styles/world.css`.
 
 ## Icons and photos
