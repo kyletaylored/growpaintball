@@ -50,7 +50,7 @@ Steps 4, 5 and 6 can run in parallel sessions after step 3.
 ## 5. Support, Donate, Sponsors, Contact
 
 - Show the "not tax-deductible" sentence wherever support or gear is requested.
-- Auction and merchandise items are previews with inactive buttons.
+- Auction items are previews with inactive buttons. Merchandise items are samples, with one button for the whole shop that leads to the “Tell me when this opens” form.
 - Send every form through one function in `src/lib/submit.ts`. It reads the service address from `PUBLIC_INTAKE_URL`.
 - While that setting is empty, forms check their fields, say they aren't open yet and send nothing. Never pretend a form was sent.
 - Define each form's fields and types beside the function, so a service can be built to match later.

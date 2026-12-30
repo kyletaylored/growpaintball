@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../lib/url';
+import Logo from '../assets/logo/logo-on-color.svg';
 import type { SiteSettings } from '../lib/content';
 
 interface Props {
@@ -14,7 +15,7 @@ const here = (path: string) => (path === current ? 'page' : undefined);
 
 <header class="site-header">
   <div class="wrap site-header__bar">
-    <a class="wordmark" href={withBase('/')}>Grow Paintball</a>
+    <a class="wordmark" href={withBase('/')} aria-label="Grow Paintball, home"><Logo aria-hidden="true" /></a>
     {/* The action stays in view on phones; wider screens show it in its place among the links. */}
     <div class="site-header__controls">
       {action && (

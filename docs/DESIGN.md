@@ -2,7 +2,7 @@
 
 Grow Paintball looks like a miniature world built from construction paper and cardboard: bright, handmade and easy to walk into. It should make a parent feel welcome and still make a player want to help.
 
-Values live in [`design/tokens.json`](../design/tokens.json), components in [`design/reference.html`](../design/reference.html), and artwork rules in the [art bible](../art-pipeline/art-bible.md). There is no logo yet; see [LOGO.md](LOGO.md). Until one is chosen, set the name in Bowlby One.
+Values live in [`design/tokens.json`](../design/tokens.json), components in [`design/reference.html`](../design/reference.html), and artwork rules in the [art bible](../art-pipeline/art-bible.md). The logo and how to use it are in [LOGO.md](LOGO.md).
 
 ## The three rules
 

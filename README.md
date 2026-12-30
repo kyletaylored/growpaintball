@@ -4,7 +4,7 @@ Website for Grow Paintball. Current stage: site shell built; content comes next.
 
 - [Product requirements](docs/PRD.md)
 - [Build plan](docs/BUILD_PLAN.md)
-- [Design guide](docs/DESIGN.md) and [logo brief](docs/LOGO.md)
+- [Design guide](docs/DESIGN.md) and [logo](docs/LOGO.md)
 - [Component reference](design/reference.html): open it in a browser after cloning
 
 ## Setup
@@ -17,6 +17,7 @@ npm run dev      # local site at /growpaintball/
 npm run build    # type check, then build into dist/
 npm run tokens   # design/tokens.json -> src/styles/tokens.css
 npm run art      # approved art -> src/assets/art/
+npm run merch     # redraw the shop mockups and phone icon from the logo
 ```
 
 ## Art

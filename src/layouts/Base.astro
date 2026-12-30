@@ -51,8 +51,8 @@ const pictureUrl = new URL(picture.src, Astro.site).href;
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={headlineFont} as="font" type="font/woff2" crossorigin />
-    <!-- No logo yet, so no icon. This stops the browser asking for /favicon.ico. -->
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
   </head>
   <body class="gp">
     <a class="skip-link" href="#main">Skip to main content</a>
