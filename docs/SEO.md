@@ -4,7 +4,7 @@ Audit and plan from December 30, 2026, before the move to growpaintball.org. Rul
 
 ## In short
 
-- **The site is technically strong.** Pages are plain HTML, fast, accessible and readable without scripts. That matters, because not every site in this space is.
+- **The site is technically strong.** Pages are plain HTML, fast, accessible and readable without scripts.
 - **The words weren't matching what people search for.** Titles such as "Play" and "Support" said nothing about paintball. They now do.
 - **Compete on trust, not size.** Large directories already list hundreds or thousands of fields. Few pages answer "where can I donate paintball gear?", and a neutral, checked answer to "is this safe for my kid?" would stand out.
 - **What holds the site back now is content only people can supply:** approved wording, real fields, and who runs Grow Paintball.
@@ -44,7 +44,7 @@ There is no ranking or traffic data yet, because the site has never been listed 
 
 | Site | What it is | What it does well | Where there is room |
 | --- | --- | --- | --- |
-| [Respect Paintball](https://www.respectpaintball.com/) | Closest match: used gear for new and youth players, a field finder, a learning section | Clear program, safety inspection, many field pages | Sends the same home page and title for every address until scripts run, so simple crawlers can't tell its pages apart |
+| [Respect Paintball](https://www.respectpaintball.com/) | Closest match: used gear for new and youth players, a field finder, a learning section | A clear gear program with strict tank rules, 444 fields, and a thorough first-timer guide with a checklist and word list | Links without `www` all land on its home page. Its guide speaks to players more than parents, and doesn't cover kids' ages in depth |
 | [PaintballAtlas](https://paintballatlas.com/) | Directory claiming 34,252 US places | State and city pages, `llms.txt`, questions | Built for size; we can say who visited a field and what they checked |
 | [Paintballer.co](https://paintballer.co/where-to-play/) | Directory of 660+ fields plus many guides | Answers nearly every beginner question | Broad coverage; ours can focus on parents and first days |
 | [Lone Wolf Paintball](https://www.lonewolfpaintball.com/blogs/news/at-what-age-can-kids-start-playing-paintball-a-complete-guide-for-parents) | Shop with a long parents' guide | Depth (about 2,700 words) | It is a shop's blog; ours can be independent |
