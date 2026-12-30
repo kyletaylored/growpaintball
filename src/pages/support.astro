@@ -6,6 +6,6 @@ import { getLatestImpactReport, getMerchItems, getPage } from '../lib/content';
 const [page, report, merch] = await Promise.all([getPage('support'), getLatestImpactReport(), getMerchItems()]);
 ---
 
-<Base title={page.title} description={page.search_description} path="/support">
+<Base title={page.search_title ?? page.title} description={page.search_description} path="/support">
   <SectionList sections={page.sections} draft={page.preview} report={report} merch={merch} />
 </Base>

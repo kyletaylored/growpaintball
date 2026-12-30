@@ -7,6 +7,7 @@ import '../styles/world.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getSiteSettings } from '../lib/content';
+import { ORGANIZATION, searchable } from '../lib/seo';
 import { shareFor } from '../lib/share';
 import { withBase } from '../lib/url';
 import bodyFont from '../assets/fonts/AtkinsonHyperlegibleNext-Variable.woff2?url';
@@ -21,7 +22,7 @@ interface Props {
 
 const { title, description, path } = Astro.props;
 const settings = await getSiteSettings();
-const fullTitle = path === '/' ? title : `${title} | Grow Paintball`;
+const fullTitle = path === '/' ? title : `${title} | ${ORGANIZATION}`;
 const address = path ? new URL(withBase(path), Astro.site).href : undefined;
 const share = shareFor(path);
 const picture = await getImage({ src: share.image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
@@ -33,13 +34,12 @@ const pictureUrl = new URL(picture.src, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Remove at launch (build plan step 7). -->
-    <meta name="robots" content="noindex" />
+    {!searchable(path) && <meta name="robots" content="noindex" />}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {address && <link rel="canonical" href={address} />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Grow Paintball" />
+    <meta property="og:site_name" content={ORGANIZATION} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     {address && <meta property="og:url" content={address} />}
@@ -48,7 +48,6 @@ const pictureUrl = new URL(picture.src, Astro.site).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={share.alt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={headlineFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />

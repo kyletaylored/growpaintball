@@ -1,11 +1,12 @@
 {
   "title": "Fields",
-  "search_description": "Find a paintball field by name, city or state, with ages, rentals and ways to play.",
+  "search_title": "Find a kid-friendly paintball field",
+  "search_description": "Find a paintball field that’s good for kids and beginners. Search by city or state, and compare minimum ages, rental gear and ways to play.",
   "sections": [
     {
       "_key": "hero",
       "_type": "hero",
-      "heading": "Find a good field",
+      "heading": "Find a good paintball field",
       "body": "Places to play that we’d send a friend to. The fields shown now are samples.",
       "actions": []
     },

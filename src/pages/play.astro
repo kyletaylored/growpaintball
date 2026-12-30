@@ -1,11 +1,11 @@
 ---
 import SectionList from '../components/sections/SectionList.astro';
 import Base from '../layouts/Base.astro';
-import { getPage, getWaysToPlay } from '../lib/content';
+import { getFaqs, getPage, getWaysToPlay } from '../lib/content';
 
-const [page, ways] = await Promise.all([getPage('play'), getWaysToPlay()]);
+const [page, ways, faqs] = await Promise.all([getPage('play'), getWaysToPlay(), getFaqs()]);
 ---
 
-<Base title={page.title} description={page.search_description} path="/play">
-  <SectionList sections={page.sections} draft={page.preview} ways={ways} />
+<Base title={page.search_title ?? page.title} description={page.search_description} path="/play">
+  <SectionList sections={page.sections} draft={page.preview} ways={ways} faqs={faqs} />
 </Base>

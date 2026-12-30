@@ -1,5 +1,5 @@
 // Draws the sample shop pictures: flat cut-paper products with the logo on them. Run: npm run merch
-// Reads src/assets/logo/ (from build-logo.py) and writes src/assets/merch/ and the phone home-screen icon. These are mockups, not photos of real items.
+// Reads src/assets/logo/ (from build-logo.py) and writes src/assets/merch/, the phone home-screen icon and the share picture. These are mockups, not photos of real items.
 import { mkdir, readFile, stat } from 'node:fs/promises';
 import sharp from 'sharp';
 
@@ -68,3 +68,8 @@ for (const [name, body] of Object.entries(items)) {
 const icon = await sharp('src/assets/logo/symbol-on-color.svg', { density: 200 }).resize(156).png().toBuffer();
 await sharp({ create: { width: 180, height: 180, channels: 3, background: c.field } }).composite([{ input: icon }]).png().toFile('public/apple-touch-icon.png');
 console.log('wrote public/apple-touch-icon.png');
+
+// The picture shown when a page is shared: the logo on a paper sheet over the approved woods scene.
+const sheet = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">${defs}${cut(c['paper-raised'], 'M250 112L610 100L952 114L946 330L954 520L600 532L246 518L252 340Z')}${await place('logo', 600, 316, 560)}</svg>`;
+await sharp('src/assets/art/scene_woods.webp').resize(1200, 630, { fit: 'cover' }).composite([{ input: Buffer.from(sheet) }]).webp({ quality: 86 }).toFile('src/assets/logo/share.webp');
+console.log('wrote src/assets/logo/share.webp');

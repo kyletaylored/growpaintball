@@ -1,7 +1,7 @@
 {
-  "question": "How old does my child need to be?",
-  "answer": "Each field sets its own minimum age. Check the field’s listing, and ask whether kids play separately from adults.",
-  "audience": "parents",
+  "question": "How old do you have to be to play paintball?",
+  "answer": "Each field sets its own minimum age. Ten or twelve is common for regular games, and some fields run low-impact games for younger kids. Check with the field, and ask whether kids play separately from adults.",
+  "audience": "newcomers",
   "order": 2,
   "preview": true
 }

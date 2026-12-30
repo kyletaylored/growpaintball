@@ -170,7 +170,7 @@ Start on GitHub Pages with Astro, then move the same project to EmDash on Cloudf
 - On a mid-range phone, the main content appears within 2.5 seconds.
 - Pages meet WCAG 2.2 AA.
 - Every page has a unique title, description and share image.
-- The site has a sitemap and structured data for FAQs and fields.
+- The site has a sitemap and structured data for the organization, FAQs and fields. See [SEO.md](SEO.md).
 
 ## Design
 

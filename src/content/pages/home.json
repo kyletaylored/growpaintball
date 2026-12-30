@@ -1,6 +1,7 @@
 {
   "title": "Grow Paintball",
-  "search_description": "Help paintball grow: try it, support a kid’s first games, pass on your old gear or find a field worth visiting.",
+  "search_title": "Grow Paintball: help more kids and beginners play",
+  "search_description": "Help more kids and beginners try paintball. See what a first day is like, find a good field, pass on used paintball gear or help pay for a kid’s first game.",
   "sections": [
     {
       "_key": "hero",
@@ -97,7 +98,13 @@
     {
       "_key": "faq",
       "_type": "faq",
-      "heading": "Common questions"
+      "heading": "Common questions",
+      "audiences": [
+        "newcomers",
+        "parents",
+        "donors",
+        "fields"
+      ]
     }
   ],
   "preview": true

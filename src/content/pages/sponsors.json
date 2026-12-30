@@ -1,11 +1,12 @@
 {
   "title": "Sponsors",
-  "search_description": "How companies can help grow paintball with gear, swag, money or prizes.",
+  "search_title": "Sponsor youth paintball",
+  "search_description": "Sponsor youth paintball with gear, swag, money or prizes, and help more kids and beginners get a first game. Here is how companies can take part.",
   "sections": [
     {
       "_key": "hero",
       "_type": "hero",
-      "heading": "Sponsor with us",
+      "heading": "Sponsor kids’ paintball",
       "body": "Companies can help more people get a first game. Contributions are voluntary and are not tax-deductible.",
       "actions": [
         {

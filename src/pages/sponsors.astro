@@ -6,6 +6,6 @@ import { getPage, getSponsors } from '../lib/content';
 const [page, sponsors] = await Promise.all([getPage('sponsors'), getSponsors()]);
 ---
 
-<Base title={page.title} description={page.search_description} path="/sponsors">
+<Base title={page.search_title ?? page.title} description={page.search_description} path="/sponsors">
   <SectionList sections={page.sections} draft={page.preview} sponsors={sponsors} />
 </Base>
