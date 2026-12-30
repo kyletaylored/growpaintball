@@ -1,12 +1,18 @@
 /* The paper world: edge-to-edge scenery, bold bands and the sheets that hold the words. */
 
+/* Construction paper grain, laid over solid colors. It is see-through, so the color comes from the token.
+   Cards and sheets that hold words stay smooth. Made by scripts/paper-grain.py. */
+:root { --grain: url('../assets/textures/paper-grain.webp'); --grain-size: 256px; --edge-shadow: drop-shadow(0 -3px 3px var(--paper-shadow)); --header-shadow: drop-shadow(0 3px 3px var(--paper-shadow)); }
+@media (forced-colors: active) { :root { --grain: none; --edge-shadow: none; --header-shadow: none; } }
+.band, .site-header, .site-footer, .opening, .world__sheet, .ref-stage, .ref-stage__hills, .ref-stage__bushes, .stage__sky, .stage__hills, .stage__floor { background-image: var(--grain) !important; background-size: var(--grain-size) !important; }
+
 /* Header: one bold sheet with a cut lower edge, lying over the sky. */
-.site-header { position: relative; z-index: 6; background: var(--field); color: var(--on-field); }
-.site-header::after { content: ''; position: absolute; inset: 100% 0 auto; height: 12px; margin-top: -1px; background: inherit; clip-path: polygon(0 0, 100% 0, 100% 55%, 83% 100%, 64% 45%, 41% 90%, 22% 40%, 9% 85%, 0 50%); }
+.site-header { position: relative; z-index: 6; background: var(--field) 0 100%; color: var(--on-field); filter: var(--header-shadow); }
+.site-header::after { content: ''; position: absolute; inset: 100% 0 auto; height: 12px; margin-top: -1px; background: inherit; background-position: 0 1px; clip-path: polygon(0 0, 100% 0, 100% 55%, 83% 100%, 64% 45%, 41% 90%, 22% 40%, 9% 85%, 0 50%); }
 .gp .site-header a.wordmark, .gp .main-nav a { color: var(--on-field); }
 .gp .site-header a.header-action { color: var(--on-sun); --sheet: var(--sun); }
 .gp .site-header :focus-visible { outline-color: var(--on-field); }
-.site-header.has-menu .main-nav { background: var(--field); }
+.site-header.has-menu .main-nav { background: var(--field) var(--grain) 0 0 / var(--grain-size); }
 @media (min-width: 760px) { .site-header.has-menu .main-nav { background: none; } }
 
 /* Bands run edge to edge in solid paper colors; each one's cut edge overlaps the one above. */
@@ -14,7 +20,10 @@
 .band--meadow { --tone: var(--paper-sunk); }
 .band--field { --tone: var(--field); --on-tone: var(--on-field); }
 .band--sun { --tone: var(--sun); --on-tone: var(--on-sun); }
-.band__edge { position: absolute; inset: auto 0 calc(100% - 1px); height: clamp(18px, 3vw, 40px); background: var(--tone); pointer-events: none; }
+/* The shadow goes on the outer box, because clipping the shape would clip its shadow too. The grain is lined up
+   with the band below, so the join doesn't show. */
+.band__edge { position: absolute; inset: auto 0 calc(100% - 1px); height: clamp(18px, 3vw, 40px); pointer-events: none; filter: var(--edge-shadow); clip-path: inset(-24px 0 0); }
+.band__edge::before { content: ''; position: absolute; inset: 0; background: var(--tone) var(--grain) 0 calc(100% - 1px) / var(--grain-size); clip-path: var(--cut); }
 .band__inner { position: relative; }
 .band--field .band__inner > :focus-visible { outline-color: var(--on-field); }
 .band .gp-card, .band .photo-slot, .sheet { color: var(--ink); }
@@ -117,8 +126,9 @@
 /* Ways to play: the scene runs edge to edge and the words overlap its foot on a sheet. */
 .band--scene { padding-block: var(--space-6) 0; }
 .band--scene > .wrap { padding-bottom: var(--space-4); }
-.band--scene .paper-scene { padding-bottom: var(--space-6); }
-.band--scene .gp-scene { aspect-ratio: auto; height: clamp(300px, 62vw, 78vh); }
+.band--scene .paper-scene { padding-bottom: var(--space-6); background: none; }
+/* Isolated, so the stage sets stay under the sheet that overlaps them. */
+.band--scene .gp-scene { isolation: isolate; aspect-ratio: auto; height: clamp(300px, 62vw, 78vh); }
 .band--scene .gp-scene-copy { position: relative; width: calc(100% - 2 * var(--space-3)); max-width: 1048px; margin: calc(-1 * var(--space-5)) auto 0; }
 
 /* The stage: each way to play is a set of props. The old set leaves by the wings, then the new sky drops
@@ -147,7 +157,8 @@
 
 /* Footer: the ground everything stands on. */
 .site-footer { position: relative; margin-top: 0; border: 0 !important; background: var(--scene-near); color: var(--on-field); padding-block: var(--space-5); }
-.site-footer__edge { position: absolute; inset: auto 0 calc(100% - 1px); height: clamp(28px, 5vw, 64px); background: var(--scene-near); pointer-events: none; }
+.site-footer__edge { position: absolute; inset: auto 0 calc(100% - 1px); height: clamp(28px, 5vw, 64px); pointer-events: none; filter: var(--edge-shadow); clip-path: inset(-24px 0 0); }
+.site-footer__edge::before { content: ''; position: absolute; inset: 0; background: var(--scene-near) var(--grain) 0 calc(100% - 1px) / var(--grain-size); clip-path: var(--cut); }
 .gp .site-footer a { color: var(--on-field); }
 .gp .site-footer :focus-visible { outline-color: var(--on-field); }
 .site-main > :last-child { padding-bottom: calc(var(--space-7) + 32px); }

@@ -27,10 +27,10 @@ const place = (prop: Prop, i: number) => `--x:${prop.x};--foot:${prop.foot};--ta
       );
       return (
         <div class:list={['stage__set', { 'is-on': w === 0 }]} data-scene={way.slug} data-theme={way.theme} data-alt={way.scene_layers[0]!.alt}>
-          <div class="stage__sky" style={`background:var(--${set.sky})`}></div>
-          <div class="stage__hills" style={`background:var(--${set.hills});clip-path:${paperEdge(w === 1 ? 'cuts' : 'hills', w + 4, w === 1 ? 14 : 4, 40)}`}></div>
+          <div class="stage__sky" style={`background-color:var(--${set.sky})`}></div>
+          <div class="stage__hills" style={`background-color:var(--${set.hills});clip-path:${paperEdge(w === 1 ? 'cuts' : 'hills', w + 4, w === 1 ? 14 : 4, 40)}`}></div>
           {set.props.filter((prop) => prop.behind).map(draw)}
-          <div class="stage__floor" style={`background:var(--${set.floor});clip-path:${paperEdge('hills', w + 8, 3, 14)}`}></div>
+          <div class="stage__floor" style={`background-color:var(--${set.floor});clip-path:${paperEdge('hills', w + 8, 3, 14)}`}></div>
           {set.props.filter((prop) => !prop.behind).map(draw)}
         </div>
       );
