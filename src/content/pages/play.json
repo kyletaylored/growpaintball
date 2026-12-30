@@ -137,7 +137,11 @@
       "heading": "See it for yourself",
       "photos": [
         {
-          "wanted": "Rental masks and markers laid out on a table"
+          "wanted": "Masks and markers at the gear counter",
+          "image": {
+            "src": "../../assets/photos/gear-counter.jpg",
+            "alt": "A child with a mask pushed up on their head at a gear counter, with rows of masks and markers"
+          }
         },
         {
           "wanted": "A first-timer getting their mask fitted"
