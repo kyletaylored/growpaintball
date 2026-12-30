@@ -79,7 +79,9 @@ The page is a paper stage, so scenery moves the way a hand would move it: pines 
 
 ## Icons and photos
 
-- For small interface icons, borrow The Leftovers' stroked set (24px grid, 1.8px stroke). Don't use emoji.
+- Small cards can carry an icon from `src/assets/icons/`: one solid shape in one color, on a scrap of paper, so it looks cut out like everything else. Most are [Phosphor](https://phosphoricons.com/) "fill" icons (MIT); we draw paintball things ourselves.
+- An icon backs up its heading and never replaces words. Give icons to every card in a group or to none, and use the same icon for the same idea across the site.
+- For buttons and controls, borrow The Leftovers' stroked set (24px grid, 1.8px stroke). Don't use emoji.
 - Paper art explains ideas. Photos prove things are real: fields, play days and donated gear.
 - Photos show masks on during play, relaxed faces off the field, and no markers pointed at the camera. Get written permission from guardians.
 

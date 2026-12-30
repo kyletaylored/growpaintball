@@ -59,22 +59,26 @@
         {
           "label": "Play",
           "path": "/play",
-          "body": "See what a first day is like, or join other beginners on a Discover Paintball day."
+          "body": "See what a first day is like, or join other beginners on a Discover Paintball day.",
+          "icon": "mask"
         },
         {
           "label": "Support",
           "path": "/support",
-          "body": "Help pay for kids’ first games. Contributions are voluntary and are not tax-deductible."
+          "body": "Help pay for kids’ first games. Contributions are voluntary and are not tax-deductible.",
+          "icon": "heart"
         },
         {
           "label": "Donate",
           "path": "/donate",
-          "body": "Pass on gear you no longer use so it can help a kid play. Contributions are voluntary and are not tax-deductible."
+          "body": "Pass on gear you no longer use so it can help a kid play. Contributions are voluntary and are not tax-deductible.",
+          "icon": "package"
         },
         {
           "label": "Fields",
           "path": "/fields",
-          "body": "Find a place to play that we’d send a friend to."
+          "body": "Find a place to play that we’d send a friend to.",
+          "icon": "map_pin"
         }
       ]
     },

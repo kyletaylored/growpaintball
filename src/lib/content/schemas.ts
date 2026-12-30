@@ -4,12 +4,13 @@
 // the slug is the file name, and status fields have their own names.
 import type { SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
-import { audienceValues, castValues, conditionValues, eventTypeValues, gearCategoryValues, refereeCallValues, themeValues, wayToPlayValues } from '../options';
+import { audienceValues, castValues, conditionValues, eventTypeValues, gearCategoryValues, refereeCallValues, themeValues, wayToPlayValues, iconValues } from '../options';
 
 type ImageHelper = SchemaContext['image'];
 
 const text = z.string().trim().min(1);
 const calendarDate = z.iso.date();
+const icon = z.enum(iconValues);
 const clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use a 24-hour time, such as "09:30".');
 const money = z.number().nonnegative();
 const count = z.number().int().nonnegative();
@@ -22,12 +23,12 @@ const link = z.strictObject({ label: text, path });
 const section = (image: ImageHelper) => {
   const base = { _key: text };
   const heading = { heading: text, intro: text.optional() };
-  const step = z.strictObject({ title: text, body: text, illustration: z.enum(['send', 'review', 'play']).optional() });
+  const step = z.strictObject({ title: text, body: text, icon: icon.optional(), illustration: z.enum(['send', 'review', 'play']).optional() });
   return z.discriminatedUnion('_type', [
     z.strictObject({ ...base, _type: z.literal('hero'), heading: text, body: text, actions: z.array(link).max(2).default([]), scene: z.enum(['full', 'short']).default('short'), cast: z.enum(castValues).optional() }),
     // An opening with several messages. The visitor turns them; they never turn by themselves.
     z.strictObject({ ...base, _type: z.literal('hero_carousel'), label: text, slides: z.array(z.strictObject({ heading: text, body: text, actions: z.array(link).min(1).max(2), cast: z.enum(castValues) })).min(2).max(4) }),
-    z.strictObject({ ...base, _type: z.literal('action_chooser'), ...heading, choices: z.array(link.extend({ body: text })).min(2) }),
+    z.strictObject({ ...base, _type: z.literal('action_chooser'), ...heading, choices: z.array(link.extend({ body: text, icon: icon.optional() })).min(2) }),
     z.strictObject({ ...base, _type: z.literal('steps'), ...heading, steps: z.array(step).min(2) }),
     z.strictObject({ ...base, _type: z.literal('text'), ...heading, body: text, link: link.optional() }),
     // People shown by name. Each needs that person's OK before the page is approved.
@@ -40,10 +41,10 @@ const section = (image: ImageHelper) => {
     }),
     z.strictObject({ ...base, _type: z.literal('paper_scene'), ...heading }),
     z.strictObject({ ...base, _type: z.literal('amount_picker'), ...heading, presets: z.array(z.number().int().positive()).min(2) }),
-    z.strictObject({ ...base, _type: z.literal('card_grid'), ...heading, cards: z.array(z.strictObject({ title: text, body: text, link: link.optional() })).min(1) }),
+    z.strictObject({ ...base, _type: z.literal('card_grid'), ...heading, cards: z.array(z.strictObject({ title: text, body: text, icon: icon.optional(), link: link.optional() })).min(1) }),
     z.strictObject({
       ...base, _type: z.literal('safety'), ...heading,
-      points: z.array(z.strictObject({ title: text, body: text })).min(1),
+      points: z.array(z.strictObject({ title: text, body: text, icon: icon.optional() })).min(1),
       referee: z.strictObject({
         heading: text,
         // `pose` describes the referee's position for people who can't see it.

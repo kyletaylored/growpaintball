@@ -23,15 +23,18 @@
       "cards": [
         {
           "title": "Book and arrive",
-          "body": "Most fields ask you to book. Arrive early to sign a waiver; a parent signs for anyone under 18."
+          "body": "Most fields ask you to book. Arrive early to sign a waiver; a parent signs for anyone under 18.",
+          "icon": "calendar"
         },
         {
           "title": "What to wear",
-          "body": "Long sleeves, long pants and closed-toe shoes you don’t mind getting painted."
+          "body": "Long sleeves, long pants and closed-toe shoes you don’t mind getting painted.",
+          "icon": "clothes"
         },
         {
           "title": "What you can rent there",
-          "body": "A mask, a marker (the tool that shoots paintballs), air and paint. Ask what’s included in the price."
+          "body": "A mask, a marker (the tool that shoots paintballs), air and paint. Ask what’s included in the price.",
+          "icon": "mask"
         },
         {
           "title": "Safety comes first",
@@ -39,7 +42,8 @@
           "link": {
             "label": "See how safety works",
             "path": "/play#safety"
-          }
+          },
+          "icon": "shield"
         }
       ]
     },
@@ -51,27 +55,33 @@
       "points": [
         {
           "title": "Masks stay on",
-          "body": "Everyone wears a full-face paintball mask anywhere paint is flying, including people watching from inside the netting. Never lift it on the field, even if it fogs: a paintball can badly injure an unprotected eye. Masks come off only in marked safe areas."
+          "body": "Everyone wears a full-face paintball mask anywhere paint is flying, including people watching from inside the netting. Never lift it on the field, even if it fogs: a paintball can badly injure an unprotected eye. Masks come off only in marked safe areas.",
+          "icon": "mask"
         },
         {
           "title": "Barrels stay covered",
-          "body": "Outside games and the target range, every marker (the tool that shoots paintballs) has a cover over its barrel."
+          "body": "Outside games and the target range, every marker (the tool that shoots paintballs) has a cover over its barrel.",
+          "icon": "barrel_cover"
         },
         {
           "title": "Speed is checked",
-          "body": "The field measures how fast each marker shoots. The usual limit is 300 feet per second, and a field can set it lower."
+          "body": "The field measures how fast each marker shoots. The usual limit is 300 feet per second, and a field can set it lower.",
+          "icon": "speed"
         },
         {
           "title": "Rules come first",
-          "body": "Nobody plays until they’ve heard the safety talk. It covers masks, boundaries, and what to do when you’re hit or need help."
+          "body": "Nobody plays until they’ve heard the safety talk. It covers masks, boundaries, and what to do when you’re hit or need help.",
+          "icon": "rules"
         },
         {
           "title": "Referees watch every game",
-          "body": "They keep masks on, settle who’s out and stop the game if something isn’t right."
+          "body": "They keep masks on, settle who’s out and stop the game if something isn’t right.",
+          "icon": "eye"
         },
         {
           "title": "What a hit feels like",
-          "body": "A paintball can sting and leave a bruise or welt, and sometimes breaks the skin. Long sleeves and long pants help. A player who’s had enough can leave the game."
+          "body": "A paintball can sting and leave a bruise or welt, and sometimes breaks the skin. Long sleeves and long pants help. A player who’s had enough can leave the game.",
+          "icon": "splat"
         }
       ],
       "referee": {

@@ -40,15 +40,18 @@
       "cards": [
         {
           "title": "Good to send",
-          "body": "Markers (often called paintball guns), masks, packs, pods and playing clothes."
+          "body": "Markers (often called paintball guns), masks, packs, pods and playing clothes.",
+          "icon": "check"
         },
         {
           "title": "Ask first",
-          "body": "Gear that needs a small repair, and air tanks, which have inspection dates and shipping rules."
+          "body": "Gear that needs a small repair, and air tanks, which have inspection dates and shipping rules.",
+          "icon": "question"
         },
         {
           "title": "Please keep",
-          "body": "Old paintballs, cracked masks or lenses, and anything you don’t own."
+          "body": "Old paintballs, cracked masks or lenses, and anything you don’t own.",
+          "icon": "stop"
         }
       ]
     },
