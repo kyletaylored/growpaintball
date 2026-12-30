@@ -11,10 +11,10 @@ Audience: parents and first-time players first, then supporters, gear donors and
 
 | Where art appears | Asset | Shown at |
 |---|---|---|
-| Page openings | `prop_pine` and cutouts of `scene_woods` | Full width, in layers |
-| Play, Recreational | Cutouts of `scene_woods` | Full width, as stage props |
-| Play, Woodsball (including scenario) | Cutouts of `scene_castle` | Same |
-| Play, Tournament | Cutouts of `scene_turf` | Same |
+| Page openings | `prop_pine` and cutouts of `scene_woods` and `sheet_woods` | Full width, in layers |
+| Play, Recreational | Cutouts of `scene_woods` and `sheet_woods` | Full width, as stage props |
+| Play, Woodsball (including scenario) | Cutouts of `scene_castle` and `sheet_castle` | Same |
+| Play, Tournament | Cutouts of `scene_turf` and `sheet_turf` | Same |
 | Share images | Full approved scenes and objects | 1200 by 630 |
 | Section accents | `prop_pine`, `prop_spool`, `fx_paint_splat` | 120 to 480px, as cutouts |
 
@@ -64,7 +64,7 @@ Never: text, letters, numbers, logos or watermarks inside artwork; realistic peo
 military symbols; camouflage; blood; printed gradients; drawn outlines; glossy plastic; 3D cartoon rendering;
 torn fuzzy edges; clutter.
 
-Paper players are allowed: kids as flat paper puppets on popsicle sticks, always in a full-face mask, holding a chunky
+Paper players are allowed: kids as flat paper puppets on popsicle sticks, always in a full-face mask with a visible lens, holding a chunky
 toy-like marker. They aim across the scene at cover, never at the viewer, and paint lands on cover, not on a player.
 Never base one on a real child.
 
@@ -101,7 +101,6 @@ In pipeline.json: `concept.style` and `concept.style_lock`.
 |---|---|---|
 | Logo symbol | See [LOGO.md](../docs/LOGO.md) | Header, icon, share images |
 | `fx_paint_splat`, `prop_spool` cutouts | Transparent versions of the approved images | Section accents |
-| `sheet_castle`, `sheet_turf` | Players and loose scenery for Woodsball and Tournament. Cut with `scripts/cut-sheet.py` once approved. The players from the approved `sheet_woods` stand in until then | Animated openings, layered Ways to play |
 | `step_camera` | A paper camera beside a folded paper jersey | Donate, step 1 |
 | `step_clipboard` | A cardboard clipboard with three paper check marks and blank lines | Donate, step 2 |
 | `step_sprout` | A two-leaf sprout growing from a flat red-orange paint splat | Donate, step 3 |
