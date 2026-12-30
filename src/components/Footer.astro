@@ -12,7 +12,7 @@ const { links, current } = Astro.props;
 ---
 
 <footer class="site-footer">
-  <span class="site-footer__edge" style={`clip-path:${paperEdge('bushes', 5, 17)}`} aria-hidden="true"></span>
+  <span class="site-footer__edge" style={`--cut:${paperEdge('bushes', 5, 17)}`} aria-hidden="true"></span>
   <nav class="wrap" aria-label="Footer">
     <ul>
       {links.map((link) => (

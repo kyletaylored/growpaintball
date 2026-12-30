@@ -24,7 +24,7 @@ const inner = sheet ? { class: 'sheet gp-cut' } : {};
 ---
 
 <section class:list={['band', `band--${tone}`]} id={id}>
-  <span class="band__edge" style={`clip-path:${paperEdge(seed % 2 ? 'hills' : 'cuts', seed, seed % 2 ? 4 : 11)}`} aria-hidden="true"></span>
+  <span class="band__edge" style={`--cut:${paperEdge(seed % 2 ? 'hills' : 'cuts', seed, seed % 2 ? 4 : 11)}`} aria-hidden="true"></span>
   {decor && <Image class:list={['band__decor', { 'band__decor--floating': decor.floating }]} src={decor.src} alt="" width={440} />}
   <div class="wrap band__inner">
     <Inner {...inner}>
