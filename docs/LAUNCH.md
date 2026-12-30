@@ -45,7 +45,7 @@ Each is also in its pull request.
 | Sections | Added `text`, `photos`, `merch`, `gear_list`, `form`, `field_finder`, `paper_scene` and `amount_picker` to the planned types. |
 | Draft marking | One "Draft copy" tag at the top of each page, plus tags on sample entries. |
 | Navigation | "Donate gear" is the button, in the build plan’s order (before Fields). |
-| Look | Edge-to-edge paper scenery, a bold green header, colored bands, and words on sheets, following The Leftovers' approach but not its artwork. Scenery moves until paused. The woods players appear in every scene until the castle and turf sheets are approved. |
+| Look | Edge-to-edge paper scenery, a bold green header, colored bands, and words on sheets, following The Leftovers' approach but not its artwork. Scenery moves until paused. Each way to play has its own two players, always in a full mask with a visible lens. |
 | Ways to play | Recreational, Woodsball and Tournament. Kyle: woodsball is the main category and scenario is part of it. The Woodsball wording is a draft. |
 | Phones | Base styles are for phones. The wordmark takes two lines on narrow screens. |
 | Forms | Closed until a service address is set. Up to six photos of 10 MB each. |
