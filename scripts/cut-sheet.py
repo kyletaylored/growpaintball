@@ -27,6 +27,23 @@ LENSES = {
 LENS_BGR = np.float32([240, 224, 206])
 # Curved blue pieces that picked up green light from the backdrop along their sides.
 GREEN_CAST = {"turf_cone"}
+# The referee's shirt came with short sleeves and a white back collar. Cut along this outline, so the jointed arms
+# replace the sleeves and the neck shows inside the collar. In the finished cutout's pixels.
+OUTLINES = {
+    "referee_body": [(190, 40), (262, 14), (299, 3), (359, 79), (423, 2), (452, 14), (526, 40), (540, 130), (545, 210), (556, 556),
+                     (384, 556), (384, 720), (334, 720), (334, 556), (163, 556), (170, 210), (176, 130)],
+}
+# (from row, to row, times): repeats part of a popsicle stick, so it reaches down behind the bushes.
+LONGER_STICK = {"referee_body": (600, 700, 4)}
+
+
+def cut_outline(piece, points):
+    big = np.zeros((piece.shape[0] * 4, piece.shape[1] * 4), np.uint8)
+    cv2.fillPoly(big, [np.int32(np.float32(points) * 4)], 255)
+    keep = cv2.resize(big, piece.shape[1::-1], interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    out = piece.copy()
+    out[..., 3] = (out[..., 3] * keep).astype(np.uint8)
+    return out
 
 
 def add_lens(piece, points):
@@ -91,6 +108,13 @@ for name, i in zip(names, big):
         piece[..., 1] = np.where(b > r, np.minimum(g, r + 0.46 * (b - r)), g).astype(np.uint8)
     if name in LENSES:
         piece = add_lens(piece, LENSES[name])
+    if name in OUTLINES:
+        piece = cut_outline(piece, OUTLINES[name])
+    if name in LONGER_STICK:
+        top, bottom, times = LONGER_STICK[name]
+        part = piece[top:bottom]
+        # Every other copy is flipped, so the wood grain meets at each join.
+        piece = np.vstack([piece[:bottom]] + [part[::-1] if i % 2 == 0 else part for i in range(times)])
     out = OUT / f"{name}.webp"
     cv2.imwrite(str(out), piece, [cv2.IMWRITE_WEBP_QUALITY, 86])
     print(f"{out.name:26} {piece.shape[1]}x{piece.shape[0]}  {out.stat().st_size // 1024} KB")
