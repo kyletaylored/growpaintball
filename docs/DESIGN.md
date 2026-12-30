@@ -52,6 +52,9 @@ Text pairs meet 4.5:1 contrast in all three themes. Input borders meet 3:1 on `p
 ## Layout and shape
 
 - Use the spacing scale only: 24px inside cards, 64px between sections on phones, 104px on desktop.
+- On wide screens, leave 40px between cards and between a band's heading and what follows it (24px inside a sheet). Four cards with more than a line or two each go two by two.
+- Give each section one job. If it needs cards, a scene and a list, make it several bands.
+- Center headings, intros, buttons, the footer, and text of up to about three lines on a wide screen. Keep longer paragraphs, lists, questions, form fields and facts left-aligned, inside a centered sheet.
 - Cards and buttons use the `gp-cut` shape with one offset sheet beneath. Don't add borders, gradients or blurry shadows to them.
 - Don't nest cut cards. Use plain paper inside a card.
 - Everything runs edge to edge. Pages open on layered scenery, and the header is one bold `field` sheet with a cut lower edge.

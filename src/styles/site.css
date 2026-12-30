@@ -3,7 +3,7 @@
 html { background: var(--paper); }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 
-.wrap { width: 100%; max-width: 1080px; margin-inline: auto; padding-inline: var(--space-3); }
+.wrap { width: 100%; max-width: 1160px; margin-inline: auto; padding-inline: var(--space-3); }
 
 .skip-link { position: absolute; left: var(--space-2); top: var(--space-2); z-index: 10; padding: var(--space-3); background: var(--paper-raised); font-weight: 700; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
@@ -42,7 +42,24 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 .site-main p { max-width: 68ch; }
 
 /* Sections. Their colors and edges are in world.css. */
-.band__inner { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.band__inner { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+.band__head { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center; }
+/* Short text and buttons are centered. Paragraphs, lists, forms and facts stay left, where they're easier to read. */
+.is-centered :is(.sheet, .gp-card, .photo-slot) { align-items: center; text-align: center; }
+.is-centered p, .band__head p, .opening p { text-wrap: balance; }
+.is-centered .gp-card > .gp-well { align-self: stretch; }
+.is-centered .gp-card .gp-button { align-self: center; margin-top: auto; }
+.is-centered :is(.actions, .logo-strip, .gp-choices, .gp-tags) { justify-content: center; }
+.is-centered .gp-scene-copy, .is-centered .scene-text { justify-items: center; }
+.is-centered .gp-facts, .ref-controls[hidden] ~ .ref-texts { text-align: left; }
+.site-footer ul { justify-content: center; }
+.gp-card { gap: var(--space-3); }
+@media (min-width: 760px) {
+  .band__inner { gap: var(--space-5); }
+  .gp-steps, .band__inner > .photo-grid, .field-finder > .field-list { gap: var(--space-5); }
+  .is-centered .gp-card { padding-block: var(--space-5); }
+  .band__inner > .gp-steps--two { grid-template-columns: repeat(2, 1fr); width: 100%; max-width: 860px; margin-inline: auto; }
+}
 .band__inner > .gp-steps, .band__inner > .gp-stats, .band__inner > .gp-faq, .band__inner > .paper-scene { align-self: stretch; }
 .gp ul.gp-steps { padding: 0; }
 /* components.css colours every link button like the primary one; give the other styles their own text back. */
@@ -64,7 +81,11 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
   .field-pin[aria-pressed='true']::before { background: Highlight; }
 }
 /* Fields: map on top, search and results below. */
-.field-finder { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-4); }
+.field-finder { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-5); }
+/* Buttons line up along the bottom of a row of field cards. */
+.field-list > li { display: flex; flex-direction: column; }
+.field-list .gp-card { flex: 1; }
+.field-list .gp-tags + .gp-button { margin-top: auto; }
 .field-finder [hidden] { display: none !important; }
 .field-map__canvas { height: 320px; background: var(--paper-raised); }
 .field-map__status:empty { display: none; }
@@ -94,6 +115,8 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 @media (min-width: 640px) { .photo-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
 .photo-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .photo-slot { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-2); aspect-ratio: 4 / 3; padding: var(--space-4); border: 2px dashed var(--line); background: var(--paper-raised); }
+/* One photo on its own doesn't fill the page. */
+.photo-grid > :only-child { width: 100%; max-width: 640px; margin-inline: auto; }
 .merch-art img { display: block; width: 100%; height: 200px; object-fit: contain; padding: var(--space-3); }
 .paper-scene { background: var(--paper); }
 .scene-text { display: grid; gap: var(--space-2); }
@@ -108,6 +131,12 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 .gear-single { width: 100%; max-width: 420px; }
 .gp h2 a, .gp h3 a { display: inline-flex; align-items: center; min-height: 48px; color: inherit; }
 .gp-form .gp-choice input { min-width: 0; }
+/* The form fills its sheet, so there is no empty strip beside it. */
+.sheet .gp-form { width: 100%; max-width: none; gap: var(--space-4); }
+@media (min-width: 760px) {
+  .gp-form--pairs { grid-template-columns: 1fr 1fr; column-gap: var(--space-4); align-items: start; }
+  .gp-form--pairs > :not(.form-field), .gp-form--pairs > .form-field:has(textarea, [type='file'], .check) { grid-column: 1 / -1; }
+}
 
 
 @media (min-width: 560px) {

@@ -39,6 +39,8 @@ const { sections, draft = false, report, sponsors = [], faqs = [], ways = [], ge
 // Bands take turns, so no two neighbours share a color.
 const tones = ['paper', 'field', 'sun', 'meadow'] as const;
 const cutouts = [{ src: pine }, { src: spool }, { src: splat, floating: true }];
+// Four cards with a lot to say go two by two; four short ones fit in a row.
+const grid = (cards: { body: string }[]) => ['gp-steps', { 'gp-steps--two': cards.length === 4 && cards.some((card) => card.body.length > 90) }];
 const notifyId = sections.find((s) => s._type === 'form' && s.form === 'interest')?._key;
 // One notice at the top of the page, not one per section.
 const notice = draft ? 'Draft copy, not yet approved' : undefined;
@@ -53,8 +55,8 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
       return <Hero section={section} draft={label} />;
     case 'action_chooser':
       return (
-        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} draft={label}>
-          <ul class="gp-steps">
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} center draft={label}>
+          <ul class:list={grid(section.choices)}>
             {section.choices.map((choice) => (
               <li class="gp-card gp-cut">
                 <h3>{choice.label}</h3>
@@ -67,14 +69,14 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
       );
     case 'steps':
       return (
-        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} draft={label}>
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} center draft={label}>
           <StepCards steps={section.steps} />
         </Section>
       );
     case 'card_grid':
       return (
-        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} draft={label}>
-          <ul class="gp-steps">
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} center draft={label}>
+          <ul class:list={grid(section.cards)}>
             {section.cards.map((card) => (
               <li class="gp-card gp-cut">
                 <h3>{card.title}</h3>
@@ -86,22 +88,26 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
         </Section>
       );
     case 'safety':
+      // Three bands, one job each. These tones never match the bands before or after.
       return (
-        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} draft={label}>
-          <ul class="gp-steps gp-steps--three">
-            {section.points.map((point) => (
-              <li class="gp-card gp-cut">
-                <h3>{point.title}</h3>
-                <p>{point.body}</p>
-              </li>
-            ))}
-          </ul>
-          <SafetyCalls {...section.referee} />
-          <div class="sheet gp-cut">
-            <h3>{section.questions.heading}</h3>
+        <>
+          <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} draft={label}>
+            <ul class="gp-steps gp-steps--three">
+              {section.points.map((point) => (
+                <li class="gp-card gp-cut">
+                  <h3>{point.title}</h3>
+                  <p>{point.body}</p>
+                </li>
+              ))}
+            </ul>
+          </Section>
+          <Section heading={section.referee.heading} id={`${section._key}-referee`} tone={tones[(index + 3) % tones.length]} center>
+            <SafetyCalls calls={section.referee.calls} note={section.referee.note} />
+          </Section>
+          <Section heading={section.questions.heading} id={`${section._key}-questions`} tone={tones[(index + 2) % tones.length]} sheet decor={decor}>
             <ul class="check-list">{section.questions.items.map((item) => <li>{item}</li>)}</ul>
-          </div>
-        </Section>
+          </Section>
+        </>
       );
     case 'text':
       return (
@@ -111,37 +117,37 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
       );
     case 'paper_scene':
       return (
-        <Section heading={section.heading} intro={section.intro} id={section._key} tone="scene">
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone="scene" center>
           <PaperScene ways={ways} />
         </Section>
       );
     case 'amount_picker':
       return (
-        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} sheet decor={decor} draft={label}>
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} sheet narrow decor={decor} draft={label}>
           <AmountPicker presets={section.presets} id={section._key} notifyId={notifyId} />
         </Section>
       );
     case 'stats':
       return (
-        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} sheet decor={decor} draft={label}>
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} sheet center decor={decor} draft={label}>
           <ImpactStats report={report} />
         </Section>
       );
     case 'form':
       return (
-        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} sheet decor={decor} draft={label}>
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} sheet narrow={section.form !== 'donation'} decor={decor} draft={label}>
           <IntakeForm form={section.form} id={section._key} />
         </Section>
       );
     case 'photos':
       return (
-        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} draft={label}>
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} center draft={label}>
           <PhotoGrid photos={section.photos} />
         </Section>
       );
     case 'merch':
       return (
-        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} draft={label}>
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} center draft={label}>
           <div class="gp-steps">{merch.map((item) => <MerchCard item={item} />)}</div>
         </Section>
       );
@@ -159,7 +165,7 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
       );
     case 'logo_strip':
       return (
-        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} sheet decor={decor} draft={label}>
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} sheet center decor={decor} draft={label}>
           <ul class="logo-strip">
             {sponsors.map((sponsor) => (
               <li>
@@ -190,7 +196,7 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
     }
     case 'cta':
       return (
-        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} sheet decor={decor} draft={label}>
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} sheet center decor={decor} draft={label}>
           <div class="actions">
             {section.actions.map((action, i) => (
               <Button path={action.path} variant={i === 0 ? 'primary' : 'quiet'}>{action.label}</Button>

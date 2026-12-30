@@ -7,10 +7,9 @@ import PaperReferee from './PaperReferee.astro';
 
 interface Props {
   calls: { call: RefereeCall; label: string; body: string; pose: string }[];
-  heading: string;
   note?: string;
 }
-const { calls, heading, note } = Astro.props;
+const { calls, note } = Astro.props;
 const first = calls[0]!;
 const hands = handShapes(first.call);
 ---
@@ -22,7 +21,6 @@ const hands = handShapes(first.call);
     <div class="ref-stage__bushes" style={`clip-path:${paperEdge('bushes', 5, 7)}`}></div>
   </div>
   <div class="sheet gp-cut">
-    <h3>{heading}</h3>
     <fieldset class="ref-controls" hidden>
       <legend class="gp-label">Choose a call</legend>
       <div class="gp-choices">
