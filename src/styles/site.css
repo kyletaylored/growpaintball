@@ -127,3 +127,6 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
   .display-xl { font-size: 40px; line-height: 44px; }
   .display-lg { font-size: 32px; line-height: 38px; }
 }
+.gp .check-list { display: grid; gap: var(--space-2); padding-left: 20px; margin: 0; }
+.check-list li::marker { color: var(--field); }
+@media (min-width: 1000px) { .band__inner > .gp-steps--three { grid-template-columns: repeat(3, 1fr); } }

@@ -6,3 +6,6 @@ export const audienceValues = ['newcomers', 'parents', 'donors', 'fields'] as co
 export const gearCategoryValues = ['mask', 'marker', 'air', 'pack', 'clothing', 'other'] as const;
 export const conditionValues = ['new', 'good', 'worn', 'needs_repair'] as const;
 export const contactTopicValues = ['general', 'field', 'sponsor', 'group', 'press'] as const;
+// The calls the paper referee can act out. Each has a pose in `referee.ts`.
+export const refereeCallValues = ['hello', 'rules', 'ready', 'start', 'safe', 'out', 'over'] as const;
+export type RefereeCall = (typeof refereeCallValues)[number];

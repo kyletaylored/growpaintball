@@ -1,6 +1,6 @@
 {
   "title": "Play",
-  "search_description": "What a first day of paintball is like, why people love it, and the recreational, woodsball and tournament ways to play.",
+  "search_description": "What a first day of paintball is like, how kids are kept safe, what referees do, and the recreational, woodsball and tournament ways to play.",
   "sections": [
     {
       "_key": "hero",
@@ -33,9 +33,103 @@
         },
         {
           "title": "Safety comes first",
-          "body": "Your mask stays on anywhere paint is flying. A referee explains the rules and watches every game."
+          "body": "Your mask stays on anywhere paint is flying. A referee explains the rules and watches every game.",
+          "link": {
+            "label": "See how safety works",
+            "path": "/play#safety"
+          }
         }
       ]
+    },
+    {
+      "_key": "safety",
+      "_type": "safety",
+      "heading": "How kids are kept safe",
+      "intro": "Every parent wants to know this first. These are the precautions to expect at a well-run field.",
+      "points": [
+        {
+          "title": "Masks stay on",
+          "body": "Everyone wears a full-face paintball mask anywhere paint is flying, including people watching from inside the netting. Never lift it on the field, even if it fogs: a paintball can badly injure an unprotected eye. Masks come off only in marked safe areas."
+        },
+        {
+          "title": "Barrels stay covered",
+          "body": "Outside games and the target range, every marker (the tool that shoots paintballs) has a cover over its barrel."
+        },
+        {
+          "title": "Speed is checked",
+          "body": "The field measures how fast each marker shoots. The usual limit is 300 feet per second, and a field can set it lower."
+        },
+        {
+          "title": "Rules come first",
+          "body": "Nobody plays until they’ve heard the safety talk. It covers masks, boundaries, and what to do when you’re hit or need help."
+        },
+        {
+          "title": "Referees watch every game",
+          "body": "They keep masks on, settle who’s out and stop the game if something isn’t right."
+        },
+        {
+          "title": "What a hit feels like",
+          "body": "A paintball can sting and leave a bruise or welt, and sometimes breaks the skin. Long sleeves and long pants help. A player who’s had enough can leave the game."
+        }
+      ],
+      "referee": {
+        "heading": "Meet the referee",
+        "calls": [
+          {
+            "call": "hello",
+            "label": "Hello",
+            "body": "A good referee can make a first game. They welcome new players, answer questions and notice who’s nervous.",
+            "pose": "A smiling paper referee in a yellow and black striped shirt and full mask waves hello."
+          },
+          {
+            "call": "rules",
+            "label": "Rules",
+            "body": "Before the first game, they explain the rules in plain words and check that every mask fits.",
+            "pose": "The referee gestures with both hands while explaining the rules."
+          },
+          {
+            "call": "ready",
+            "label": "10 seconds",
+            "body": "Right hand up: the game starts in ten seconds. Masks on, barrel covers off.",
+            "pose": "The referee holds their right hand straight up."
+          },
+          {
+            "call": "start",
+            "label": "Game on",
+            "body": "The hand drops, and the game begins.",
+            "pose": "The referee’s right hand has dropped to their side."
+          },
+          {
+            "call": "safe",
+            "label": "Still in",
+            "body": "Not sure you were hit? Ask for a paint check. Both hands waving in front means you’re clean and still playing.",
+            "pose": "The referee waves both hands in front of their body."
+          },
+          {
+            "call": "out",
+            "label": "You’re out",
+            "body": "One hand on their head, the other pointing at the player. It isn’t a telling-off: keep your mask on, walk to the safe area, clean off and play the next one.",
+            "pose": "The referee puts their right hand on their head and points to the side with their left."
+          },
+          {
+            "call": "over",
+            "label": "Game over",
+            "body": "Both arms cross overhead. Everyone stops shooting, and masks stay on until you reach the safe area.",
+            "pose": "The referee crosses both wrists above their head."
+          }
+        ],
+        "note": "The start, still-in, out and game-over signals follow a tournament rulebook. Your field may use its own, so listen to the safety talk."
+      },
+      "questions": {
+        "heading": "Questions to ask a field before you book",
+        "items": [
+          "Do your rental masks meet the paintball eye protection standard, ASTM F1776?",
+          "What speed limit do you set for kids’ games, and do you offer low-impact paintball (softer-hitting gear for younger players)?",
+          "How many referees watch each game?",
+          "Do kids play separately from experienced adults?",
+          "Where can parents watch, and do I need a mask there?"
+        ]
+      }
     },
     {
       "_key": "photos",

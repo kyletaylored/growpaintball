@@ -4,7 +4,7 @@
 // the slug is the file name, and status fields have their own names.
 import type { SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
-import { audienceValues, conditionValues, gearCategoryValues, themeValues, wayToPlayValues } from '../options';
+import { audienceValues, conditionValues, gearCategoryValues, refereeCallValues, themeValues, wayToPlayValues } from '../options';
 
 type ImageHelper = SchemaContext['image'];
 
@@ -30,6 +30,17 @@ const section = (image: ImageHelper) => {
     z.strictObject({ ...base, _type: z.literal('paper_scene'), ...heading }),
     z.strictObject({ ...base, _type: z.literal('amount_picker'), ...heading, presets: z.array(z.number().int().positive()).min(2) }),
     z.strictObject({ ...base, _type: z.literal('card_grid'), ...heading, cards: z.array(z.strictObject({ title: text, body: text, link: link.optional() })).min(1) }),
+    z.strictObject({
+      ...base, _type: z.literal('safety'), ...heading,
+      points: z.array(z.strictObject({ title: text, body: text })).min(1),
+      referee: z.strictObject({
+        heading: text,
+        // `pose` describes the referee's position for people who can't see it.
+        calls: z.array(z.strictObject({ call: z.enum(refereeCallValues), label: text, body: text, pose: text })).min(1),
+        note: text.optional(),
+      }),
+      questions: z.strictObject({ heading: text, items: z.array(text).min(1) }),
+    }),
     z.strictObject({ ...base, _type: z.literal('stats'), ...heading }),
     z.strictObject({ ...base, _type: z.literal('merch'), ...heading }),
     // `wanted` describes the photo to use; `image` is added once there is one with permission.

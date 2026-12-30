@@ -14,6 +14,7 @@ import MerchCard from '../MerchCard.astro';
 import ImpactStats from '../ImpactStats.astro';
 import PaperScene from '../PaperScene.astro';
 import PhotoGrid from '../PhotoGrid.astro';
+import SafetyCalls from '../SafetyCalls.astro';
 import StepCards from '../StepCards.astro';
 import Tag from '../Tag.astro';
 import pine from '../../assets/art/prop_pine.webp';
@@ -82,6 +83,24 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
               </li>
             ))}
           </ul>
+        </Section>
+      );
+    case 'safety':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} draft={label}>
+          <ul class="gp-steps gp-steps--three">
+            {section.points.map((point) => (
+              <li class="gp-card gp-cut">
+                <h3>{point.title}</h3>
+                <p>{point.body}</p>
+              </li>
+            ))}
+          </ul>
+          <SafetyCalls {...section.referee} />
+          <div class="sheet gp-cut">
+            <h3>{section.questions.heading}</h3>
+            <ul class="check-list">{section.questions.items.map((item) => <li>{item}</li>)}</ul>
+          </div>
         </Section>
       );
     case 'text':

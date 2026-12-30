@@ -151,3 +151,36 @@
 .gp .site-footer a { color: var(--on-field); }
 .gp .site-footer :focus-visible { outline-color: var(--on-field); }
 .site-main > :last-child { padding-bottom: calc(var(--space-7) + 32px); }
+
+/* The referee: a jointed paper puppet. Angles come from src/lib/referee.ts as variables on the stage. */
+.ref-calls { align-self: stretch; display: grid; gap: var(--space-4); align-items: stretch; }
+.ref-stage { position: relative; overflow: clip; min-height: 380px; background: var(--scene-sky); clip-path: polygon(0 1%, 38% 0, 71% 1%, 100% 0, 99% 47%, 100% 99%, 62% 100%, 1% 99%); }
+.ref-stage__hills { position: absolute; inset: auto 0 0; height: 46%; background: var(--scene-far); }
+.ref-stage__bushes { position: absolute; inset: auto 0 -2px; height: 20%; background: var(--scene-near); }
+.referee { position: absolute; inset: auto 0 0; width: 100%; height: 96%; overflow: visible; }
+.referee g { transform-box: view-box; }
+.referee__body { transform-origin: 200px 400px; transform: rotate(var(--body)); }
+.referee__head { transform-origin: 200px 190px; transform: rotate(var(--head)); }
+.referee__arm { transform-origin: 150px 215px; }
+.referee__arm--right { transform: rotate(var(--r-shoulder)); --elbow: var(--r-elbow); --turn: var(--r-turn); }
+.referee__arm--left { transform: rotate(var(--l-shoulder)); --elbow: var(--l-elbow); --turn: var(--l-turn); }
+.referee__fore { transform-origin: 150px 315px; transform: rotate(var(--elbow)); }
+.referee__gesture { transform-origin: 150px 315px; }
+.referee .hand { transform-box: view-box; transform-origin: 150px 425px; transform: scaleX(var(--turn)); }
+.referee .hand--point, [data-right='point'] .referee__arm--right .hand--open, [data-left='point'] .referee__arm--left .hand--open { display: none; }
+[data-right='point'] .referee__arm--right .hand--point, [data-left='point'] .referee__arm--left .hand--point { display: block; }
+@media (min-width: 900px) { .ref-calls { grid-template-columns: 1fr 1fr; } .ref-stage { min-height: 480px; } }
+
+[data-motion='on'] :is(.referee__body, .referee__head, .referee__arm, .referee__fore, .hand) { transition: transform .55s cubic-bezier(.3, 1.3, .5, 1); }
+[data-motion='on'] .is-asked[data-call='start'] .referee__arm--right { transition: transform .3s cubic-bezier(.6, 0, .9, .6); }
+[data-motion='on'] .is-away * { animation-play-state: paused !important; }
+[data-motion='on'] .is-asked[data-call='hello'] .referee__arm--right .referee__gesture { animation: ref-wave .55s ease-in-out .5s 8 alternate; }
+[data-motion='on'] .is-asked[data-call='rules'] .referee__gesture { animation: ref-talk .9s ease-in-out .5s 6 alternate; }
+[data-motion='on'] .is-asked[data-call='safe'] .referee__gesture { animation: ref-sweep .4s ease-in-out .5s 8 alternate; }
+[data-motion='on'] .is-asked[data-call='over'] .referee__gesture { animation: ref-cross .4s ease-in-out .5s 8 alternate; }
+[data-motion='on'] .is-asked[data-call='out'] .referee__arm--left .referee__gesture { animation: ref-jab .35s ease-in-out .5s 4 alternate; }
+@keyframes ref-wave { from { transform: rotate(-14deg); } to { transform: rotate(20deg); } }
+@keyframes ref-talk { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+@keyframes ref-sweep { from { transform: rotate(-14deg); } to { transform: rotate(48deg); } }
+@keyframes ref-cross { from { transform: rotate(6deg); } to { transform: rotate(-30deg); } }
+@keyframes ref-jab { from { transform: none; } to { transform: rotate(-9deg); } }
