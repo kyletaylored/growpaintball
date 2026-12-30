@@ -1,10 +1,10 @@
 /* The paper world: edge-to-edge scenery, bold bands and the sheets that hold the words. */
 
 /* Construction paper grain, laid over solid colors. It is see-through, so the color comes from the token.
-   Cards and sheets that hold words stay smooth. Made by scripts/paper-grain.py. */
+   Light bands, cards and sheets stay smooth. Made by scripts/paper-grain.py. */
 :root { --grain: url('../assets/textures/paper-grain.webp'); --grain-size: 256px; --edge-shadow: drop-shadow(0 -3px 3px var(--paper-shadow)); --header-shadow: drop-shadow(0 3px 3px var(--paper-shadow)); }
 @media (forced-colors: active) { :root { --grain: none; --edge-shadow: none; --header-shadow: none; } }
-.band, .site-header, .site-footer, .opening, .world__sheet, .ref-stage, .ref-stage__hills, .ref-stage__bushes, .stage__sky, .stage__hills, .stage__floor { background-image: var(--grain) !important; background-size: var(--grain-size) !important; }
+.band--field, .band--sun, .site-header, .site-footer, .opening, .world__sheet, .ref-stage, .ref-stage__hills, .ref-stage__bushes, .stage__sky, .stage__hills, .stage__floor { background-image: var(--grain) !important; background-size: var(--grain-size) !important; }
 
 /* Header: one bold sheet with a cut lower edge, lying over the sky. */
 .site-header { position: relative; z-index: 6; background: var(--field) 0 100%; color: var(--on-field); filter: var(--header-shadow); }
@@ -23,7 +23,8 @@
 /* The shadow goes on the outer box, because clipping the shape would clip its shadow too. The grain is lined up
    with the band below, so the join doesn't show. */
 .band__edge { position: absolute; inset: auto 0 calc(100% - 1px); height: clamp(18px, 3vw, 40px); pointer-events: none; filter: var(--edge-shadow); clip-path: inset(-24px 0 0); }
-.band__edge::before { content: ''; position: absolute; inset: 0; background: var(--tone) var(--grain) 0 calc(100% - 1px) / var(--grain-size); clip-path: var(--cut); }
+.band__edge::before { content: ''; position: absolute; inset: 0; background: var(--tone) 0 calc(100% - 1px) / var(--grain-size); clip-path: var(--cut); }
+:is(.band--field, .band--sun) > .band__edge::before { background-image: var(--grain); }
 .band__inner { position: relative; }
 .band--field .band__inner > :focus-visible { outline-color: var(--on-field); }
 .band .gp-card, .band .photo-slot, .sheet { color: var(--ink); }

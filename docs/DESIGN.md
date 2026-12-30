@@ -56,7 +56,7 @@ Text pairs meet 4.5:1 contrast in all three themes. Input borders meet 3:1 on `p
 - Don't nest cut cards. Use plain paper inside a card.
 - Everything runs edge to edge. Pages open on layered scenery, and the header is one bold `field` sheet with a cut lower edge.
 - Sections are full-width bands in solid paper colors. Each band's cut edge (hills or scissor cuts, from `src/lib/paper.ts`) overlaps the one above and drops a slight shadow on it; don't use lines.
-- Solid color areas carry a faint paper grain (`--grain` in `src/styles/world.css`). Cards and sheets that hold words stay smooth.
+- The header, footer, scenery and the green and yellow bands carry a faint paper grain (`--grain` in `src/styles/world.css`). Light bands, cards and sheets stay smooth.
 - Words that would float on a band go on a sheet. Cards sit straight on the band under a heading.
 - Every page ends on the bushes and dark ground of the footer.
 

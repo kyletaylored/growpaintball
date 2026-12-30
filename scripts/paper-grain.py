@@ -3,6 +3,7 @@ Run: uv run --with numpy --with pillow python scripts/paper-grain.py
 Shown at 256px, so it stays sharp on phones."""
 import numpy as np
 from PIL import Image
+STRENGTH=.5  # 1 is rougher; above 1, white text on green gets too hard to read
 N=512; r=np.random.default_rng(7)
 f=np.hypot(np.fft.fftfreq(N)[:,None],np.fft.fftfreq(N)[None,:])*N
 def noise(lo,hi):  # band-limited noise; the FFT wraps, so edges always meet
@@ -21,8 +22,8 @@ def fibers(n,sign):
     return sign*a
 g+=1.5*fibers(420,1)+1.3*fibers(380,-1)
 g=np.clip((g-g.mean())/g.std(),-3.2,3.2)
-A=np.where(g>0,g*11,-g*9)           # about 4% average strength, 14% at most
-A=(np.round(A/3)*3).clip(0,40).astype('uint8')
+A=np.where(g>0,g*11,-g*9)
+A=((np.round(A/3)*3).clip(0,40)*STRENGTH).astype('uint8')
 L=np.where(g>0,255,0).astype('uint8')
 OUT='src/assets/textures/paper-grain.webp'
 Image.merge('LA',(Image.fromarray(L),Image.fromarray(A))).convert('RGBA').save(OUT,lossless=True,quality=100,method=6)
