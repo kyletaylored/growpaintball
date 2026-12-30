@@ -63,13 +63,25 @@
       "heading": "Play days",
       "photos": [
         {
-          "wanted": "Kids in masks in the middle of a game"
+          "wanted": "Kids in masks in the middle of a game",
+          "image": {
+            "src": "../../assets/photos/woods-game.jpg",
+            "alt": "Five kids in full face masks playing together at the edge of the woods"
+          }
         },
         {
-          "wanted": "A referee giving the first safety talk"
+          "wanted": "Kids listening to the safety talk",
+          "image": {
+            "src": "../../assets/photos/safety-talk.jpg",
+            "alt": "Kids gathered at a counter, listening as a staff member explains the gear. The marker on the counter has an orange cover over its barrel"
+          }
         },
         {
-          "wanted": "Friends relaxing together after playing"
+          "wanted": "Players waiting for the next game",
+          "image": {
+            "src": "../../assets/photos/bench-between-games.jpg",
+            "alt": "Players sitting on a bench with their masks on and orange covers over their barrels"
+          }
         }
       ]
     },
