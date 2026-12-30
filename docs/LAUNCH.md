@@ -19,7 +19,7 @@ The preview is still `noindex`.
 - [ ] Write the Privacy and Terms pages. Privacy must cover the forms and the map tile host
 - [ ] Replace sample fields, sponsors, gear and merch, or remove them
 - [ ] Written permission from every listed field and sponsor
-- [ ] Photos for the "Photo to come" slots, with written guardian permission for children and location data removed
+- [ ] Photos for the remaining "Photo to come" slots, with written guardian permission for children and location data removed. The four photos in `src/assets/photos/` are done: Kyle confirmed the photographer's and guardians' permission on 2026-12-29, and all hidden camera data is removed. Keep the signed forms outside this repository
 - [ ] Check the safety, waiver, air tank and accepted-gear wording with someone who runs a field
 - [ ] Approve the field standard
 
