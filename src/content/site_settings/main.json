@@ -24,6 +24,10 @@
   ],
   "footer": [
     {
+      "label": "About",
+      "path": "/about"
+    },
+    {
       "label": "Contact",
       "path": "/contact"
     },

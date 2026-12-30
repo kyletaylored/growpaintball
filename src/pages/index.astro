@@ -6,8 +6,11 @@ import { getFaqs, getLatestImpactReport, getPage, getSiteSettings, getSponsors }
 import { ORGANIZATION } from '../lib/seo';
 import { withBase } from '../lib/url';
 
-const [page, report, sponsors, faqs, settings] = await Promise.all([getPage('home'), getLatestImpactReport(), getSponsors(), getFaqs(), getSiteSettings()]);
+const [page, about, report, sponsors, faqs, settings] = await Promise.all([getPage('home'), getPage('about'), getLatestImpactReport(), getSponsors(), getFaqs(), getSiteSettings()]);
 const home = new URL(withBase('/'), Astro.site).href;
+// Named here only once the About page is approved.
+const people = about.preview ? [] : about.sections.flatMap((section) => (section._type === 'people' ? section.people : []));
+const founders = people.filter((person) => person.role.startsWith('Founder')).map((person) => ({ '@type': 'Person', name: person.name }));
 const profiles = settings.social_links.map((link) => link.url);
 ---
 
@@ -25,6 +28,7 @@ const profiles = settings.social_links.map((link) => link.url);
           description: page.search_description,
           logo: new URL(withBase('/apple-touch-icon.png'), Astro.site).href,
           email: settings.contact_email,
+          founder: founders.length ? founders : undefined,
           sameAs: profiles.length ? profiles : undefined,
         },
       ],

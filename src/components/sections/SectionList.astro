@@ -113,6 +113,25 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
       return (
         <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} sheet decor={decor} draft={label}>
           {section.body.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+          {section.link && <p><a class="text-link" href={withBase(section.link.path)}>{section.link.label}</a></p>}
+        </Section>
+      );
+    case 'people':
+      return (
+        <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} sheet decor={decor} draft={label}>
+          {section.people.map((person) => (
+            <article class="person">
+              {person.image && <Image class="person__photo" src={person.image.src} alt={person.image.alt} width={320} />}
+              <h3>{person.name}</h3>
+              <p class="person__role">{person.role}</p>
+              {person.body.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+              {person.links.length > 0 && (
+                <ul class="person__links">
+                  {person.links.map((link) => <li><a class="text-link" href={link.url}>{link.label}</a></li>)}
+                </ul>
+              )}
+            </article>
+          ))}
         </Section>
       );
     case 'paper_scene':

@@ -1,12 +1,12 @@
 {
   "title": "Contact",
-  "search_description": "Contact Grow Paintball to ask a question, suggest a paintball field, plan a group day, or talk about sponsoring or press.",
+  "search_description": "Contact Grow Paintball to ask a question, suggest a paintball field, plan a group day, offer to help, or talk about sponsoring or press.",
   "sections": [
     {
       "_key": "hero",
       "_type": "hero",
       "heading": "Say hello",
-      "body": "Questions, field suggestions, sponsoring, group days and press all come here.",
+      "body": "Questions, field suggestions, offers of help, sponsoring, group days and press all come here.",
       "actions": []
     },
     {

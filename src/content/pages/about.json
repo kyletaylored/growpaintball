@@ -1,0 +1,86 @@
+{
+  "title": "About",
+  "search_title": "About Grow Paintball and founder Matt Engles",
+  "search_description": "Meet Matt Engles, who started Grow Paintball, The Leftovers and the Maple Leaf Chiefs, and see what we care about and how to help more kids play.",
+  "sections": [
+    {
+      "_key": "hero",
+      "_type": "hero",
+      "heading": "Who we are",
+      "body": "Grow Paintball was started by a player who wants more people to try it.",
+      "actions": []
+    },
+    {
+      "_key": "founder",
+      "_type": "people",
+      "heading": "Meet the founder",
+      "people": [
+        {
+          "name": "Matt Engles",
+          "role": "Founder of Grow Paintball",
+          "body": "Matt also started two paintball teams: The Leftovers and the Maple Leaf Chiefs.\n\nThe Leftovers is a community team for players without a team of their own. There are no tryouts, and everyone who comes gets to play. The Maple Leaf Chiefs play in tournaments.",
+          "links": [
+            {
+              "label": "The Leftovers",
+              "url": "https://theleftoverspb.com/"
+            },
+            {
+              "label": "Maple Leaf Chiefs on Facebook",
+              "url": "https://www.facebook.com/MapleLeafChiefs/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_key": "values",
+      "_type": "card_grid",
+      "heading": "What we care about",
+      "cards": [
+        {
+          "title": "Safety first",
+          "body": "Masks stay on, and we say plainly what the risks are."
+        },
+        {
+          "title": "Everyone’s welcome",
+          "body": "You don’t need gear, experience or a team to start."
+        },
+        {
+          "title": "Good company",
+          "body": "Respect other players, thank the referee and help the new person."
+        },
+        {
+          "title": "Open books",
+          "body": "We’ll show what comes in, where it goes and who it helps."
+        }
+      ]
+    },
+    {
+      "_key": "not",
+      "_type": "text",
+      "heading": "What we are, and aren’t",
+      "body": "Grow Paintball is just getting started. It isn’t a registered nonprofit. Contributions are voluntary and are not tax-deductible.\n\nGear donations and support aren’t open yet. Anything marked as a sample shows how the site will work.",
+      "link": {
+        "label": "See where the money goes",
+        "path": "/support#money"
+      }
+    },
+    {
+      "_key": "next",
+      "_type": "cta",
+      "heading": "Want to help?",
+      "intro": "Offer a hand, suggest a field or just say hello.",
+      "actions": [
+        {
+          "label": "Get in touch",
+          "path": "/contact"
+        },
+        {
+          "label": "Donate gear",
+          "path": "/donate"
+        }
+      ]
+    }
+  ],
+  "preview": true
+}

@@ -24,7 +24,7 @@ There is no ranking or traffic data yet, because the site has never been listed 
 | --- | --- | --- |
 | Titles and descriptions | "Play", "Support", "Fields": unique, but no topic | Each names its topic and the question it answers |
 | Main headings | "Your first day", "Pass on your gear" | "Your first day of paintball", "Donate used paintball gear" |
-| Questions people search | Two of the main ones answered, in general terms | Seven answered on Play, two of them on Home too |
+| Questions people search | Two of the main ones answered, in general terms | Ten answered on Play, two of them on Home too |
 | Who is behind the site | Not stated for machines | Organization and website data on the home page |
 | `robots.txt` | Missing | Added; takes effect on the new domain |
 | Search listing | One hand-set `noindex` on everything | Automatic: listed only on growpaintball.org, and only once a page and everything on it is approved |
@@ -35,7 +35,7 @@ There is no ranking or traffic data yet, because the site has never been listed 
 
 **Still weak**
 
-- No "About" facts: who runs it, where, and how to reach a person. This is the biggest trust gap, for people and for AI answers.
+- The About page names the founder, but not where the group is based or how to reach a person. People and AI answers both look for that.
 - Privacy and Terms are empty.
 - Fields are samples. Field pages will be the largest source of local searches once they are real.
 - No links from other sites yet, and no social profiles listed.
@@ -52,6 +52,12 @@ There is no ranking or traffic data yet, because the site has never been listed 
 | [Influence PB](https://influencepb.com/), [Paint Balls Over Bullets](https://paintballsoverbullets.org/), [Arkansas Youth Paintball](https://aryouthpaintball.wixsite.com/website) | Local youth programs | Real kids, real events | They serve their own area. Possible partners, not rivals |
 | [Leveling the Playing Field](https://www.levelingtheplayingfield.org/ways-to-help/gear4good/) | General sports gear donation | Trust and proof | Not about paintball |
 
+**What we took from Respect Paintball.** Its guide answers what to bring, coming alone and what the words mean, so Play now does too, in our own words. It also has an About page and a way to volunteer. Three more ideas need a decision first:
+
+- **Written gear rules.** It never takes CO2 tanks, and takes compressed-air tanks only when empty, in date and photographed. Ours says "ask first".
+- **Facts before listing.** It leaves unknown field details blank instead of guessing. Do the same when real fields are added.
+- **A checklist to print** for the first day.
+
 **The name.** "Grow Paintball" is also the title of the NXL page, and [Grow The Sport Paintball](https://growthesport-paintball.com/) is a clothing brand. Use the full name and logo everywhere so search engines learn who is who.
 
 ## Keywords
@@ -65,6 +71,7 @@ One main topic per page, so our own pages don't compete with each other.
 | Fields | kid-friendly paintball field | paintball for kids near me, paintball for beginners near me | High until there are real fields |
 | Support | help pay for a kid's first game | | Low demand; for people who already know us |
 | Sponsors | sponsor youth paintball | | Low demand. "Paintball sponsorship" usually means players looking for a sponsor |
+| About | who runs Grow Paintball, Matt Engles | The Leftovers, Maple Leaf Chiefs | Our own names |
 | Home | Grow Paintball | how old do you have to be to play paintball | Our own name |
 
 - Parents search by exact age: "is paintball safe for 8 year olds", 9, 10, 11, 12 and 13 all appear.
@@ -103,7 +110,7 @@ To try the launch version locally: `SITE_URL=https://growpaintball.org/ npm run 
 
 ## Next, by value
 
-1. **Say who runs it.** Names, place, a contact address and why you started. Add social profiles to `site_settings/main.json`; they are added to the site's data automatically.
+1. **Finish the About page.** Add a photo, the place, a contact address and why Matt started it, in his words. Add social profiles to `site_settings/main.json`; they are added to the site's data automatically.
 2. **List real fields, starting with one region.** Ten that someone has visited beat hundreds copied from a map. Say what was checked, and when. Each field page is built to be found for "paintball in [city]".
 3. **Open gear donations.** It is the least crowded topic here, but a page that says "not open yet" won't hold a visitor.
 4. **Write a parents' guide by age** ("Is paintball right for an 8-year-old?"), reviewed by a field operator. One good guide, not one thin page per age.
