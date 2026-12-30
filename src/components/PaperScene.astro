@@ -10,23 +10,29 @@ interface Props {
   ways: WayToPlay[];
 }
 const { ways } = Astro.props;
-const place = (prop: Prop, i: number) => `--x:${prop.x};--foot:${prop.foot};--tall:${prop.tall};--turn:${i}`;
+const place = (prop: Prop, i: number) => {
+  const desk = { x: prop.x, foot: prop.foot, tall: prop.tall, ...prop.desk };
+  return `--x:${prop.x};--foot:${prop.foot};--tall:${prop.tall};--desk-x:${desk.x};--desk-foot:${desk.foot};--desk-tall:${desk.tall};--turn:${i}`;
+};
+const first = ways[0] && stageSets[ways[0].theme];
 ---
 
 {/* One per page: its choices are also the page's #recreational, #woodsball and #tournament links. */}
-<div class="gp paper-scene" data-theme={ways[0]?.theme}>
+<div class="gp paper-scene" data-theme={ways[0]?.theme} style={first && `--tone:var(--${first.sky})`}>
+  {/* On wide screens the sky runs up into the cut edge, so the edge changes with the set. */}
+  <span class="band__edge stage__edge" style={`--cut:${paperEdge('hills', 11, 4)}`} aria-hidden="true"></span>
   {/* The link targets sit at the top, so #woodsball never scrolls past the scene. */}
-  {ways.flatMap((way) => [way.slug, ...way.includes.map((kind) => kind.slug)]).map((id) => <span id={id} />)}
+  {ways.flatMap((way) => [way.slug, ...way.includes.map((kind) => kind.slug)]).map((id) => <span class="stage__target" id={id} />)}
   <div class="gp-scene stage" role="img" aria-label={ways[0]?.scene_layers[0]!.alt}>
     {ways.map((way, w) => {
       const set = stageSets[way.theme];
       const draw = (prop: Prop, i: number) => (
-        <div class:list={['stage__prop', `from-${prop.from}`, { 'stage__prop--mirror': prop.mirror, 'stage__prop--wide': prop.wide }]} style={place(prop, i)}>
+        <div class:list={['stage__prop', `from-${prop.from}`, { 'stage__prop--mirror': prop.mirror, 'stage__prop--wide': prop.wide, 'stage__prop--phone': prop.desk === false }]} style={place(prop, i)}>
           <Image src={prop.art} alt="" height={Math.min(prop.art.height, 760)} loading={w === 0 ? 'eager' : 'lazy'} />
         </div>
       );
       return (
-        <div class:list={['stage__set', { 'is-on': w === 0 }]} data-scene={way.slug} data-theme={way.theme} data-alt={way.scene_layers[0]!.alt}>
+        <div class:list={['stage__set', { 'is-on': w === 0 }]} data-scene={way.slug} data-theme={way.theme} data-sky={set.sky} data-alt={way.scene_layers[0]!.alt}>
           <div class="stage__sky" style={`background-color:var(--${set.sky})`}></div>
           <div class="stage__hills" style={`background-color:var(--${set.hills});clip-path:${paperEdge(w === 1 ? 'cuts' : 'hills', w + 4, w === 1 ? 14 : 4, 40)}`}></div>
           {set.props.filter((prop) => prop.behind).map(draw)}
@@ -48,7 +54,7 @@ const place = (prop: Prop, i: number) => `--x:${prop.x};--foot:${prop.foot};--ta
         ))}
       </div>
     </fieldset>
-    {ways.map((way) => (
+    <div class="scene-texts">{ways.map((way) => (
       <div class="scene-text" data-text={way.slug}>
         {way.preview && <p><Tag>Draft copy</Tag></p>}
         <h3>{way.name}</h3>
@@ -57,7 +63,7 @@ const place = (prop: Prop, i: number) => `--x:${prop.x};--foot:${prop.foot};--ta
         {way.includes.map((kind) => <p><strong>{kind.name}:</strong> {kind.body}</p>)}
         <p class="gp-small">Good for: {way.good_for}</p>
       </div>
-    ))}
+    ))}</div>
   </div>
 </div>
 
@@ -81,7 +87,9 @@ const place = (prop: Prop, i: number) => `--x:${prop.x};--foot:${prop.foot};--ta
       for (const set of sets) {
         const on = set.dataset.scene === slug;
         set.classList.toggle('is-on', on);
-        if (on) stage.setAttribute('aria-label', set.dataset.alt!);
+        if (!on) continue;
+        stage.setAttribute('aria-label', set.dataset.alt!);
+        root.style.setProperty('--tone', `var(--${set.dataset.sky})`);
       }
       for (const text of texts) text.hidden = text.dataset.text !== slug;
       return true;
@@ -90,7 +98,8 @@ const place = (prop: Prop, i: number) => `--x:${prop.x};--foot:${prop.foot};--ta
     // Without this script, the first set and all three descriptions stay visible.
     controls.hidden = false;
     const fromHash = () => {
-      if (show(location.hash.slice(1))) root.scrollIntoView({ block: 'start' });
+      const id = location.hash.slice(1);
+      if (show(id)) document.getElementById(id)!.scrollIntoView({ block: 'start' });
     };
     show(radios[0]!.value);
     fromHash();

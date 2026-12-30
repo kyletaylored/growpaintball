@@ -86,7 +86,9 @@
 .game__shot i { display: block; width: 16px; height: 16px; border-radius: var(--radius-ball); background: var(--splat); }
 .game__shot--left i { margin-left: auto; }
 
-.world__toggle { position: absolute !important; right: var(--space-3); bottom: calc(var(--space-5) + var(--space-2)); z-index: 3; }
+.world__toggle { position: absolute !important; right: var(--space-3); bottom: calc(var(--space-5) + var(--space-2)); z-index: 3; width: 48px; padding: 0; }
+.world__toggle .icon-play, .world__toggle.is-paused .icon-pause { display: none; }
+.world__toggle.is-paused .icon-play { display: inline; }
 /* Two rings, so one always shows against light sky or dark ground. */
 .gp .world__toggle:focus-visible { outline-color: var(--paper-raised); box-shadow: 0 0 0 10px var(--ink); }
 .world__toggle[hidden] { display: none; }
@@ -141,12 +143,14 @@
 
 /* The stage: each way to play is a set of props. The old set leaves by the wings, then the new sky drops
    and its pieces come on one after another. --off is where a piece waits. */
-.stage__set { position: absolute; inset: 0; z-index: 1; visibility: hidden; }
+/* Heights are shares of the stage; --unit is one share. */
+.stage__set { --unit: 1%; position: absolute; inset: 0; z-index: 1; visibility: hidden; }
+.stage__edge { display: none; }
 .stage__set.is-on { z-index: 2; visibility: visible; }
 .stage__sky { position: absolute; inset: 0; --off: translateY(-101%); }
-.stage__hills { position: absolute; inset: auto 0 0; height: 58%; --off: translateY(101%); }
-.stage__floor { position: absolute; inset: auto 0 0; height: 34%; --off: translateY(101%); }
-.stage__prop { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--foot) * 1%); height: calc(var(--tall) * 1%); translate: -50% 0; }
+.stage__hills { position: absolute; inset: auto 0 0; height: calc(58 * var(--unit)); --off: translateY(101%); }
+.stage__floor { position: absolute; inset: auto 0 0; height: calc(34 * var(--unit)); --off: translateY(101%); }
+.stage__prop { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--foot) * var(--unit)); height: calc(var(--tall) * var(--unit)); translate: -50% 0; }
 .stage__prop > * { display: block; height: 100%; width: auto; max-width: none; }
 .stage__prop--mirror > * { scale: -1 1; }
 .from-left { --off: translateX(-75vw); }
@@ -156,6 +160,32 @@
 .from-above { --off: translateY(-220%); }
 .stage__set:not(.is-on) > * { transform: var(--off); }
 @media (max-width: 599px) { .stage__prop--wide { display: none; } }
+
+/* Wide screens: the stage fills the window (75vw keeps an upright tablet from being mostly sky). The words stand in the middle, so nothing has to scroll after a
+   change of set, and the players and their cover stand in the wings. */
+@media (min-width: 1000px) {
+  .band--scene { isolation: isolate; display: flex; flex-direction: column; justify-content: center; min-height: min(100vh, 75vw); min-height: min(100svh, 75vw); padding-block: var(--space-4) var(--space-6); }
+  .band--scene > .band__edge { display: none; }
+  .band--scene .stage__edge { display: block; }
+  .band--scene .stage__edge::before { background-image: var(--grain); }
+  .band--scene > .wrap { z-index: 2; padding-bottom: 0; }
+  /* The title is a paper sign pinned to the top of the sheet. */
+  .band--scene .band__head { align-self: center; padding: var(--space-3) var(--space-5); background: var(--sun); color: var(--on-sun); clip-path: polygon(0 6%, 41% 0, 100% 5%, 99% 96%, 56% 100%, 1% 94%); }
+  .band--scene .paper-scene { position: static; padding: 0; }
+  .band--scene .gp-scene { position: absolute; inset: 0; height: auto; container-type: size; }
+  .band--scene .gp-scene-copy { z-index: 1; width: clamp(520px, 44vw, 620px); margin-top: calc(-1 * var(--space-4)); padding-top: var(--space-5); }
+  .stage__target { position: absolute; top: 0; }
+  /* On a squarer window the props shrink with the wings instead of sliding behind the words. */
+  .stage__set { --unit: min(1cqh, .54cqw); }
+  .stage__prop { --foot: var(--desk-foot) !important; --tall: var(--desk-tall) !important; left: calc(var(--desk-x) * 1%); }
+  .stage__prop--phone { display: none; }
+  /* A full stage height, because the props can be shorter than their share of it. */
+  .from-above { --off: translateY(-100cqh); }
+  /* The descriptions share one space, so the sheet and its buttons stay put when the words change. */
+  .scene-controls:not([hidden]) + .scene-texts > .scene-text { grid-area: 1 / 1; align-content: center; }
+  .scene-controls:not([hidden]) + .scene-texts > [hidden] { display: grid; visibility: hidden; }
+}
+[data-motion='on'] .stage__edge::before { transition: background-color .5s .35s; }
 [data-motion='on'] .stage__set { transition: visibility 0s .9s; }
 [data-motion='on'] .stage__set.is-on { transition: none; }
 [data-motion='on'] .stage__set > * { transition: transform 0s .9s; }
