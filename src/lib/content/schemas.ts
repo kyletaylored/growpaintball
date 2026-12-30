@@ -4,7 +4,7 @@
 // the slug is the file name, and status fields have their own names.
 import type { SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
-import { audienceValues, conditionValues, eventTypeValues, gearCategoryValues, refereeCallValues, themeValues, wayToPlayValues } from '../options';
+import { audienceValues, castValues, conditionValues, eventTypeValues, gearCategoryValues, refereeCallValues, themeValues, wayToPlayValues } from '../options';
 
 type ImageHelper = SchemaContext['image'];
 
@@ -24,7 +24,9 @@ const section = (image: ImageHelper) => {
   const heading = { heading: text, intro: text.optional() };
   const step = z.strictObject({ title: text, body: text, illustration: z.enum(['send', 'review', 'play']).optional() });
   return z.discriminatedUnion('_type', [
-    z.strictObject({ ...base, _type: z.literal('hero'), heading: text, body: text, actions: z.array(link).max(2).default([]), scene: z.enum(['full', 'short']).default('short') }),
+    z.strictObject({ ...base, _type: z.literal('hero'), heading: text, body: text, actions: z.array(link).max(2).default([]), scene: z.enum(['full', 'short']).default('short'), cast: z.enum(castValues).optional() }),
+    // An opening with several messages. The visitor turns them; they never turn by themselves.
+    z.strictObject({ ...base, _type: z.literal('hero_carousel'), label: text, slides: z.array(z.strictObject({ heading: text, body: text, actions: z.array(link).min(1).max(2), cast: z.enum(castValues) })).min(2).max(4) }),
     z.strictObject({ ...base, _type: z.literal('action_chooser'), ...heading, choices: z.array(link.extend({ body: text })).min(2) }),
     z.strictObject({ ...base, _type: z.literal('steps'), ...heading, steps: z.array(step).min(2) }),
     z.strictObject({ ...base, _type: z.literal('text'), ...heading, body: text, link: link.optional() }),

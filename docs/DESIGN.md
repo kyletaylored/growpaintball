@@ -8,7 +8,7 @@ Values live in [`design/tokens.json`](../design/tokens.json), components in [`de
 
 1. **Everything is made of paper or cardboard.** In the interface, that means flat sheets of lightly grained construction paper with straight, slightly uneven scissor edges. In artwork, it means textured paper and simple cardboard models.
 2. **Scenes are loud; reading is calm.** Color and layers belong in scenes, cards and buttons. Text sits on a plain paper sheet, even when the sheet floats over a scene.
-3. **One way to play, one theme.** Recreational is the default for the whole site. The Woodsball (`scenario`) and Tournament themes appear only inside the Ways to play section.
+3. **One way to play, one theme.** Recreational is the default for the whole site. The Woodsball (`scenario`) and Tournament colors appear only inside the Ways to play section; their players and cover may also stand in a page opening.
 
 ## Voice
 
@@ -72,6 +72,8 @@ The page is a paper stage, so scenery moves the way a hand would move it: pines 
 - Only the scenery at the top of a page moves by itself. Never move anything a visitor has to read.
 - Players aim across the scene at cover, never at the visitor, and always wear masks.
 - Use transforms and opacity only, and stop when the scene is out of view.
+- Home opens with a carousel: up to four messages, each with its own cast of players and cover (`src/lib/casts.ts`). Changing the message changes the cast, like a set change. It never turns by itself, so nobody is rushed; people use the buttons, dots or a swipe.
+- Other busy pages open with one cast. Quieter pages keep the plain treeline, so the scenes stay special.
 - A pause button (an icon, named "Pause motion" for screen readers) stops everything and is remembered. With reduced motion on, or without JavaScript, show the still scene.
 - Styles are in `src/styles/world.css`.
 

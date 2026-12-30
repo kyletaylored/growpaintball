@@ -63,6 +63,12 @@ Steps 4, 5 and 6 can run in parallel sessions after step 3.
 - Map on top, search and results below, with pins and cards kept in sync.
 - Load the map code only on this page. The list must work without it.
 
+## 6b. Events and Discover Paintball
+
+- Events belong to a field and show on its page. The calendar and search sit on top of a list that works without them.
+- Discover Paintball days take a light sign-up through `src/lib/submit.ts`, unconnected like every other form.
+- Home opens with a carousel; Play, Events and Discover Paintball open with their own players and cover.
+
 ## 7. Launch check
 
 Work through "The MVP is done when" in the PRD, then connect the domain and allow indexing.

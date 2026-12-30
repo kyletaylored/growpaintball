@@ -1,6 +1,6 @@
 # Grow Paintball
 
-Public website for Grow Paintball: five main pages, a field finder, and a gear donation form that will connect to a review queue later. Static Astro site on GitHub Pages now; EmDash on Cloudflare later.
+Public website for Grow Paintball: six main pages, a field finder, an events calendar, and a gear donation form that will connect to a review queue later. Static Astro site on GitHub Pages now; EmDash on Cloudflare later.
 
 ## Where the answers are
 

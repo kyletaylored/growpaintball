@@ -23,6 +23,7 @@ import pine from '../../assets/art/prop_pine.webp';
 import splat from '../../assets/art/layers/splat.webp';
 import spool from '../../assets/art/layers/woods_spool.webp';
 import Hero from './Hero.astro';
+import HeroCarousel from './HeroCarousel.astro';
 import Section from './Section.astro';
 
 interface Props {
@@ -56,6 +57,8 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
   switch (section._type) {
     case 'hero':
       return <Hero section={section} draft={label} />;
+    case 'hero_carousel':
+      return <HeroCarousel section={section} draft={label} />;
     case 'action_chooser':
       return (
         <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} center draft={label}>

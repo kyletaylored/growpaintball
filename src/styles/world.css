@@ -51,6 +51,7 @@
 .opening .sheet { max-width: 520px; margin-inline: auto; align-items: center; text-align: center; }
 .opening .actions { justify-content: center; }
 .opening--full { padding-block: var(--space-5) 380px; }
+.opening--medium { padding-block: var(--space-5) 330px; }
 .opening--short { padding-block: var(--space-5) 190px; }
 .world { position: absolute; inset: 0; z-index: 0; }
 .world__layer { position: absolute; inset: 0; }
@@ -58,6 +59,7 @@
 .world__cast { position: absolute; inset: 0; filter: drop-shadow(0 -3px 2px var(--paper-shadow)); }
 /* --ground is the scene's height; everything in it is a share of that. */
 .world { --ground: 400px; }
+.world--medium { --ground: 350px; }
 .world--short { --ground: 210px; }
 .world__sheet--far { height: calc(var(--ground) * .62); background: var(--scene-far); }
 .world__sheet--mid { height: calc(var(--ground) * .46); background: var(--scene-mid); }
@@ -94,11 +96,13 @@
 .world__toggle[hidden] { display: none; }
 
 @media (min-width: 1100px) {
-  .opening--full .sheet { margin-inline: 0; align-items: flex-start; text-align: left; }
-  .opening--full .actions { justify-content: flex-start; }
+  .opening--cast .sheet { margin-inline: 0; align-items: flex-start; text-align: left; }
+  .opening--cast .actions { justify-content: flex-start; }
   .opening--full { min-height: min(86vh, 820px); display: flex; align-items: center; padding-block: var(--space-6) 180px; }
+  .opening--medium { min-height: 600px; display: flex; align-items: center; padding-block: var(--space-6) 140px; }
   .opening--short { padding-block: var(--space-6) 170px; }
   .world--full { --ground: clamp(460px, 43vw, 640px); }
+  .world--medium { --ground: clamp(400px, 36vw, 480px); }
   .world--short { --ground: 330px; }
   .world__sun { inset: 6% 34% auto auto; width: 190px; }
   .world--short .world__sun { inset: 10% 14% auto auto; width: 130px; }
@@ -107,6 +111,30 @@
   .game__logs { left: calc(50% + 6px); }
   .game__shot { --rise: .13; left: calc(50% + 6px + var(--ground) * .3); right: calc(4% + var(--ground) * .5); }
 }
+
+/* The other casts. The play area is the whole width on phones and the right half beside the words. */
+.cast__area { position: absolute; inset: 0; }
+@media (min-width: 1100px) { .cast__area { left: 50%; } }
+.cast__piece { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--ground) * var(--foot) / 100); width: calc(var(--ground) * var(--wide) / 100); translate: -50% 0; }
+.cast__piece img { display: block; width: 100%; height: auto; }
+.cast__piece--mirror img { scale: -1 1; }
+/* Clipped at the foot, so a ducking player sinks behind the cover. */
+.cast__piece--player { overflow: clip; }
+/* A carousel changes the cast: the old one drops out of sight, then the next one comes up piece by piece. */
+.cast:not(.is-on) { visibility: hidden; }
+.cast:not(.is-on) :is(.cast__piece, .game__fort, .game__logs) { transform: translateY(calc(var(--ground) * 1.1)); }
+
+/* Carousel: the messages share one space, so nothing below moves when they change. */
+.carousel__slides { display: grid; }
+.carousel__slide { grid-area: 1 / 1; justify-content: center; visibility: hidden; }
+.carousel__slide.is-on { visibility: visible; }
+.opening .carousel__bar { display: flex; align-items: center; justify-content: center; width: fit-content; margin: var(--space-3) auto 0; padding: var(--space-1) var(--space-2); }
+.carousel__bar button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.carousel__dot::before { content: ''; width: 16px; height: 16px; border: 3px solid var(--field); border-radius: var(--radius-ball); }
+.carousel__dot[aria-current]::before { width: 22px; height: 22px; background: var(--field); }
+@media (forced-colors: active) { .carousel__dot[aria-current]::before { forced-color-adjust: none; background: Highlight; border-color: Highlight; } }
+@media (min-width: 1100px) { .opening .carousel__bar { margin-inline: 0; } }
+@media (scripting: none) { .carousel__slides { gap: var(--space-4); } .carousel__slide { grid-area: auto; visibility: visible; } .opening .carousel__bar { display: none; } }
 
 /* Motion is off until the script allows it. Transforms only, so it stays smooth. */
 [data-motion='on'] .world__pine { animation: pine-sway var(--pace) ease-in-out infinite alternate; }
@@ -117,6 +145,14 @@
 [data-motion='on'] .game__shot--left { animation-name: shot-left; animation-delay: -5.5s; }
 [data-motion='on'] .game__splat { animation: splat-land 11s ease-out infinite; }
 [data-motion='on'] .game__splat--logs { animation-delay: -5.5s; }
+[data-motion='on'] .cast__piece--player img { animation: pop-up 11s cubic-bezier(.3, .9, .4, 1) infinite; }
+[data-motion='on'] .cast__piece--mirror.cast__piece--player img { animation-delay: -5.5s; }
+[data-motion='on'] .cast { transition: visibility 0s .4s; }
+[data-motion='on'] .cast.is-on { transition: none; }
+[data-motion='on'] .cast :is(.cast__piece, .game__fort, .game__logs) { transition: transform .4s cubic-bezier(.5, 0, .9, .4); }
+[data-motion='on'] .cast.is-on :is(.cast__piece, .game__fort, .game__logs) { transition: transform .6s cubic-bezier(.2, .9, .3, 1.08) calc(.35s + var(--turn, 0) * 80ms); }
+[data-motion='on'] .carousel__slide.is-on { animation: message-in .35s ease-out; }
+@keyframes message-in { from { opacity: 0; transform: translateY(12px); } }
 [data-motion='on'] .is-away * { animation-play-state: paused !important; }
 @keyframes pine-sway { from { transform: rotate(-1.1deg); } to { transform: rotate(1.3deg); } }
 @keyframes flag-wave { from { transform: skewY(-3deg); } to { transform: skewY(4deg) scaleX(.95); } }

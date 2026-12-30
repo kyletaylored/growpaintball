@@ -13,7 +13,8 @@
           "label": "Find a field",
           "path": "/fields"
         }
-      ]
+      ],
+      "cast": "castle"
     },
     {
       "_key": "first-day",

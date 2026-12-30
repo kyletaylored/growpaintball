@@ -2,7 +2,7 @@
 
 Last updated December 29, 2026. Build order: [BUILD_PLAN.md](BUILD_PLAN.md).
 
-GrowPaintball.org gives anyone who wants paintball to grow a direct way to help: try it, support it, donate gear, or find a field worth visiting. The MVP is a five-page static site, due in about two months, with a gear donation form that is ready to connect to a review queue.
+GrowPaintball.org gives anyone who wants paintball to grow a direct way to help: try it, support it, donate gear, or find a field worth visiting. The MVP is a six-page static site, due in about two months, with a gear donation form that is ready to connect to a review queue.
 
 Items marked **Proposed** still need agreement.
 
@@ -42,7 +42,7 @@ The main navigation has six pages. Everything else is reached from the footer or
 
 ### Home
 
-1. Opening scene with the mission in one line and two actions: Play and Donate gear.
+1. Opening carousel with three messages: the mission, with Play and Donate gear; Discover Paintball days; and passing on gear. The visitor turns it; it never turns by itself.
 2. “How do you want to grow paintball?” with four choices: Play, Support, Donate, Fields.
 3. Impact figures, taken from the same reports as the Support page.
 4. About: why this exists, the “many hands make light work” idea, and who runs it.
@@ -227,7 +227,7 @@ Grow Paintball is not a registered nonprofit. Until that changes:
 | Phase | Includes |
 | --- | --- |
 | 1. Foundation | Design system, logo, repository, content schemas, core components |
-| 2. MVP | Five main pages, Contact, Sponsors, Ways to play scene, field map and search, donation form ready to connect, auction and merchandise previews |
+| 2. MVP | Six main pages, Contact, Sponsors, Ways to play scene, field map and search, donation form ready to connect, auction and merchandise previews |
 | 3. CMS and submissions | Move to EmDash on Cloudflare; Matt can edit content; connect forms to the review queue |
 | 4. Money | One-time and monthly payments, live impact reports, print-on-demand store |
 | 5. Auctions | Bidding, payment, shipping and donor updates |
@@ -236,7 +236,7 @@ Phase 4 starts once there is a legal entity, a payment account and a check of th
 
 ### The MVP is done when
 
-- [ ] All five main pages, Contact and Sponsors are live with approved copy
+- [ ] All six main pages, Contact and Sponsors are live with approved copy
 - [ ] A donor can fill in the gear form and choose photos on a phone, and is told clearly that donations aren’t open yet
 - [ ] Setting a service address connects the forms without changing any page
 - [ ] The Ways to play scene works by touch, by keyboard and with reduced motion
