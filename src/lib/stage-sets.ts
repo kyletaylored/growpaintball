@@ -58,9 +58,13 @@ export const stageSets: Record<'recreational' | 'scenario' | 'tournament', Stage
     hills: 'scene-far',
     floor: 'scene-sky',
     props: [
+      { art: pine, from: 'below', x: 28, foot: 22, tall: 54, behind: true, wide: true },
+      { art: pine, from: 'below', x: 72, foot: 22, tall: 50, behind: true, wide: true },
       { art: castle, from: 'below', x: 50, foot: 22, tall: 74, behind: true },
       { art: { jersey: 'var(--scene-prop-light)', marker: 'var(--scene-paint)' }, from: 'below', x: 20, foot: 28, tall: 38, behind: true },
       { art: { jersey: 'var(--scene-paint)', marker: 'var(--scene-prop-light)' }, from: 'below', x: 82, foot: 28, tall: 38, behind: true, mirror: true },
+      { art: pine, from: 'left', x: 3, foot: 14, tall: 80 },
+      { art: pine, from: 'right', x: 98, foot: 14, tall: 84 },
       { art: cratesLeft, from: 'left', x: 20, foot: 14, tall: 32 },
       { art: cratesRight, from: 'right', x: 80, foot: 14, tall: 32 },
     ],

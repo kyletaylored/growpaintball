@@ -1,0 +1,22 @@
+{
+  "name": "Woodsball",
+  "summary": "Games played outdoors among trees, forts and other natural cover, where you move, hide and work together.",
+  "what_to_expect": "Teams start at opposite ends, and each game has a goal, such as reaching a flag or holding a fort.",
+  "good_for": "People who like the outdoors, strategy and teamwork",
+  "includes": [
+    {
+      "name": "Scenario",
+      "slug": "scenario",
+      "body": "A bigger woodsball game with a story, a map and missions that change through the day. One game can fill the whole day."
+    }
+  ],
+  "theme": "scenario",
+  "scene_layers": [
+    {
+      "src": "../../assets/art/scene_castle.webp",
+      "alt": "A purple paper castle at sunset among tall pines, with dark ridges and stacks of crates"
+    }
+  ],
+  "order": 1,
+  "preview": true
+}

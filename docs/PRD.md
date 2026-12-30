@@ -49,12 +49,12 @@ The main navigation has five pages. Everything else is reached from the footer o
 
 - **Your first day:** what happens, what to wear, what gear is provided, and how safety works.
 - **Why paintball:** teamwork, activity, problem-solving and new friends.
-- **Ways to play:** an interactive scene that switches between Recreational, Scenario and Tournament.
+- **Ways to play:** an interactive scene that switches between Recreational, Woodsball and Tournament. Scenario is a kind of woodsball, so it is described there.
 - **Next step:** find a field.
 
 The Ways to play scene looks like a diorama built from construction paper. Choosing a way to play swaps the background, scenery, cards and color theme, as if a new set of cutouts slid into place.
 
-- The three choices work by mouse, touch and keyboard, and each has its own link, such as `/play#scenario`.
+- The three choices work by mouse, touch and keyboard, and each has its own link, such as `/play#woodsball`. `/play#scenario` opens Woodsball.
 - All three descriptions are in the page’s HTML, so search engines and screen readers get everything.
 - People who prefer reduced motion get an instant swap.
 - The first scene loads with the page. The other two load when needed, so they don’t slow it down.

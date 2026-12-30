@@ -8,7 +8,7 @@ Values live in [`design/tokens.json`](../design/tokens.json), components in [`de
 
 1. **Everything is made of paper or cardboard.** In the interface, that means flat sheets with straight, slightly uneven scissor edges. In artwork, it means textured paper and simple cardboard models.
 2. **Scenes are loud; reading is calm.** Color and layers belong in scenes, cards and buttons. Text sits on a plain paper sheet, even when the sheet floats over a scene.
-3. **One way to play, one theme.** Recreational is the default for the whole site. Scenario and Tournament appear only inside the Ways to play section.
+3. **One way to play, one theme.** Recreational is the default for the whole site. The Woodsball (`scenario`) and Tournament themes appear only inside the Ways to play section.
 
 ## Voice
 

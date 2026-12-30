@@ -4,7 +4,7 @@
 // the slug is the file name, and status fields have their own names.
 import type { SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
-import { audienceValues, conditionValues, gearCategoryValues, wayToPlayValues } from '../options';
+import { audienceValues, conditionValues, gearCategoryValues, themeValues, wayToPlayValues } from '../options';
 
 type ImageHelper = SchemaContext['image'];
 
@@ -84,7 +84,9 @@ export const schemas = (image: ImageHelper) => ({
     summary: text,
     what_to_expect: text,
     good_for: text,
-    theme: z.enum(wayToPlayValues),
+    // Smaller kinds of play that belong to this one, each with its own link.
+    includes: z.array(z.strictObject({ name: text, slug: text, body: text })).default([]),
+    theme: z.enum(themeValues),
     scene_layers: z.array(picture(image)).min(1),
     order: count,
     preview: z.boolean(),
