@@ -141,6 +141,8 @@ export const schemas = (image: ImageHelper) => ({
   }),
   pages: z.strictObject({
     title: text,
+    // The title shown in search results and the browser tab, when it should say more than `title`.
+    search_title: text.optional(),
     search_description: text,
     sections: z.array(section(image)).refine((s) => new Set(s.map((x) => x._key)).size === s.length, 'Section _key values must be unique.'),
     preview: z.boolean(),

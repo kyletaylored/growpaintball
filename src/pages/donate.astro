@@ -6,6 +6,6 @@ import { getGearItems, getPage } from '../lib/content';
 const [page, gear] = await Promise.all([getPage('donate'), getGearItems()]);
 ---
 
-<Base title={page.title} description={page.search_description} path="/donate">
+<Base title={page.search_title ?? page.title} description={page.search_description} path="/donate">
   <SectionList sections={page.sections} draft={page.preview} gear={gear} />
 </Base>

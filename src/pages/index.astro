@@ -1,11 +1,34 @@
 ---
 import SectionList from '../components/sections/SectionList.astro';
+import JsonLd from '../components/JsonLd.astro';
 import Base from '../layouts/Base.astro';
-import { getFaqs, getLatestImpactReport, getPage, getSponsors } from '../lib/content';
+import { getFaqs, getLatestImpactReport, getPage, getSiteSettings, getSponsors } from '../lib/content';
+import { ORGANIZATION } from '../lib/seo';
+import { withBase } from '../lib/url';
 
-const [page, report, sponsors, faqs] = await Promise.all([getPage('home'), getLatestImpactReport(), getSponsors(), getFaqs()]);
+const [page, report, sponsors, faqs, settings] = await Promise.all([getPage('home'), getLatestImpactReport(), getSponsors(), getFaqs(), getSiteSettings()]);
+const home = new URL(withBase('/'), Astro.site).href;
+const profiles = settings.social_links.map((link) => link.url);
 ---
 
-<Base title={page.title} description={page.search_description} path="/">
+<Base title={page.search_title ?? page.title} description={page.search_description} path="/">
+  {/* Tells search engines and assistants the name, logo and official profiles of the group behind the site. */}
+  <JsonLd
+    data={{
+      '@graph': [
+        { '@type': 'WebSite', '@id': `${home}#website`, name: ORGANIZATION, alternateName: 'GrowPaintball.org', url: home, publisher: { '@id': `${home}#organization` } },
+        {
+          '@type': 'Organization',
+          '@id': `${home}#organization`,
+          name: ORGANIZATION,
+          url: home,
+          description: page.search_description,
+          logo: new URL(withBase('/apple-touch-icon.png'), Astro.site).href,
+          email: settings.contact_email,
+          sameAs: profiles.length ? profiles : undefined,
+        },
+      ],
+    }}
+  />
   <SectionList sections={page.sections} draft={page.preview} report={report} sponsors={sponsors} faqs={faqs} />
 </Base>

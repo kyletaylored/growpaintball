@@ -1,11 +1,12 @@
 {
   "title": "Play",
-  "search_description": "What a first day of paintball is like, how kids are kept safe, what referees do, and the recreational, woodsball and tournament ways to play.",
+  "search_title": "First time playing paintball? What to expect",
+  "search_description": "What to wear, what you can rent, how kids are kept safe and what the referee’s signals mean, so your first day of paintball holds no surprises.",
   "sections": [
     {
       "_key": "hero",
       "_type": "hero",
-      "heading": "Your first day",
+      "heading": "Your first day of paintball",
       "body": "You don’t need gear or experience. Here is how a first visit usually goes.",
       "actions": [
         {
@@ -17,7 +18,7 @@
     {
       "_key": "first-day",
       "_type": "card_grid",
-      "heading": "What happens",
+      "heading": "What to expect",
       "cards": [
         {
           "title": "Book and arrive",
@@ -44,8 +45,8 @@
     {
       "_key": "safety",
       "_type": "safety",
-      "heading": "How kids are kept safe",
-      "intro": "Every parent wants to know this first. These are the precautions to expect at a well-run field.",
+      "heading": "Is paintball safe for kids?",
+      "intro": "No sport is free of risk. These are the precautions to expect at a well-run field.",
       "points": [
         {
           "title": "Masks stay on",
@@ -73,7 +74,7 @@
         }
       ],
       "referee": {
-        "heading": "Meet the referee",
+        "heading": "Learn the referee’s hand signals",
         "calls": [
           {
             "call": "hello",
@@ -161,6 +162,15 @@
       "_key": "ways",
       "_type": "paper_scene",
       "heading": "Ways to play"
+    },
+    {
+      "_key": "questions",
+      "_type": "faq",
+      "heading": "First-timer questions",
+      "audiences": [
+        "newcomers",
+        "first_day"
+      ]
     },
     {
       "_key": "next",

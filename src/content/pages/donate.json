@@ -1,11 +1,12 @@
 {
   "title": "Donate gear",
-  "search_description": "Pass on paintball gear you no longer use. See what we accept, how review works and how sales help a kid play.",
+  "search_title": "Donate used paintball gear",
+  "search_description": "Where can you donate paintball guns, masks and other used gear? See what we’ll accept, how review works and how it helps a kid play. Donations aren’t open yet.",
   "sections": [
     {
       "_key": "hero",
       "_type": "hero",
-      "heading": "Pass on your gear",
+      "heading": "Donate used paintball gear",
       "body": "The mask in your closet could help a kid get a first game. Contributions are voluntary and are not tax-deductible.",
       "actions": []
     },
@@ -34,12 +35,12 @@
     {
       "_key": "accept",
       "_type": "card_grid",
-      "heading": "What we accept",
+      "heading": "Paintball gear we accept",
       "intro": "Clean, working gear, or gear that needs only a small repair.",
       "cards": [
         {
           "title": "Good to send",
-          "body": "Markers (the tools that shoot paintballs), masks, air tanks, packs, pods and playing clothes."
+          "body": "Markers (often called paintball guns), masks, packs, pods and playing clothes."
         },
         {
           "title": "Ask first",

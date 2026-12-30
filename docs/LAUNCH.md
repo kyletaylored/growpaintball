@@ -1,7 +1,7 @@
 # Launch list
 
 Build plan steps 1 to 6 are done, plus the accessibility, speed and search-setup parts of step 7.
-The preview is still `noindex`.
+The preview is `noindex` everywhere. See [SEO.md](SEO.md) for how search listing works and the steps for moving to growpaintball.org.
 
 ## Still needed before launch
 
@@ -21,7 +21,8 @@ The preview is still `noindex`.
 - [ ] Written permission from every listed field and sponsor
 - [ ] Photos for the remaining "Photo to come" slots, with written guardian permission for children and location data removed. The four photos in `src/assets/photos/` are done: Kyle confirmed the photographer's and guardians' permission on 2026-12-29, and all hidden camera data is removed. Keep the signed forms outside this repository
 - [ ] Have someone who runs a field check the safety section on Play and the referee's signals. The signals come from the 2009 National Professional Paintball League rulebook, section 11.06
-- [ ] Check the safety, waiver, air tank and accepted-gear wording with someone who runs a field
+- [ ] Check the safety, waiver, air tank and accepted-gear wording with someone who runs a field, and the "First-timer questions" on Play (ages, what a hit feels like, low-impact paintball)
+- [ ] When donations or support open, remove "aren’t open yet" and "isn’t open yet" from those pages' `search_description`
 - [ ] Approve the field standard
 
 ### Technical
@@ -32,9 +33,8 @@ The preview is still `noindex`.
   - email the admins and the donor (see the gear form section of `PRD.md`)
 - [ ] Test on a real phone, in Safari and Firefox, and with a screen reader
 - [ ] Search for similar marks before printing the logo on anything
-- [ ] Accept one share image per section, or ask for one per page as `PRD.md` says
-- [ ] Connect the domain: set it in the repository's Pages settings and point DNS at GitHub, then change `SITE_URL` in `astro.config.mjs` and turn on "Enforce HTTPS"
-- [ ] Remove `noindex` in `src/layouts/Base.astro`, add `robots.txt` and submit the sitemap
+- [ ] Accept the logo share image (Play and Fields have their own), or ask for one per page as `PRD.md` says
+- [ ] Move to growpaintball.org and set up search tools, following the steps in [SEO.md](SEO.md). `noindex` lifts by itself, page by page, once a page and everything it shows are approved. Add `/privacy` and `/terms` to `src/lib/content/approved.mjs` when their text is ready
 
 ## Decisions made while building
 
@@ -52,8 +52,8 @@ Each is also in its pull request.
 | Forms | Closed until a service address is set. Up to six photos of 10 MB each. |
 | Fields | OpenFreeMap tiles, Google Maps for directions. The map starts after the page is idle so text shows first. |
 | Logo and shop | The logo is drawn by `scripts/build-logo.py` and the shop mockups by `npm run merch`; no generated art. The six items and their prices are samples. An item marked `available` needs a price and a store link, and then shows a Buy button. |
-| Share images | One per section of the site from approved art, not one per page. |
-| Structured data | Written only for entries that are not marked preview, so there is none yet. |
+| Share images | The logo over the woods scene, except Play and Fields, which use their own approved scenes. |
+| Structured data | Written only for entries that are not marked preview, so there is none yet, except the group's own name, address and logo on the home page. |
 
 ## Measured
 

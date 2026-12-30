@@ -7,6 +7,8 @@ import Tag from '../../components/Tag.astro';
 import Base from '../../layouts/Base.astro';
 import { getFields, type Field } from '../../lib/content';
 import { formatDate, sentenceCase } from '../../lib/format';
+import { breadcrumbs } from '../../lib/seo';
+import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
   return (await getFields()).map((field) => ({ params: { slug: field.slug }, props: { field } }));
@@ -17,20 +19,30 @@ interface Props {
 }
 const { field } = Astro.props;
 const address = `${field.street_address}, ${field.city}, ${field.state} ${field.zip}`;
+const absolute = (path: string) => new URL(withBase(path), Astro.site).href;
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${field.latitude},${field.longitude}`)}`;
 ---
 
-<Base title={field.name} description={`${field.name} in ${field.city}, ${field.state}: hours, ages, rentals and ways to play.`} path={`/fields/${field.slug}`}>
+<Base title={field.preview ? field.name : `${field.name}: paintball in ${field.city}, ${field.state}`} description={`Paintball at ${field.name} in ${field.city}, ${field.state}: hours, minimum age, rental gear, ways to play and why we list it.`} path={`/fields/${field.slug}`}>
   {!field.preview && (
     <JsonLd
       data={{
-        '@type': 'SportsActivityLocation',
-        name: field.name,
-        description: field.summary,
-        url: field.website,
-        telephone: field.phone,
-        address: { '@type': 'PostalAddress', streetAddress: field.street_address, addressLocality: field.city, addressRegion: field.state, postalCode: field.zip, addressCountry: 'US' },
-        geo: { '@type': 'GeoCoordinates', latitude: field.latitude, longitude: field.longitude },
+        '@graph': [
+          {
+            '@type': 'SportsActivityLocation',
+            name: field.name,
+            description: field.summary,
+            url: field.website,
+            telephone: field.phone,
+            address: { '@type': 'PostalAddress', streetAddress: field.street_address, addressLocality: field.city, addressRegion: field.state, postalCode: field.zip, addressCountry: 'US' },
+            geo: { '@type': 'GeoCoordinates', latitude: field.latitude, longitude: field.longitude },
+          },
+          breadcrumbs([
+            { name: 'Home', url: absolute('/') },
+            { name: 'Fields', url: absolute('/fields') },
+            { name: field.name, url: absolute(`/fields/${field.slug}`) },
+          ]),
+        ],
       }}
     />
   )}

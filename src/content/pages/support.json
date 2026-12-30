@@ -1,11 +1,12 @@
 {
   "title": "Support",
-  "search_description": "Help pay for kids’ first games of paintball, and see where the money goes. Support isn’t open yet.",
+  "search_title": "Help pay for a kid’s first paintball game",
+  "search_description": "Help pay for a kid’s first game of paintball: field entry, rental gear and paint. See where the money goes. Support isn’t open yet.",
   "sections": [
     {
       "_key": "hero",
       "_type": "hero",
-      "heading": "Help a kid play",
+      "heading": "Help a kid play paintball",
       "body": "Support will help pay for a kid’s first game: field entry, rental gear and paint. It isn’t open yet. Contributions are voluntary and are not tax-deductible.",
       "actions": []
     },
