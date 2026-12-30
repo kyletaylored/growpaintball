@@ -1,0 +1,12 @@
+---
+import { withBase } from '../../lib/url';
+
+interface Props {
+  node: { markDef: { href: string } };
+}
+const { href } = Astro.props.node.markDef;
+// The schema checks addresses too, but a CMS may not, so only ordinary ones become links.
+const safe = /^(https?:|mailto:|tel:|\/(?!\/)|#)/i.test(href);
+---
+
+{safe ? <a href={href.startsWith('/') ? withBase(href) : href}><slot /></a> : <slot />}

@@ -8,7 +8,22 @@
   "start_time": "08:00",
   "end_time": "17:00",
   "summary": "A made-up weekend tournament for small teams.",
-  "details": "Sample text. A real listing explains the divisions, the schedule and how to enter a team.",
+  "details": [
+    {
+      "_type": "block",
+      "_key": "k223",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k222",
+          "text": "Sample text. A real listing explains the divisions, the schedule and how to enter a team.",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    }
+  ],
   "cost": "Sample: set by the field",
   "minimum_age": 12,
   "beginner_friendly": false,

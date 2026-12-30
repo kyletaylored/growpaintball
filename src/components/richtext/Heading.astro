@@ -1,0 +1,8 @@
+---
+interface Props {
+  node: { style: 'h2' | 'h3' | 'h4'; id: string };
+}
+const { style: Tag, id } = Astro.props.node;
+---
+
+<Tag id={id}><slot /></Tag>

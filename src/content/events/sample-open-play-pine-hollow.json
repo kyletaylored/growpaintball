@@ -7,7 +7,22 @@
   "start_time": "09:00",
   "end_time": "16:00",
   "summary": "A made-up walk-on day, when you turn up and the staff make the teams.",
-  "details": "Sample text. A real listing explains check-in, rentals and how teams are made.",
+  "details": [
+    {
+      "_type": "block",
+      "_key": "k219",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k218",
+          "text": "Sample text. A real listing explains check-in, rentals and how teams are made.",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    }
+  ],
   "cost": "Sample: set by the field",
   "minimum_age": 10,
   "beginner_friendly": true,

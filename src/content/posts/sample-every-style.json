@@ -1,0 +1,480 @@
+{
+  "title": "Sample: every style on one page",
+  "summary": "A made-up post that shows how headings, lists, pictures, tables and quotes look.",
+  "author": "Grow Paintball",
+  "published_on": "2026-12-29",
+  "body": [
+    {
+      "_type": "block",
+      "_key": "k92",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k85",
+          "text": "This is ordinary text. It can be ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "k86",
+          "text": "bold",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "k87",
+          "text": ", ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "k88",
+          "text": "italic",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "k89",
+          "text": " or ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "k90",
+          "text": "a link to another page",
+          "marks": [
+            "k84"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "k91",
+          "text": ".",
+          "marks": []
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "k84",
+          "_type": "link",
+          "href": "/play"
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "k94",
+      "style": "h2",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k93",
+          "text": "A main heading",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k96",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k95",
+          "text": "Main headings make the list of contents at the side.",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k98",
+      "style": "h3",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k97",
+          "text": "A smaller heading",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k100",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k99",
+          "text": "Smaller headings split up a long part.",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k102",
+      "style": "h4",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k101",
+          "text": "The smallest heading",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k104",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k103",
+          "text": "Use it rarely.",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k106",
+      "style": "h2",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k105",
+          "text": "Lists",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k108",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k107",
+          "text": "A bullet",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k110",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k109",
+          "text": "A bullet with a list inside",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k112",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k111",
+          "text": "An inner bullet",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 2
+    },
+    {
+      "_type": "block",
+      "_key": "k114",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k113",
+          "text": "Another inner bullet",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 2
+    },
+    {
+      "_type": "block",
+      "_key": "k116",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k115",
+          "text": "The last bullet",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k118",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k117",
+          "text": "First step",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "number",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k120",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k119",
+          "text": "Second step",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "number",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k122",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k121",
+          "text": "Third step",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "number",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k124",
+      "style": "h2",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k123",
+          "text": "Pictures",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "image",
+      "_key": "k125",
+      "asset": "../../assets/photos/bench-between-games.jpg",
+      "alt": "Players sitting on a bench with their masks on and orange covers over their barrels",
+      "caption": "A picture with a caption.",
+      "alignment": "center"
+    },
+    {
+      "_type": "block",
+      "_key": "k127",
+      "style": "h2",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k126",
+          "text": "Quotes and tables",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k129",
+      "style": "blockquote",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k128",
+          "text": "An ordinary quote sits beside a yellow line.",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "pullquote",
+      "_key": "k130",
+      "text": "A big quote gets its own scrap of paper.",
+      "citation": "Sample, not a real person"
+    },
+    {
+      "_type": "table",
+      "_key": "k146",
+      "hasHeaderRow": true,
+      "rows": [
+        {
+          "_type": "tableRow",
+          "_key": "k135",
+          "cells": [
+            {
+              "_type": "tableCell",
+              "_key": "k132",
+              "isHeader": true,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k131",
+                  "text": "Thing",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "tableCell",
+              "_key": "k134",
+              "isHeader": true,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k133",
+                  "text": "Sample",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        },
+        {
+          "_type": "tableRow",
+          "_key": "k140",
+          "cells": [
+            {
+              "_type": "tableCell",
+              "_key": "k137",
+              "isHeader": true,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k136",
+                  "text": "A row",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "tableCell",
+              "_key": "k139",
+              "isHeader": false,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k138",
+                  "text": "Some words",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        },
+        {
+          "_type": "tableRow",
+          "_key": "k145",
+          "cells": [
+            {
+              "_type": "tableCell",
+              "_key": "k142",
+              "isHeader": true,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k141",
+                  "text": "Another row",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "tableCell",
+              "_key": "k144",
+              "isHeader": false,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k143",
+                  "text": "More words",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "break",
+      "_key": "k147"
+    },
+    {
+      "_type": "block",
+      "_key": "k149",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k148",
+          "text": "A dotted line, like the one above, marks a change of subject.",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    }
+  ],
+  "preview": true
+}

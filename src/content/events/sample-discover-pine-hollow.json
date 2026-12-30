@@ -7,7 +7,232 @@
   "start_time": "10:00",
   "end_time": "14:00",
   "summary": "A made-up day that shows how a Discover Paintball listing looks.",
-  "details": "Sample text. The field sets newcomers up in their own group, with one staff member to show them the ropes.\n\nYou’ll meet your group, get your gear, hear the safety talk and practice at the target range. Then you play short, easy games together, with breaks in between.",
+  "details": [
+    {
+      "_type": "block",
+      "_key": "k189",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k188",
+          "text": "Sample text. This is a day for people who have never played, or have played once or twice. The field plays newcomers as their own group, with one staff member to show them the ropes.",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k191",
+      "style": "h2",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k190",
+          "text": "How the day goes",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k193",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k192",
+          "text": "Meet your group and get your gear.",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "number",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k195",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k194",
+          "text": "Hear the safety talk.",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "number",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k197",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k196",
+          "text": "Practice at the target range.",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "number",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k199",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k198",
+          "text": "Play short, easy games together, with breaks in between.",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "number",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k201",
+      "style": "h2",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k200",
+          "text": "What to bring",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k203",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k202",
+          "text": "Clothes you don’t mind getting painted: long sleeves, long pants and closed-toe shoes",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k205",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k204",
+          "text": "Water and a snack",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k207",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k206",
+          "text": "A parent or guardian, for anyone under 18",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k212",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k209",
+          "text": "Our ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "k210",
+          "text": "packing list",
+          "marks": [
+            "k208"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "k211",
+          "text": " has the rest.",
+          "marks": []
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "k208",
+          "_type": "link",
+          "href": "/blog/what-to-bring-to-your-first-paintball-day"
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "k213",
+      "asset": "../../assets/photos/safety-talk.jpg",
+      "alt": "Kids gathered at a counter, listening as a staff member explains the gear. The marker on the counter has an orange cover over its barrel",
+      "caption": "The safety talk comes before the first game.",
+      "alignment": "center"
+    },
+    {
+      "_type": "block",
+      "_key": "k215",
+      "style": "h2",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k214",
+          "text": "Coming alone?",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k217",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k216",
+          "text": "That’s what this day is for. Tell the field in the note when you sign up, and staff will look out for you.",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    }
+  ],
   "cost": "Sample: the field will list what’s included",
   "minimum_age": 10,
   "beginner_friendly": true,

@@ -1,0 +1,609 @@
+{
+  "title": "What to bring to your first paintball day",
+  "summary": "A short packing list, what to wear, and what the field will have waiting for you.",
+  "author": "Grow Paintball",
+  "published_on": "2026-12-30",
+  "image": {
+    "src": "../../assets/photos/gear-counter.jpg",
+    "alt": "A child with a mask pushed up on their head at a gear counter, with rows of masks and markers"
+  },
+  "body": [
+    {
+      "_type": "block",
+      "_key": "k2",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k1",
+          "text": "You need less than you think. Most fields rent the paintball gear, so your job is to dress for it and pack a few small things.",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k4",
+      "style": "h2",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k3",
+          "text": "What to wear",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k6",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k5",
+          "text": "Pick clothes you don’t mind getting painted.",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k9",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k7",
+          "text": "Long sleeves and long pants.",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "k8",
+          "text": " Loose layers soften a hit.",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k12",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k10",
+          "text": "Closed-toe shoes",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "k11",
+          "text": " that are good for running on grass or dirt.",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k15",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k13",
+          "text": "Thin gloves",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "k14",
+          "text": ", if you have them.",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k17",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k16",
+          "text": "On a hot day, choose light fabric instead of bare arms.",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k19",
+      "style": "h2",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k18",
+          "text": "What to pack",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k21",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k20",
+          "text": "Water and a snack",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k23",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k22",
+          "text": "A change of clothes for the ride home",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k25",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k24",
+          "text": "A way to pay for extra paint",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k27",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k26",
+          "text": "The signed waiver, if the field let you fill it in ahead of time. A parent signs for anyone under 18.",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_type": "pullquote",
+      "_key": "k28",
+      "text": "Your mask stays on anywhere paint is flying."
+    },
+    {
+      "_type": "block",
+      "_key": "k30",
+      "style": "h2",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k29",
+          "text": "What the field has",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k32",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k31",
+          "text": "Prices and packages vary, so ask what a beginner package includes before you go.",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "table",
+      "_key": "k68",
+      "hasHeaderRow": true,
+      "rows": [
+        {
+          "_type": "tableRow",
+          "_key": "k39",
+          "cells": [
+            {
+              "_type": "tableCell",
+              "_key": "k34",
+              "isHeader": true,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k33",
+                  "text": "Item",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "tableCell",
+              "_key": "k36",
+              "isHeader": true,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k35",
+                  "text": "Rent or bring?",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "tableCell",
+              "_key": "k38",
+              "isHeader": true,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k37",
+                  "text": "Good to know",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        },
+        {
+          "_type": "tableRow",
+          "_key": "k46",
+          "cells": [
+            {
+              "_type": "tableCell",
+              "_key": "k41",
+              "isHeader": true,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k40",
+                  "text": "Mask",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "tableCell",
+              "_key": "k43",
+              "isHeader": false,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k42",
+                  "text": "Rent it",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "tableCell",
+              "_key": "k45",
+              "isHeader": false,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k44",
+                  "text": "The field shows you how it should fit.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        },
+        {
+          "_type": "tableRow",
+          "_key": "k53",
+          "cells": [
+            {
+              "_type": "tableCell",
+              "_key": "k48",
+              "isHeader": true,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k47",
+                  "text": "Marker",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "tableCell",
+              "_key": "k50",
+              "isHeader": false,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k49",
+                  "text": "Rent it",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "tableCell",
+              "_key": "k52",
+              "isHeader": false,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k51",
+                  "text": "This is the tool that shoots paintballs.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        },
+        {
+          "_type": "tableRow",
+          "_key": "k60",
+          "cells": [
+            {
+              "_type": "tableCell",
+              "_key": "k55",
+              "isHeader": true,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k54",
+                  "text": "Air",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "tableCell",
+              "_key": "k57",
+              "isHeader": false,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k56",
+                  "text": "Rent it",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "tableCell",
+              "_key": "k59",
+              "isHeader": false,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k58",
+                  "text": "It powers the marker.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        },
+        {
+          "_type": "tableRow",
+          "_key": "k67",
+          "cells": [
+            {
+              "_type": "tableCell",
+              "_key": "k62",
+              "isHeader": true,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k61",
+                  "text": "Paintballs",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "tableCell",
+              "_key": "k64",
+              "isHeader": false,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k63",
+                  "text": "Buy them there",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "tableCell",
+              "_key": "k66",
+              "isHeader": false,
+              "content": [
+                {
+                  "_type": "span",
+                  "_key": "k65",
+                  "text": "Many fields only allow the ones they sell.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "k69",
+      "asset": "../../assets/photos/safety-talk.jpg",
+      "alt": "Kids gathered at a counter, listening as a staff member explains the gear. The marker on the counter has an orange cover over its barrel",
+      "caption": "Every day starts with a safety talk. It covers masks, boundaries and what to do when you’re hit.",
+      "alignment": "wide"
+    },
+    {
+      "_type": "block",
+      "_key": "k71",
+      "style": "h2",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k70",
+          "text": "Before you leave home",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    },
+    {
+      "_type": "block",
+      "_key": "k73",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k72",
+          "text": "Check the field’s opening times and whether you need to book.",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "number",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k75",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k74",
+          "text": "Ask about its minimum age.",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "number",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k77",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k76",
+          "text": "Arrive early for check-in and the safety talk.",
+          "marks": []
+        }
+      ],
+      "markDefs": [],
+      "listItem": "number",
+      "level": 1
+    },
+    {
+      "_type": "block",
+      "_key": "k82",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k79",
+          "text": "Nobody to go with? A ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "k80",
+          "text": "Discover Paintball day",
+          "marks": [
+            "k78"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "k81",
+          "text": " puts you in a group with other people who are new.",
+          "marks": []
+        }
+      ],
+      "markDefs": [
+        {
+          "_key": "k78",
+          "_type": "link",
+          "href": "/discover"
+        }
+      ]
+    },
+    {
+      "_type": "button",
+      "_key": "k83",
+      "text": "Find a day to play",
+      "url": "/events"
+    }
+  ],
+  "preview": true
+}

@@ -1,0 +1,25 @@
+---
+// Text from the editor: headings, lists, links, pictures, tables, quotes. Styles are under "Long text" in site.css.
+import { PortableText } from 'astro-portabletext';
+import type { PortableTextComponents } from 'astro-portabletext/types';
+import type { RichText } from '../lib/content';
+import { headingIds } from '../lib/richtext';
+import Heading from './richtext/Heading.astro';
+import Link from './richtext/Link.astro';
+import Media from './richtext/Media.astro';
+
+interface Props {
+  value: RichText;
+}
+const { value } = Astro.props;
+const ids = headingIds(value);
+const blocks = value.map((block) => (ids.has(block._key) ? { ...block, id: ids.get(block._key) } : block));
+const components = {
+  block: { h2: Heading, h3: Heading, h4: Heading },
+  mark: { link: Link },
+  type: { image: Media, table: Media, pullquote: Media, button: Media, break: Media },
+  // Our components ask for exactly the shapes that the schema has checked; the library's types are looser.
+} as unknown as Partial<PortableTextComponents>;
+---
+
+<div class="prose"><PortableText value={blocks} components={components} /></div>

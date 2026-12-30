@@ -77,6 +77,13 @@ The page is a paper stage, so scenery moves the way a hand would move it: pines 
 - A pause button (an icon, named "Pause motion" for screen readers) stops everything and is remembered. With reduced motion on, or without JavaScript, show the still scene.
 - Styles are in `src/styles/world.css`.
 
+## Long pages
+
+- Use `ArticleSheet` for text that people sit and read, and sections for pages people scan. Don't mix them on one page, except for a form after the text.
+- Text lines stay under about 68 characters. Main headings (h2) make the list of contents, which shows from three headings up.
+- The big yellow quote is for one line worth remembering, once per page.
+- `/blog/sample-every-style` shows every style the editor can produce.
+
 ## Icons and photos
 
 - Small cards can carry an icon from `src/assets/icons/`: one solid shape in one color, on a scrap of paper, so it looks cut out like everything else. Most are [Phosphor](https://phosphoricons.com/) "fill" icons (MIT); we draw paintball things ourselves.

@@ -13,6 +13,7 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 .gp a.wordmark { display: inline-flex; align-items: center; min-height: 48px; color: var(--ink); }
 /* The letters take the link's color, so they stay visible in high-contrast modes. */
 .wordmark svg { display: block; width: 112px; height: auto; color: inherit; }
+.site-footer a { justify-content: center; }
 .site-header__controls { display: flex; align-items: center; gap: var(--space-2); }
 .gp .site-header__controls .gp-button { padding-inline: var(--space-3); }
 .gp a.header-action { color: var(--on-field); text-decoration: none; }
@@ -168,6 +169,70 @@ li:nth-child(even) > .icon { background: var(--field); color: var(--on-field); c
   .calendar td span:not(:nth-of-type(n + 3)) { position: static; width: auto; height: auto; clip-path: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 15px; line-height: 19px; }
   .gp .event-search { grid-template-columns: 1fr 1fr auto; align-items: end; max-width: none; column-gap: var(--space-4); }
 }
+
+/* Long pages: posts, events and other text from the editor. One tall sheet over the woods. */
+.article__ground { padding-top: 0; }
+.article__ground > .wrap { position: relative; z-index: 1; }
+.article__sheet { margin-top: -230px; padding: var(--space-5) var(--space-4) var(--space-6); }
+.article__head { display: flex; flex-direction: column; gap: var(--space-3); max-width: 820px; }
+.article__head .gp-tags:empty { display: none; }
+.article__image { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; margin-top: var(--space-5); }
+.article__body { margin-top: var(--space-5); }
+.article__aside { padding: var(--space-4); background: var(--paper-sunk); margin-bottom: var(--space-5); }
+.article__aside, .article__aside nav { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.gp .article__aside h2 { font: 400 20px/26px var(--font-display); }
+.article__facts dt { font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+.gp .article__facts dd + dt { margin-top: var(--space-3); }
+.article__facts dd { font-weight: 700; }
+.article__contents { list-style: none; }
+.article__contents a { display: flex; align-items: center; min-height: 48px; }
+.gp .article__end { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-6); }
+.article__end .gp-button { --sheet: var(--paper-sunk); }
+@media (min-width: 760px) { .article__sheet { padding: var(--space-6) var(--space-6) var(--space-7); } }
+@media (min-width: 1000px) {
+  .article__body--aside { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--space-6); align-items: start; }
+  .article__aside { grid-column: 2; margin: 0; position: sticky; top: var(--space-4); max-height: calc(100vh - 2 * var(--space-4)); overflow-y: auto; }
+  .article__text { grid-column: 1; grid-row: 1; }
+}
+
+/* Whatever the editor produces. Space sits above each part, more above headings, so parts belong to what follows. */
+.prose { font-size: 18px; line-height: 30px; overflow-wrap: break-word; }
+.gp .prose > * { margin: var(--space-4) 0 0; max-width: 68ch; }
+.gp .prose > :first-child { margin-top: 0; }
+.gp .prose > h2 { margin-top: var(--space-6); font: 400 28px/34px var(--font-display); }
+.gp .prose > h3 { margin-top: var(--space-5); font: 400 21px/28px var(--font-display); }
+.gp .prose > h4 { margin-top: var(--space-5); font: 700 18px/28px var(--font-body); }
+.gp .prose > :is(h2, h3, h4) + * { margin-top: var(--space-3); }
+.prose :is(h2, h3, h4) { scroll-margin-top: var(--space-5); }
+.gp .prose a:not(:has(.gp-button)) { text-underline-offset: 4px; }
+.gp .prose :is(ul, ol) { padding-left: 1.5em; }
+.prose li::marker { color: var(--field); font-weight: 700; }
+.prose li + li, .gp .prose li > :is(ul, ol) { margin-top: var(--space-2); }
+.gp .prose > blockquote { padding: var(--space-1) 0 var(--space-1) var(--space-4); border-left: 6px solid var(--sun); }
+.prose img { display: block; width: 100%; height: auto; }
+.prose figcaption { margin-top: var(--space-2); font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+.gp .prose > .prose__wide { max-width: none; }
+.gp .prose > .prose__pullquote { --sheet: var(--sun); margin-block: var(--space-6) var(--space-5); padding: var(--space-5); color: var(--on-sun); }
+.prose__pullquote blockquote { margin: 0; font: 400 24px/32px var(--font-display); }
+.prose__pullquote figcaption { color: inherit; }
+.gp .prose > .prose__table { max-width: 100%; overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 24px; }
+.prose :is(th, td) { padding: var(--space-3) var(--space-2); border-bottom: 2px solid var(--paper-sunk); text-align: left; vertical-align: top; }
+@media (min-width: 760px) { .prose :is(th, td) { padding-inline: var(--space-3); } }
+.prose thead th { background: var(--field); color: var(--on-field); }
+.gp .prose thead a { color: inherit; }
+.gp .prose > hr { width: 96px; margin-block: var(--space-6) 0; border: 0; border-top: 6px dotted var(--sun); }
+.prose a:has(.gp-button) { display: inline-block; text-decoration: none; }
+
+/* Posts in a list. The whole card is the link. */
+.post-list { align-self: stretch; }
+.gp .post-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 420px)); justify-content: center; }
+.post-list li { display: flex; }
+.post-card { flex: 1; }
+.post-card img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.gp .post-card h3 a { color: inherit; }
+.post-card h3 a::after { content: ''; position: absolute; inset: 0; }
+.post-card:has(a:focus-visible) { outline: 3px solid var(--field); outline-offset: 3px; }
 
 /* A slot waiting for a real photo. */
 .photo-grid { align-self: stretch; display: grid; gap: var(--space-4); list-style: none; padding: 0 !important; }
