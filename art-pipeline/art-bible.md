@@ -69,7 +69,8 @@ toy-like marker. They aim across the scene at cover, never at the viewer, and pa
 Never base one on a real child.
 
 The referee is an adult and the only figure that faces the viewer. They wear a full-face mask with a visible lens and never hold
-a marker. Head, body, upper arms and forearms are separate pieces, so they can be posed.
+a marker. They wear what real referees wear, yellow and near-black stripes, with a dark cap and yellow mask frame so the head stands
+out from the sky. Head, body, upper arms and forearms are separate pieces, so they can be posed.
 
 ### Known differences in the reference board (do not copy)
 
