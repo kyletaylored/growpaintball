@@ -4,7 +4,6 @@ import { Image } from 'astro:assets';
 import type { WayToPlay } from '../lib/content';
 import { paperEdge } from '../lib/paper';
 import { stageSets, type Prop } from '../lib/stage-sets';
-import PaperKid from './PaperKid.astro';
 import Tag from './Tag.astro';
 
 interface Props {
@@ -23,7 +22,7 @@ const place = (prop: Prop, i: number) => `--x:${prop.x};--foot:${prop.foot};--ta
       const set = stageSets[way.theme];
       const draw = (prop: Prop, i: number) => (
         <div class:list={['stage__prop', `from-${prop.from}`, { 'stage__prop--mirror': prop.mirror, 'stage__prop--wide': prop.wide }]} style={place(prop, i)}>
-          {'jersey' in prop.art ? <PaperKid {...prop.art} /> : <Image src={prop.art} alt="" height={Math.min(prop.art.height, 760)} loading={w === 0 ? 'eager' : 'lazy'} />}
+          <Image src={prop.art} alt="" height={Math.min(prop.art.height, 760)} loading={w === 0 ? 'eager' : 'lazy'} />
         </div>
       );
       return (
