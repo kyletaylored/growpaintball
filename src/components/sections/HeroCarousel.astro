@@ -1,0 +1,74 @@
+---
+// An opening with several messages. Turning to the next one also changes the players, like a set change.
+import type { Section } from '../../lib/content';
+import Button from '../Button.astro';
+import PaperWorld from '../PaperWorld.astro';
+import Tag from '../Tag.astro';
+
+interface Props {
+  section: Extract<Section, { _type: 'hero_carousel' }>;
+  draft?: string;
+}
+const { section, draft } = Astro.props;
+const { slides } = section;
+---
+
+{/* One per page, because it holds the page's h1. Without JavaScript, every message shows one after another. */}
+<section class="opening opening--full opening--cast carousel" aria-roledescription="carousel" aria-label={section.label}>
+  <div class="wrap opening__words">
+    <div class="carousel__slides" aria-live="polite">
+      {slides.map((slide, i) => {
+        const Heading = i === 0 ? 'h1' : 'h2';
+        return (
+          <div class:list={['carousel__slide sheet gp-cut', { 'is-on': i === 0 }]} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
+            {draft && <p><Tag>{draft}</Tag></p>}
+            <Heading class="display-xl">{slide.heading}</Heading>
+            <p class="body-lg">{slide.body}</p>
+            <div class="actions">
+              {slide.actions.map((action, n) => <Button path={action.path} variant={n === 0 ? 'primary' : 'sun'}>{action.label}</Button>)}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    <div class="carousel__bar gp-cut" role="group" aria-label="Choose a message">
+      <button type="button" data-turn="-1" aria-label="Previous message">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      {slides.map((slide, i) => <button class="carousel__dot" type="button" data-slide={i} aria-label={`${i + 1}: ${slide.heading}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
+      <button type="button" data-turn="1" aria-label="Next message">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+  <PaperWorld size="full" casts={slides.map((slide) => slide.cast)} />
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.carousel');
+  if (root) {
+    const slides = [...root.querySelectorAll<HTMLElement>('.carousel__slide')];
+    const casts = [...root.querySelectorAll<HTMLElement>('.cast')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.carousel__dot')];
+    let at = 0;
+    const show = (to: number) => {
+      at = (to + slides.length) % slides.length;
+      for (const set of [slides, casts]) set.forEach((item, i) => item.classList.toggle('is-on', i === at));
+      dots.forEach((dot, i) => (i === at ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+    };
+    dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-turn]')) {
+      button.addEventListener('click', () => show(at + Number(button.dataset.turn)));
+    }
+    // A sideways swipe turns too. Mostly up-and-down movement is scrolling.
+    let start: Touch | undefined;
+    root.addEventListener('touchstart', (event) => { start = event.touches.length === 1 ? event.touches[0] : undefined; }, { passive: true });
+    root.addEventListener('touchend', (event) => {
+      const end = event.changedTouches[0];
+      if (!start || !end) return;
+      const across = end.clientX - start.clientX;
+      if (Math.abs(across) > 50 && Math.abs(across) > 1.5 * Math.abs(end.clientY - start.clientY)) show(at + (across < 0 ? 1 : -1));
+      start = undefined;
+    }, { passive: true });
+  }
+</script>

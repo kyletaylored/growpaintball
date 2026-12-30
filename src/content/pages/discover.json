@@ -17,7 +17,8 @@
           "label": "Tell me about days near me",
           "path": "/discover#near-me"
         }
-      ]
+      ],
+      "cast": "woods"
     },
     {
       "_key": "how",

@@ -13,7 +13,8 @@
           "label": "New to paintball?",
           "path": "/discover"
         }
-      ]
+      ],
+      "cast": "arena"
     },
     {
       "_key": "calendar",

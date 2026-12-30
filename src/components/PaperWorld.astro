@@ -3,6 +3,8 @@
 // Every depth is a separate layer, so it can drift as the page scrolls and sway on its own.
 // animation-timeline stays inline: the CSS minifier folds it into a shorthand that browsers reject.
 import { Image } from 'astro:assets';
+import { casts as pieces } from '../lib/casts';
+import type { CastName } from '../lib/options';
 import { paperEdge } from '../lib/paper';
 import pine from '../assets/art/prop_pine.webp';
 import flag from '../assets/art/layers/woods_flag.webp';
@@ -14,11 +16,13 @@ import splat from '../assets/art/layers/woods_splat.webp';
 import sun from '../assets/art/layers/woods_sun.webp';
 
 interface Props {
-  /** `full` adds the fort and the game; `short` is a quiet treeline. */
-  size: 'full' | 'short';
+  /** How tall the scene is. */
+  size: 'full' | 'medium' | 'short';
+  /** The players on stage. With several, the first is on and a carousel changes them. None is a quiet treeline. */
+  casts?: CastName[];
 }
-const { size } = Astro.props;
-const full = size === 'full';
+const { size, casts = [] } = Astro.props;
+const full = casts.length > 0;
 // left %, height as a share of the scene, sway pace in seconds
 const far = [[3, 50, 7], [13, 38, 9], [24, 44, 8], [37, 34, 10], [50, 40, 7.5], [61, 33, 9.5], [72, 45, 8.5], [84, 38, 7], [94, 50, 9]];
 const near = full ? [[-4, 78, 9], [8, 56, 7.5], [88, 82, 8.5], [79, 58, 10]] : [[-3, 84, 9], [9, 60, 7.5], [90, 88, 8.5], [80, 62, 10]];
@@ -40,8 +44,17 @@ const near = full ? [[-4, 78, 9], [8, 56, 7.5], [88, 82, 8.5], [79, 58, 10]] : [
       <Image class="world__pine" src={pine} alt="" widths={[200, 400, 600]} sizes="(max-width: 899px) 160px, 320px" loading="eager" style={`left:${left}%;--tall:${height};--pace:${pace}s`} />
     ))}
   </div>
-  {full && (
-    <div class="world__layer world__game" style="--drift: 20px; animation-timeline: scroll(root)">
+  {casts.map((name, i) => (
+    <div class:list={['world__layer cast', { 'is-on': i === 0 }]} style="--drift: 20px; animation-timeline: scroll(root)">
+      {name !== 'woods' ? (
+        <div class="cast__area">
+          {pieces[name].map((piece, turn) => (
+            <div class:list={['cast__piece', { 'cast__piece--mirror': piece.mirror, 'cast__piece--player': piece.player }]} style={`--x:${piece.x};--foot:${piece.foot};--wide:${piece.wide};--turn:${turn}`}>
+              <Image src={piece.art} alt="" width={Math.min(piece.art.width, 640)} loading={i === 0 ? 'eager' : 'lazy'} />
+            </div>
+          ))}
+        </div>
+      ) : (<>
       <div class="game__fort">
         <Image class="game__flag" src={flag} alt="" width={352} loading="eager" />
         <div class="game__player game__player--fort"><Image src={kidRed} alt="" width={340} loading="eager" /></div>
@@ -55,8 +68,9 @@ const near = full ? [[-4, 78, 9], [8, 56, 7.5], [88, 82, 8.5], [79, 58, 10]] : [
       </div>
       <div class="game__shot game__shot--right"><i></i></div>
       <div class="game__shot game__shot--left"><i></i></div>
+      </>)}
     </div>
-  )}
+  ))}
   <div class="world__layer" style="--drift: -12px; animation-timeline: scroll(root)">
     <div class="world__cast"><div class="world__sheet world__sheet--near" style={`clip-path:${paperEdge('bushes', 3, 13)}`}></div></div>
   </div>

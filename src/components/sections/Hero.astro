@@ -9,9 +9,10 @@ interface Props {
   draft?: string;
 }
 const { section, draft } = Astro.props;
+const size = section.scene === 'full' ? 'full' : section.cast ? 'medium' : 'short';
 ---
 
-<section class:list={['opening', `opening--${section.scene}`]}>
+<section class:list={['opening', `opening--${size}`, { 'opening--cast': section.cast }]}>
   <div class="wrap opening__words">
     <div class="sheet gp-cut">
       {draft && <p><Tag>{draft}</Tag></p>}
@@ -26,5 +27,5 @@ const { section, draft } = Astro.props;
       )}
     </div>
   </div>
-  <PaperWorld size={section.scene} />
+  <PaperWorld size={size} casts={section.cast && [section.cast]} />
 </section>

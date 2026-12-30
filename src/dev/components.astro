@@ -10,10 +10,10 @@ import IntakeForm from '../components/IntakeForm.astro';
 import MerchCard from '../components/MerchCard.astro';
 import SectionList from '../components/sections/SectionList.astro';
 import Base from '../layouts/Base.astro';
-import { getFaqs, getFields, getGearItems, getLatestImpactReport, getMerchItems, getSponsors, getWaysToPlay, type Section } from '../lib/content';
+import { getEvents, getFaqs, getFields, getGearItems, getLatestImpactReport, getMerchItems, getSponsors, getWaysToPlay, type Section } from '../lib/content';
 
-const [fields, gear, merch, sponsors, faqs, ways, report] = await Promise.all([
-  getFields(), getGearItems(), getMerchItems(), getSponsors(), getFaqs(), getWaysToPlay(), getLatestImpactReport(),
+const [fields, gear, merch, sponsors, faqs, ways, report, events] = await Promise.all([
+  getFields(), getGearItems(), getMerchItems(), getSponsors(), getFaqs(), getWaysToPlay(), getLatestImpactReport(), getEvents(),
 ]);
 const themes = ['recreational', 'scenario', 'tournament'] as const;
 const link = { label: 'Play', path: '/play' };
@@ -26,6 +26,7 @@ const sample = (theme: string): Section[] => [
   { _key: `${theme}-photos`, _type: 'photos', heading: 'Photos', photos: [{ wanted: 'A photo that is still to come' }] },
   { _key: `${theme}-stats`, _type: 'stats', heading: 'Stats' },
   { _key: `${theme}-logos`, _type: 'logo_strip', heading: 'Logo strip', link: { label: 'About sponsoring', path: '/sponsors' } },
+  { _key: `${theme}-events`, _type: 'event_list', heading: 'Event list', limit: 3 },
   { _key: `${theme}-faq`, _type: 'faq', heading: 'FAQ' },
   { _key: `${theme}-cta`, _type: 'cta', heading: 'Call to action', actions: [link, { label: 'Fields', path: '/fields' }] },
 ];
@@ -35,7 +36,9 @@ const sample = (theme: string): Section[] => [
   <div class="band"><div class="wrap band__inner">
     <h1 class="display-lg">Components</h1>
   </div></div>
+  <SectionList sections={[{ _key: 'carousel', _type: 'hero_carousel', label: 'Carousel', slides: [{ heading: 'Hero carousel', body: 'The visitor turns it.', actions: [link], cast: 'arena' }, { heading: 'Second message', body: 'With another cast.', actions: [link], cast: 'castle' }] }]} />
   <SectionList sections={[{ _key: 'scene', _type: 'paper_scene', heading: 'Paper scene' }]} ways={ways} />
+  <SectionList sections={[{ _key: 'finder', _type: 'event_finder', heading: 'Event finder' }]} events={events} />
   {themes.map((theme) => (
     <div class="gp" data-theme={theme}>
       <SectionList
@@ -44,6 +47,7 @@ const sample = (theme: string): Section[] => [
         report={report}
         sponsors={sponsors}
         faqs={faqs}
+        events={events}
       />
       <div class="band"><div class="wrap band__inner">
         <h2 class="display-md">Buttons and cards</h2>

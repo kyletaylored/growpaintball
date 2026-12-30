@@ -5,20 +5,51 @@
   "sections": [
     {
       "_key": "hero",
-      "_type": "hero",
-      "heading": "Help paintball grow",
-      "body": "Try it, back it, pass on your old gear or find a good field. Many hands make light work.",
-      "actions": [
+      "_type": "hero_carousel",
+      "label": "Ways to grow paintball",
+      "slides": [
         {
-          "label": "See how to play",
-          "path": "/play"
+          "heading": "Help paintball grow",
+          "body": "Try it, back it, pass on your old gear or find a good field. Many hands make light work.",
+          "actions": [
+            {
+              "label": "See how to play",
+              "path": "/play"
+            },
+            {
+              "label": "Donate gear",
+              "path": "/donate"
+            }
+          ],
+          "cast": "woods"
         },
         {
-          "label": "Donate gear",
-          "path": "/donate"
+          "heading": "Nobody to go with?",
+          "body": "Come to a Discover Paintball day. You’ll learn and play with a group of people who are new too.",
+          "actions": [
+            {
+              "label": "Discover Paintball",
+              "path": "/discover"
+            },
+            {
+              "label": "See all events",
+              "path": "/events"
+            }
+          ],
+          "cast": "arena"
+        },
+        {
+          "heading": "Give old gear a new game",
+          "body": "The mask in your closet could help a kid play. Contributions are voluntary and are not tax-deductible.",
+          "actions": [
+            {
+              "label": "Donate gear",
+              "path": "/donate"
+            }
+          ],
+          "cast": "castle"
         }
-      ],
-      "scene": "full"
+      ]
     },
     {
       "_key": "choose",
