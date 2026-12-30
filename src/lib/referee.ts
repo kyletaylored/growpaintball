@@ -35,7 +35,11 @@ function bendArm({ hand, bend }: Arm) {
   const toHand = degrees(Math.atan2(-dx, dy));
   const atShoulder = degrees(Math.acos((upper ** 2 + reach ** 2 - fore ** 2) / (2 * upper * reach)));
   const atElbow = 180 - degrees(Math.acos((upper ** 2 + fore ** 2 - reach ** 2) / (2 * upper * fore)));
-  return { shoulder: wrap(toHand + bend * atShoulder, -90), elbow: -bend * atElbow };
+  const atUpper = toHand + bend * atShoulder;
+  const elbowHeight = sy + upper * Math.cos((atUpper * Math.PI) / 180);
+  // A hand raised above its elbow turns over, so the thumb stays on the head's side.
+  const turn = hand[1] < elbowHeight ? -1 : 1;
+  return { shoulder: wrap(atUpper, -90), elbow: -bend * atElbow, turn };
 }
 
 /** The pose as CSS variables, for `style`. */
@@ -43,6 +47,7 @@ export function poseStyle(call: RefereeCall): string {
   const { right, left, head = 0, body = 0 } = poses[call];
   const [r, l] = [bendArm(right), bendArm(left)];
   const angles = { 'r-shoulder': r.shoulder, 'r-elbow': r.elbow, 'l-shoulder': l.shoulder, 'l-elbow': l.elbow, head, body };
-  return Object.entries(angles).map(([name, angle]) => `--${name}:${angle.toFixed(1)}deg`).join(';');
+  return Object.entries(angles).map(([name, angle]) => `--${name}:${angle.toFixed(1)}deg`)
+    .concat(`--r-turn:${r.turn}`, `--l-turn:${l.turn}`).join(';');
 }
 export const handShapes = (call: RefereeCall) => ({ right: poses[call].right.shape ?? 'open', left: poses[call].left.shape ?? 'open' });

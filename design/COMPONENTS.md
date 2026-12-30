@@ -82,6 +82,6 @@ A question that opens to a short answer, built on native `details`.
 ## Safety calls and the paper referee
 
 - `SafetyCalls` shows the referee beside a radio group. Each call has a label, a description, and a `pose` line that becomes the picture's text alternative.
-- `PaperReferee` is a jointed figure: head, body, upper arms and forearms. `src/lib/referee.ts` holds the poses; give each hand a target and the joint angles are worked out.
+- `PaperReferee` is a jointed figure: head, body, upper arms and forearms. `src/lib/referee.ts` holds the poses; give each hand a target and the joint angles are worked out. A hand above its elbow turns over by itself.
 - To add a call, add its name in `src/lib/options.ts`, its pose in `referee.ts` and its words in the page content.
 - The referee moves only after a visitor picks a call, and stays still when motion is paused or reduced. Without JavaScript, every description is listed.
