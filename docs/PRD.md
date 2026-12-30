@@ -28,6 +28,7 @@ The main navigation has five pages. Everything else is reached from the footer o
 
 | Secondary page | Path | Reached from |
 | --- | --- | --- |
+| About | `/about` | Footer and Home |
 | Contact | `/contact` | Footer and any page |
 | Sponsors | `/sponsors` | Footer, Home and Support |
 | Field detail | `/fields/[slug]` | Fields |
@@ -94,7 +95,7 @@ Bidding, payment and shipping are a later phase.
 
 ### Contact and Sponsors
 
-- **Contact:** one form with a topic (general, field, sponsor, group or press) that also works from links such as `/contact?topic=field`.
+- **Contact:** one form with a topic (general, field, sponsor, group, volunteer or press) that also works from links such as `/contact?topic=field`.
 - **Sponsors:** why companies support the program, ways to contribute (gear, swag, money or prizes), current sponsors, and a link to Contact.
 - List a company only after it has approved the use of its name and logo.
 - Wording: “sponsors” means companies. For people funding a child’s first day, use “supporters” who “sponsor a kid”.

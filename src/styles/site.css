@@ -73,6 +73,12 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 .gp ul.logo-strip { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .logo-strip li { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--paper-raised); border-radius: var(--radius-cut); }
 .logo-strip__name { font-weight: 700; }
+.gp .person { display: grid; gap: var(--space-3); }
+.gp .person > * { margin: 0; }
+.gp .person + .person { margin-top: var(--space-6); }
+.gp .person__photo { width: 100%; max-width: 320px; height: auto; }
+.gp .person__role { margin-top: calc(var(--space-2) * -1); font-weight: 700; }
+.gp .person__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin: 0; padding: 0; list-style: none; }
 .gp a.text-link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
 .logo-strip__logo { display: block; height: 48px; width: auto; }
 /* Forced colours drop backgrounds and shadows, so choices need a real border and fill. */

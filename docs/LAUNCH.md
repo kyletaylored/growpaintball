@@ -15,7 +15,7 @@ The preview is `noindex` everywhere. See [SEO.md](SEO.md) for how search listing
 ### Content
 - [ ] Approve or rewrite all copy, then set `preview: false` on each page, FAQ and way to play
 - [ ] Confirm the impact report (real figures, or zero with "First report coming soon" and no "placeholder" note), then set `preview: false`
-- [ ] Write who runs Grow Paintball (Home, "Why we’re doing this")
+- [ ] Have Matt Engles approve his name, wording and links on About and Home, and add a photo if he wants one
 - [ ] Write the Privacy and Terms pages. Privacy must cover the forms and the map tile host
 - [ ] Replace sample fields, sponsors, gear and merch, or remove them
 - [ ] Written permission from every listed field and sponsor
@@ -43,7 +43,7 @@ Each is also in its pull request.
 | Area | Decision |
 | --- | --- |
 | Content | Site settings is read from `main.json`; a second, unused sample entry meets the two-sample rule and can be deleted at launch. `status` is named `listing_status`, `gear_status` or `availability` because EmDash reserves `status`. Descriptions are plain text. |
-| Sections | Added `text`, `photos`, `merch`, `gear_list`, `form`, `field_finder`, `paper_scene` and `amount_picker` to the planned types. |
+| Sections | Added `text`, `people`, `photos`, `merch`, `gear_list`, `form`, `field_finder`, `paper_scene` and `amount_picker` to the planned types. |
 | Draft marking | One "Draft copy" tag at the top of each page, plus tags on sample entries. |
 | Navigation | "Donate gear" is the button, in the build plan’s order (before Fields). |
 | Look | Edge-to-edge paper scenery, a bold green header, colored bands, and words on sheets, following The Leftovers' approach but not its artwork. Scenery moves until paused. Each way to play has its own two players, always in a full mask with a visible lens. |

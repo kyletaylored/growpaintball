@@ -26,7 +26,15 @@ const section = (image: ImageHelper) => {
     z.strictObject({ ...base, _type: z.literal('hero'), heading: text, body: text, actions: z.array(link).max(2).default([]), scene: z.enum(['full', 'short']).default('short') }),
     z.strictObject({ ...base, _type: z.literal('action_chooser'), ...heading, choices: z.array(link.extend({ body: text })).min(2) }),
     z.strictObject({ ...base, _type: z.literal('steps'), ...heading, steps: z.array(step).min(2) }),
-    z.strictObject({ ...base, _type: z.literal('text'), ...heading, body: text }),
+    z.strictObject({ ...base, _type: z.literal('text'), ...heading, body: text, link: link.optional() }),
+    // People shown by name. Each needs that person's OK before the page is approved.
+    z.strictObject({
+      ...base, _type: z.literal('people'), ...heading,
+      people: z.array(z.strictObject({
+        name: text, role: text, body: text, image: picture(image).optional(),
+        links: z.array(z.strictObject({ label: text, url: z.url() })).default([]),
+      })).min(1),
+    }),
     z.strictObject({ ...base, _type: z.literal('paper_scene'), ...heading }),
     z.strictObject({ ...base, _type: z.literal('amount_picker'), ...heading, presets: z.array(z.number().int().positive()).min(2) }),
     z.strictObject({ ...base, _type: z.literal('card_grid'), ...heading, cards: z.array(z.strictObject({ title: text, body: text, link: link.optional() })).min(1) }),

@@ -5,7 +5,7 @@ import { getFaqs, getPage } from '../lib/content';
 import { launched, searchable } from '../lib/seo';
 import { withBase } from '../lib/url';
 
-const slugs = ['home', 'play', 'fields', 'donate', 'support', 'sponsors', 'contact'];
+const slugs = ['home', 'about', 'play', 'fields', 'donate', 'support', 'sponsors', 'contact'];
 
 export const GET: APIRoute = async ({ site }) => {
   const url = (path: string) => new URL(withBase(path), site).href;
