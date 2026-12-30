@@ -15,6 +15,7 @@ Audience: parents and first-time players first, then supporters, gear donors and
 | Play, Recreational | Cutouts of `scene_woods` and `sheet_woods` | Full width, as stage props |
 | Play, Woodsball (including scenario) | Cutouts of `scene_castle` and `sheet_castle` | Same |
 | Play, Tournament | Cutouts of `scene_turf` and `sheet_turf` | Same |
+| Play, safety section | `sheet_referee`, joined in `PaperReferee.astro` | Jointed puppet; the fist isn't used |
 | Share images | Full approved scenes and objects | 1200 by 630 |
 | Section accents | `prop_pine`, `prop_spool`, `fx_paint_splat` | 120 to 480px, as cutouts |
 
@@ -105,7 +106,6 @@ In pipeline.json: `concept.style` and `concept.style_lock`.
 |---|---|---|
 | Logo symbol | See [LOGO.md](../docs/LOGO.md) | Header, icon, share images |
 | `fx_paint_splat`, `prop_spool` cutouts | Transparent versions of the approved images | Section accents |
-| `sheet_referee` | The jointed referee in six pieces. Flat shapes in `PaperReferee.astro` until then | Safety section on Play |
 | `step_camera` | A paper camera beside a folded paper jersey | Donate, step 1 |
 | `step_clipboard` | A cardboard clipboard with three paper check marks and blank lines | Donate, step 2 |
 | `step_sprout` | A two-leaf sprout growing from a flat red-orange paint splat | Donate, step 3 |

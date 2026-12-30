@@ -1,53 +1,50 @@
 ---
-// A front-facing paper referee on a popsicle stick. The head, body, upper arms and forearms are separate pieces
+// A front-facing paper referee on a popsicle stick. The head, body, upper arms and forearms are separate cutouts
 // joined like a jointed puppet, so CSS variables from `poseStyle` can put them in any position.
-// Flat stand-in shapes until the `sheet_referee` art is approved: swap each group's shapes for its cutout.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import { joints } from '../lib/referee';
+import bodyArt from '../assets/art/layers/referee_body.webp';
+import headArt from '../assets/art/layers/referee_head.webp';
+import openArt from '../assets/art/layers/referee_forearm_open.webp';
+import pointArt from '../assets/art/layers/referee_forearm_point.webp';
+import upperArt from '../assets/art/layers/referee_upper_arm.webp';
 
 const [sx, sy] = joints.shoulder;
+const [nx, ny] = joints.neck;
 const elbow = sy + joints.upper;
-const wrist = elbow + joints.fore;
-const stripes = [142, 170, 198, 226, 254];
+
+/** Puts the point `pin` of a cutout, in its own pixels, at `at` in the drawing. */
+async function piece(art: ImageMetadata, scale: number, pin: [number, number], at: [number, number]) {
+  // About three screen pixels for each unit of the drawing, for sharp phone screens.
+  const { src } = await getImage({ src: art, width: Math.round(Math.min(art.width, art.width * scale * 3)) });
+  return { href: src, width: art.width * scale, height: art.height * scale, x: at[0] - pin[0] * scale, y: at[1] - pin[1] * scale };
+}
+const head = await piece(headArt, 0.222, [257, 690], [nx, ny + 9]);
+const body = await piece(bodyArt, 0.342, [359, 0], [nx, ny - 2]);
+const upper = await piece(upperArt, 0.17, [144, 100], [sx, sy]);
+const open = await piece(openArt, 0.21, [98, 78], [sx, elbow]);
+const point = await piece(pointArt, 0.21, [104, 78], [sx, elbow]);
 ---
 
 <svg class="referee" viewBox="-120 -40 640 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true" data-theme="recreational">
   <g class="referee__body">
-    <polygon points="188,380 212,380 214,600 186,600" fill="var(--scene-prop-light)" />
-    <polygon points="140,206 176,190 226,191 262,207 268,398 200,408 133,397" fill="var(--sun)" />
-    {stripes.map((x) => <polygon points={`${x},204 ${x + 13},199 ${x + 12},402 ${x - 1},401`} fill="var(--ink)" />)}
-    <polygon points="172,190 230,190 202,230" fill="var(--paper-raised)" />
-    <g class="referee__head">
-      <polygon points="184,160 217,160 219,200 182,200" fill="var(--scene-prop)" />
-      <polygon points="154,104 246,103 250,146 236,172 164,172 150,146" fill="var(--scene-prop)" />
-      {/* The lens: a pale tint with a strip of shine, so it reads as a lens and never as open sky. */}
-      <polygon points="158,108 242,107 246,142 230,156 170,157 154,143" fill="var(--scene-sky)" opacity=".38" />
-      <polygon points="214,108 230,108 212,157 196,157" fill="var(--paper-raised)" opacity=".55" />
-      <path d="M174 134q9-12 18 0M208 134q9-12 18 0" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" />
-      <path fill-rule="evenodd" d="M146 98L254 97L258 150L246 166L154 167L142 150ZM162 112L160 139L174 151L188 151L200 145L212 151L226 151L240 138L238 111Z" fill="var(--sun)" />
-      <polygon points="152,164 248,163 238,186 215,200 186,200 162,187" fill="var(--ink)" />
-      {/* Vents sit in two groups to the sides, so they never look like teeth. */}
-      {[172, 180, 188].map((y, i) => [164 + i * 5, 220 - i * 1].map((x) => <polygon points={`${x},${y} ${x + 17 - i * 2},${y} ${x + 17 - i * 2},${y + 3} ${x},${y + 3}`} fill="var(--sun)" />))}
-      <polygon points="149,100 152,72 174,52 226,51 248,71 252,99" fill="var(--ink)" />
-      <polygon points="138,97 262,95 253,112 148,113" fill="var(--splat)" />
-    </g>
+    {/* The head goes first, so the neck sits inside the collar. */}
+    <g class="referee__head"><image {...head} /></g>
+    <image {...body} />
     {(['right', 'left'] as const).map((side) => (
       <g transform={side === 'left' ? 'translate(400 0) scale(-1 1)' : undefined}>
         <g class={`referee__arm referee__arm--${side}`}>
-          <polygon points={`${sx - 19},${sy - 14} ${sx + 17},${sy - 16} ${sx + 15},${elbow + 10} ${sx - 14},${elbow + 11}`} fill="var(--sun)" />
-          {[18, 50, 82].map((y) => <polygon points={`${sx - 17},${sy + y} ${sx + 16},${sy + y - 2} ${sx + 15},${sy + y + 12} ${sx - 16},${sy + y + 13}`} fill="var(--ink)" />)}
-          <circle cx={sx} cy={elbow} r="16" fill="var(--sun)" />
+          <image {...upper} />
           <g class="referee__fore">
             <g class="referee__gesture">
-              <polygon points={`${sx - 14},${elbow - 12} ${sx + 14},${elbow - 12} ${sx + 10},${wrist - 12} ${sx - 11},${wrist - 12}`} fill="var(--scene-prop)" />
-              <polygon points={`${sx - 13},${wrist - 32} ${sx + 12},${wrist - 32} ${sx + 12},${wrist - 18} ${sx - 13},${wrist - 18}`} fill="var(--ink)" />
-              <polygon class="hand hand--open" points={`${sx - 12},${wrist - 16} ${sx + 12},${wrist - 16} ${sx + 27},${wrist - 4} ${sx + 23},${wrist + 5} ${sx + 14},${wrist + 2} ${sx + 14},${wrist + 28} ${sx + 6},${wrist + 28} ${sx + 4},${wrist + 12} ${sx + 2},${wrist + 32} ${sx - 6},${wrist + 32} ${sx - 6},${wrist + 12} ${sx - 9},${wrist + 27} ${sx - 17},${wrist + 25} ${sx - 15},${wrist}`} fill="var(--scene-prop)" />
-              <polygon class="hand hand--point" points={`${sx - 12},${wrist - 16} ${sx + 12},${wrist - 16} ${sx + 16},${wrist + 10} ${sx + 4},${wrist + 14} ${sx + 3},${wrist + 40} ${sx - 6},${wrist + 40} ${sx - 14},${wrist + 10}`} fill="var(--scene-prop)" />
-              <circle cx={sx} cy={elbow} r="14" fill="var(--scene-prop)" />
+              <g class="hand hand--open"><image {...open} /></g>
+              {/* Mirrored, so its thumb is on the same side as the open hand's. */}
+              <g class="hand hand--point"><image {...point} transform={`translate(${sx * 2} 0) scale(-1 1)`} /></g>
             </g>
           </g>
-          {/* The paper fasteners that hold the joints together. */}
-          <circle cx={sx} cy={sy} r="6" fill="var(--paper-raised)" />
-          <circle cx={sx} cy={elbow} r="6" fill="var(--paper-raised)" />
+          {/* The paper fastener that holds the elbow together. */}
+          <circle cx={sx} cy={elbow} r="4.5" fill="var(--paper-raised)" />
         </g>
       </g>
     ))}
