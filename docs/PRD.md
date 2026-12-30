@@ -66,7 +66,7 @@ The Ways to play scene looks like a diorama built from construction paper. Choos
 - Choose one-time or monthly, then a small preset amount or a custom one. **Proposed** presets: $5, $10, $25 and $50.
 - Explain what support pays for in plain words. Don’t state “$X sponsors one kid” until the real cost is known.
 - **Where the money goes:** money raised, money spent by category, kids sponsored, gear items sold, the reporting period and the date last updated.
-- **Sample merchandise:** three or four mockups of print-on-demand items, marked “Coming soon”.
+- **Sample merchandise:** six mockups of print-on-demand items with sample prices, marked “Coming soon”.
 - [OVRLND](https://ovrlnd.com/) is the reference for mixing memberships, one-time packages and merchandise. Its prize-entry mechanic is not in scope.
 
 In the MVP, choosing an amount shows that support isn’t open yet. The “Tell me when this opens” form is ready to connect, like the others. No payment is taken.
@@ -133,7 +133,7 @@ Structured content lives apart from page layouts so it can move into EmDash late
 | Way to play | Name, slug, summary, what to expect, good for, theme, scene layers |
 | Sponsor | Name, logo, website, contribution, order, approval date |
 | Impact report | Period, money raised, money spent by category, kids sponsored, gear sold, notes, date updated |
-| Merch item | Name, image, price, status, store link |
+| Merch item | Name, description, image, price, status, store link, order |
 | FAQ | Question, answer, audience, order |
 | Page | Title, slug, search description, ordered list of sections |
 | Site settings | Navigation, footer, contact details, social links |

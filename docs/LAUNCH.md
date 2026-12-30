@@ -10,7 +10,7 @@ The preview is still `noindex`.
 - [ ] First admins, and which inbox gets notifications (Matt)
 - [ ] Which fields are listed at launch (Matt)
 - [ ] Whether "Give It a Shot" is a program name, a tagline or neither (Matt)
-- [ ] Which gear and merch ideas appear as previews (Matt)
+- [ ] Which gear and merch ideas appear as previews, and what the shop really sells and charges (Matt)
 
 ### Content
 - [ ] Approve or rewrite all copy, then set `preview: false` on each page, FAQ and way to play
@@ -31,7 +31,7 @@ The preview is still `noindex`.
   - remove location data from donor photos, and keep donor details and photos private
   - email the admins and the donor (see the gear form section of `PRD.md`)
 - [ ] Test on a real phone, in Safari and Firefox, and with a screen reader
-- [ ] A logo and favicon
+- [ ] Search for similar marks before printing the logo on anything
 - [ ] Accept one share image per section, or ask for one per page as `PRD.md` says
 - [ ] Connect the domain: set it in the repository's Pages settings and point DNS at GitHub, then change `SITE_URL` in `astro.config.mjs` and turn on "Enforce HTTPS"
 - [ ] Remove `noindex` in `src/layouts/Base.astro`, add `robots.txt` and submit the sitemap
@@ -48,10 +48,10 @@ Each is also in its pull request.
 | Navigation | "Donate gear" is the button, in the build plan’s order (before Fields). |
 | Look | Edge-to-edge paper scenery, a bold green header, colored bands, and words on sheets, following The Leftovers' approach but not its artwork. Scenery moves until paused. Each way to play has its own two players, always in a full mask with a visible lens. |
 | Ways to play | Recreational, Woodsball and Tournament. Kyle: woodsball is the main category and scenario is part of it. The Woodsball wording is a draft. |
-| Phones | Base styles are for phones. The wordmark takes two lines on narrow screens. |
+| Phones | Base styles are for phones. The logo is the same everywhere, only smaller on narrow screens. |
 | Forms | Closed until a service address is set. Up to six photos of 10 MB each. |
 | Fields | OpenFreeMap tiles, Google Maps for directions. The map starts after the page is idle so text shows first. |
-| Merch art | Only the pine has a transparent background, so other mockups show as square pictures. |
+| Logo and shop | The logo is drawn by `scripts/build-logo.py` and the shop mockups by `npm run merch`; no generated art. The six items and their prices are samples. An item marked `available` needs a price and a store link, and then shows a Buy button. |
 | Share images | One per section of the site from approved art, not one per page. |
 | Structured data | Written only for entries that are not marked preview, so there is none yet. |
 

@@ -1,0 +1,12 @@
+{
+  "name": "Sticker pack",
+  "description": "Three stickers for gear bags and bottles.",
+  "image": {
+    "src": "../../assets/merch/stickers.webp",
+    "alt": "Three paper stickers: the logo on white, the symbol on its own, and the logo in white on green"
+  },
+  "price": 6,
+  "availability": "coming_soon",
+  "order": 5,
+  "preview": true
+}

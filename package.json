@@ -11,7 +11,8 @@
     "build": "astro check && astro build --force",
     "preview": "astro preview",
     "tokens": "node scripts/build-tokens.mjs",
-    "art": "node scripts/export-art.mjs"
+    "art": "node scripts/export-art.mjs",
+    "merch": "node scripts/build-merch.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

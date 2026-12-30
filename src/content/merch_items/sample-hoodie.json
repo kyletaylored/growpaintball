@@ -1,0 +1,12 @@
+{
+  "name": "Hoodie",
+  "description": "For cold mornings at the field.",
+  "image": {
+    "src": "../../assets/merch/hoodie.webp",
+    "alt": "A dark green paper hoodie with the Grow Paintball logo above the front pocket"
+  },
+  "price": 45,
+  "availability": "coming_soon",
+  "order": 2,
+  "preview": true
+}

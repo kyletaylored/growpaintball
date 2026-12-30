@@ -148,7 +148,10 @@ const notice = draft ? 'Draft copy, not yet approved' : undefined;
     case 'merch':
       return (
         <Section heading={section.heading} intro={section.intro} id={section._key} tone={tone} center draft={label}>
-          <div class="gp-steps">{merch.map((item) => <MerchCard item={item} />)}</div>
+          <div class="gp-steps gp-steps--three">{merch.map((item) => <MerchCard item={item} />)}</div>
+          {notifyId && merch.length > 0 && merch.every((item) => item.availability === 'coming_soon') && (
+            <a class="gp-button gp-cut" href={`#${notifyId}`}>Tell me when the shop opens</a>
+          )}
         </Section>
       );
     case 'field_finder':

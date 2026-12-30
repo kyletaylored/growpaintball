@@ -1,9 +1,12 @@
 {
-  "name": "Paper pines T-shirt",
+  "name": "T-shirt",
+  "description": "Soft cotton, in kid and adult sizes.",
   "image": {
-    "src": "../../assets/art/prop_pine.webp",
-    "alt": "A pine tree made of layered green paper"
+    "src": "../../assets/merch/tee.webp",
+    "alt": "A green paper T-shirt with the Grow Paintball logo on the chest"
   },
+  "price": 25,
   "availability": "coming_soon",
+  "order": 1,
   "preview": true
 }

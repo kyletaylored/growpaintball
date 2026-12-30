@@ -124,12 +124,14 @@ export const schemas = (image: ImageHelper) => ({
   }),
   merch_items: z.strictObject({
     name: text,
+    description: text.optional(),
     image: picture(image).optional(),
     price: money.optional(),
     availability: z.enum(['coming_soon', 'available', 'retired']),
     store_link: z.url().optional(),
+    order: count,
     preview: z.boolean(),
-  }),
+  }).refine((m) => m.availability !== 'available' || (m.price !== undefined && m.store_link), { message: 'An item for sale needs a price and a store_link.', path: ['store_link'] }),
   faqs: z.strictObject({
     question: text,
     answer: text,

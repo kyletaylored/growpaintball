@@ -1,9 +1,12 @@
 {
-  "name": "Paintball sprout patch",
+  "name": "Patch",
+  "description": "Sew it on a jacket or a gear bag.",
   "image": {
-    "src": "../../assets/art/prop_paintball.webp",
-    "alt": "A red paper ball with two green leaves"
+    "src": "../../assets/merch/patch.webp",
+    "alt": "A round paper patch with a green edge, yellow stitching and the sprouting paintball symbol"
   },
+  "price": 8,
   "availability": "coming_soon",
+  "order": 6,
   "preview": true
 }

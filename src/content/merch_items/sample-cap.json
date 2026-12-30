@@ -1,0 +1,12 @@
+{
+  "name": "Cap",
+  "description": "Keeps the sun off between games.",
+  "image": {
+    "src": "../../assets/merch/cap.webp",
+    "alt": "A green paper cap with a yellow brim and the sprouting paintball symbol on the front"
+  },
+  "price": 24,
+  "availability": "coming_soon",
+  "order": 3,
+  "preview": true
+}

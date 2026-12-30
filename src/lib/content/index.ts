@@ -37,7 +37,7 @@ export const getLatestImpactReport = async (): Promise<ImpactReport | undefined>
   (await all('impact_reports')).sort((a, b) => b.period_end.localeCompare(a.period_end))[0];
 
 export const getMerchItems = async (): Promise<MerchItem[]> =>
-  (await all('merch_items')).filter((m) => m.availability !== 'retired').sort((a, b) => a.name.localeCompare(b.name));
+  (await all('merch_items')).filter((m) => m.availability !== 'retired').sort((a, b) => a.order - b.order);
 
 export const getFaqs = async (audiences?: Faq['audience'][]): Promise<Faq[]> =>
   (await all('faqs')).filter((f) => !audiences || audiences.includes(f.audience)).sort(byOrder);

@@ -1,45 +1,41 @@
-# Logo brief
+# Logo
 
-The logo should say "something is growing here" and "paint" at the same moment. It needs to feel right on a kid's T-shirt, a field sign and a phone screen.
+The logo says "something is growing here" and "paintball" at the same moment. The "o" in Grow is a two-tone paintball that has split open like a seed, with a sprout growing from the seam. On its own, the paintball and sprout are the symbol.
 
-The style board showed that a red ball with green leaves looks like a tomato. The logo now uses a sprout growing from a blue paint splat. Avoid red or orange round shapes with leaves in any concept.
+It's flat, with small straight facets as if cut with scissors. Paper texture belongs in the artwork and on mockups, not in the logo files.
 
-## Main prompt
+## Files
 
-Generate the symbol without lettering, then set the name in Bowlby One. Keep it flat: paper texture belongs in the artwork, not the logo.
+All are in `src/assets/logo/`, with the letters saved as outlines, so no font is needed.
 
-```text
-Design a simple, bold logo symbol for "Grow Paintball", a friendly program that helps kids try paintball for the first time.
+| Use | File |
+| --- | --- |
+| On white or light paper | `logo.svg` |
+| On green, dark or photos | `logo-on-color.svg` |
+| One color, for stamps, embroidery and engraving | `logo-one-color-dark.svg`, `logo-one-color-white.svg` |
+| Small or square spaces | `symbol.svg`, `symbol-on-color.svg`, and one-color versions |
+| Browser tab and phone home screen | `public/favicon.svg`, `public/apple-touch-icon.png` |
 
-Concept: a paint splat with a young sprout growing straight up from its center. The splat is the ground the plant grows from. Together they form one compact symbol of play and growth.
+To change the drawing, edit `scripts/build-logo.py`, then run these. The second redraws the shop mockups and the phone icon. Don't edit the SVG files by hand.
 
-Shapes: the splat is wide and low, with six to eight rounded, uneven arms and no loose droplets. The sprout has a short, thick stem and two bold leaves, one slightly larger, opening in a V. Four shapes in total. Leaf edges look cut with scissors: smooth, with one or two subtle flat facets. Strong silhouette and even visual weight.
-
-Colors, flat and solid only: splat in blue #3F7FDC, stem and one leaf in deep green #1C5A3D, other leaf in golden yellow #FFC22E. Plain white background.
-
-Composition: one symbol, centered, front view, square 1:1 canvas, with generous empty space around it. It must stay recognizable at 24 pixels and work in a single color.
-
-Do not include: text or letters, fruit, vegetables, flowers, round balls, faces, guns or markers, crosshairs, targets, masks, skulls, people, camouflage, military symbols, gradients, shadows, 3D effects, paper texture, outlines, mockups, or multiple versions in one image.
+```
+uv run --with shapely,fonttools,brotli python scripts/build-logo.py
+npm run merch
 ```
 
-## Other concepts to try
+## Using it
 
-Swap the Concept and Shapes paragraphs for one of these, and remove any item it needs from the last paragraph.
+- Leave clear space around it of at least half the ball's width.
+- Use the full logo at 104px wide or more, and the symbol below that.
+- On yellow, blue or green, use `symbol-on-color.svg` or a one-color version; without the paper edge, part of the ball or sprout disappears.
+- Keep blue on top and the seam tilted. Yellow on top looks like an orange, and a level seam looks like a game logo.
+- Don't recolor the parts, tilt the full logo on the site, or add shadows and outlines.
+- Don't put it next to the red paintball with leaves. That one looks like a tomato.
 
-- **Splat leaf:** `One bold leaf whose lower edge breaks into three rounded paint-splat arms. Two shapes in total.`
-- **Paper pine:** `A simple three-tier paper pine tree growing from a low, wide paint splat.`
-- **Field flag:** `A pennant flag whose pole is a plant stem with one leaf, rising from a low paint splat.`
+## Colors
 
-## Choosing one
+Upper shell `#3F7FDC` (the logo's own blue), lower shell `sun`, sprout `scene-near`, letters `ink` or `paper-raised`.
 
-- Shrink it to 24px. Can you still tell what it is?
-- Fill it with one dark color. Does it still work?
-- Show it to someone who has never played. Do they see paint and a plant, not food or a flower?
-- Search for similar marks before using it. Sprouts and leaves are common in logos.
+## Before printing
 
-## After choosing
-
-1. Redraw it as a clean SVG with exact token colors.
-2. Set "Grow Paintball" in Bowlby One beside it and below it.
-3. Save full-color, one-color dark and one-color white versions, plus a square icon.
-4. Save the files in `src/assets/logo/` and update this page.
+Search for similar marks. Sprouts, leaves and split circles are common in logos.
