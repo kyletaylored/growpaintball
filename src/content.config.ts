@@ -9,6 +9,7 @@ const json = (name: string) => glob({ pattern: '*.json', base: `./src/content/${
 export const collections = {
   fields: defineCollection({ loader: json('fields'), schema: ({ image }: SchemaContext) => schemas(image).fields }),
   events: defineCollection({ loader: json('events'), schema: ({ image }: SchemaContext) => schemas(image).events }),
+  posts: defineCollection({ loader: json('posts'), schema: ({ image }: SchemaContext) => schemas(image).posts }),
   gear_items: defineCollection({ loader: json('gear_items'), schema: ({ image }: SchemaContext) => schemas(image).gear_items }),
   ways_to_play: defineCollection({ loader: json('ways_to_play'), schema: ({ image }: SchemaContext) => schemas(image).ways_to_play }),
   sponsors: defineCollection({ loader: json('sponsors'), schema: ({ image }: SchemaContext) => schemas(image).sponsors }),

@@ -1,0 +1,50 @@
+---
+// Everything in rich text that isn't a paragraph, heading or list.
+import { Image } from 'astro:assets';
+import { PortableText } from 'astro-portabletext';
+import type { RichText } from '../../lib/content';
+import Link from './Link.astro';
+
+type Node = Exclude<RichText[number], { _type: 'block' }>;
+interface Props {
+  node: Node;
+}
+const { node } = Astro.props;
+const rows = node._type === 'table' ? node.rows : [];
+const head = node._type === 'table' && node.hasHeaderRow ? rows[0] : undefined;
+type Cell = (typeof rows)[number]['cells'][number];
+const asBlock = (cell: Cell) => [{ _type: 'block', _key: cell._key, style: 'normal', children: cell.content, markDefs: cell.markDefs }];
+const components = { mark: { link: Link } };
+---
+
+{node._type === 'image' && (
+  <figure class={node.alignment === 'wide' ? 'prose__wide' : undefined}>
+    <Image src={node.asset} alt={node.alt} widths={[480, 800, 1200]} sizes="(min-width: 1100px) 900px, 100vw" width={1200} />
+    {node.caption && <figcaption>{node.caption}</figcaption>}
+  </figure>
+)}
+{node._type === 'table' && (
+  // Wide tables scroll sideways by themselves, and the keyboard can reach them to scroll.
+  <div class="prose__table" role="region" aria-label="Table" tabindex="0">
+    <table>
+      {head && <thead><tr>{head.cells.map((cell) => <th scope="col"><PortableText value={asBlock(cell)} components={components} /></th>)}</tr></thead>}
+      <tbody>
+        {rows.slice(head ? 1 : 0).map((row) => (
+          <tr>
+            {row.cells.map((cell) => cell.isHeader
+              ? <th scope="row"><PortableText value={asBlock(cell)} components={components} /></th>
+              : <td><PortableText value={asBlock(cell)} components={components} /></td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+{node._type === 'pullquote' && (
+  <figure class="prose__pullquote gp-cut">
+    <blockquote><p>{node.text}</p></blockquote>
+    {node.citation && <figcaption>{node.citation}</figcaption>}
+  </figure>
+)}
+{node._type === 'button' && <p><Link node={{ markDef: { href: node.url } }}><span class="prose__button gp-button gp-cut">{node.text}</span></Link></p>}
+{node._type === 'break' && <hr />}

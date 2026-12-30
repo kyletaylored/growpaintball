@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import woods from '../assets/art/scene_woods.webp';
+import type { Post } from '../lib/content';
+import { formatDate } from '../lib/format';
+import { withBase } from '../lib/url';
+import Tag from './Tag.astro';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+---
+
+<article class="gp-card gp-cut post-card">
+  <Image src={post.image?.src ?? woods} alt="" width={640} />
+  {post.preview && <p><Tag>Draft</Tag></p>}
+  <h3><a href={withBase(`/blog/${post.slug}`)}>{post.title}</a></h3>
+  <p>{post.summary}</p>
+  <p class="gp-small"><time datetime={post.published_on}>{formatDate(post.published_on)}</time></p>
+</article>

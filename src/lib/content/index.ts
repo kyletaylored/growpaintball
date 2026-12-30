@@ -7,6 +7,8 @@ export type Entry<Name extends CollectionKey> = CollectionEntry<Name>['data'] & 
 export type Field = Entry<'fields'>;
 /** An event together with the field that hosts it. */
 export type FieldEvent = Omit<Entry<'events'>, 'field'> & { field: Field; ends: string };
+export type Post = Entry<'posts'>;
+export type RichText = Post['body'];
 export type GearItem = Entry<'gear_items'>;
 export type WayToPlay = Entry<'ways_to_play'>;
 export type Sponsor = Entry<'sponsors'>;
@@ -41,6 +43,9 @@ export async function getEvents(): Promise<FieldEvent[]> {
     })
     .sort((a, b) => `${a.start_date}${a.start_time}`.localeCompare(`${b.start_date}${b.start_time}`));
 }
+
+/** Newest first. */
+export const getPosts = async (): Promise<Post[]> => (await all('posts')).sort((a, b) => b.published_on.localeCompare(a.published_on));
 
 export const getGearItems = async (): Promise<GearItem[]> =>
   (await all('gear_items')).filter((g) => g.gear_status === 'listed').sort((a, b) => a.end_date.localeCompare(b.end_date));

@@ -68,6 +68,7 @@ One main topic per page, so our own pages don't compete with each other.
 | --- | --- | --- | --- |
 | Play | first time playing paintball, what to expect | what to wear to paintball, does paintball hurt, is paintball safe for kids, low-impact paintball, paintball referee hand signals, woodsball and speedball | Medium |
 | Discover Paintball | try paintball for the first time, alone | Discover Paintball, paintball for beginners near me | Low until real days are listed; no volume seen for the name |
+| Post: what to bring | what to bring to paintball | what to wear paintballing, first time paintball tips | Worth it: beginners ask this, and we can answer it well |
 | Events | paintball events | scenario paintball events, youth paintball near me | High until there are real events |
 | Donate | donate used paintball gear | where to donate paintball guns, what to do with old paintball gear | Low: few pages answer it |
 | Fields | kid-friendly paintball field | paintball for kids near me, paintball for beginners near me | High until there are real fields |

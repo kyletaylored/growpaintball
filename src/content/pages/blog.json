@@ -1,0 +1,34 @@
+{
+  "title": "Blog",
+  "search_title": "Paintball tips for beginners and families",
+  "search_description": "Short guides for new paintball players and their families, plus news from Grow Paintball: what to bring, what to wear and how to find a day.",
+  "sections": [
+    {
+      "_key": "hero",
+      "_type": "hero",
+      "heading": "Tips and news",
+      "body": "Short reads for new players and their families."
+    },
+    {
+      "_key": "posts",
+      "_type": "post_list",
+      "heading": "Latest posts"
+    },
+    {
+      "_key": "next",
+      "_type": "cta",
+      "heading": "Ready to play?",
+      "actions": [
+        {
+          "label": "Find a day",
+          "path": "/events"
+        },
+        {
+          "label": "See how to play",
+          "path": "/play"
+        }
+      ]
+    }
+  ],
+  "preview": true
+}

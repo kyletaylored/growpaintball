@@ -1,4 +1,5 @@
 ---
+import ArticleSheet from '../../components/ArticleSheet.astro';
 import Button from '../../components/Button.astro';
 import IntakeForm from '../../components/IntakeForm.astro';
 import JsonLd from '../../components/JsonLd.astro';
@@ -56,45 +57,41 @@ const open = event.event_status === 'scheduled';
       }}
     />
   )}
-  <Section sheet center tone="field">
-    <div class="gp-tags">
+  <ArticleSheet title={event.name} summary={event.summary} body={event.details}>
+    <Fragment slot="tags">
       <Tag plain>{eventTypeNames[event.event_type]}</Tag>
       {event.preview && <Tag>Sample event</Tag>}
-    </div>
-    <h1 class="display-lg">{event.name}</h1>
-    <p class="body-lg">{event.summary}</p>
-    <p class="event-over" data-ends={event.ends} hidden><strong>This event is over.</strong></p>
-    {event.event_status === 'full' && <p><strong>This event is full.</strong></p>}
-    {event.event_status === 'cancelled' && <p><strong>This event is cancelled.</strong></p>}
-    <div class="actions">
+    </Fragment>
+    <Fragment slot="head">
+      <p class="event-over" data-ends={event.ends} hidden><strong>This event is over.</strong></p>
+      {event.event_status === 'full' && <p><strong>This event is full.</strong></p>}
+      {event.event_status === 'cancelled' && <p><strong>This event is cancelled.</strong></p>}
+    </Fragment>
+    <Fragment slot="aside">
+      <h2 class="display-sm">When and where</h2>
+      <dl class="article__facts">
+        <dt>Date</dt>
+        <dd>{dates}</dd>
+        <dt>Time</dt>
+        <dd>{formatTime(event.start_time)} to {formatTime(event.end_time)}, local time{event.end_date ? ', on the first and last day' : ''}</dd>
+        <dt>Field</dt>
+        <dd><a href={withBase(`/fields/${field.slug}`)}>{field.name}</a><br />{field.street_address}, {field.city}, {field.state} {field.zip}</dd>
+        <dt>Ages</dt>
+        <dd>{event.minimum_age} and up</dd>
+        <dt>Cost</dt>
+        <dd>{event.cost}</dd>
+        <dt>Rental gear</dt>
+        <dd>{field.rentals ? 'Included or available' : 'Bring your own'}</dd>
+      </dl>
       {open && event.sign_up === 'here' && <a class="gp-button gp-cut" href="#join" data-live>Save my spot</a>}
       {open && event.sign_up === 'field' && <a class="gp-button gp-cut" href={event.sign_up_link} data-live>Sign up with the field</a>}
+      {event.event_status !== 'cancelled' && <a class="text-link" href={withBase(`/events/${event.slug}.ics`)} download data-live>Add to my calendar</a>}
+    </Fragment>
+    <p class="article__end">
+      {event.beginner_friendly && <Button path="/play" variant="quiet">What a first day is like</Button>}
       <Button path="/events" variant="quiet">All events</Button>
-    </div>
-  </Section>
-  <Section heading="When and where" sheet tone="meadow">
-    <dl class="gp-facts">
-      <dt>Date</dt>
-      <dd>{dates}</dd>
-      <dt>Time</dt>
-      <dd>{formatTime(event.start_time)} to {formatTime(event.end_time)}, local time{event.end_date ? ', on the first and last day' : ''}</dd>
-      <dt>Field</dt>
-      <dd><a class="text-link" href={withBase(`/fields/${field.slug}`)}>{field.name}</a></dd>
-      <dt>Address</dt>
-      <dd>{field.street_address}, {field.city}, {field.state} {field.zip}</dd>
-      <dt>Ages</dt>
-      <dd>{event.minimum_age} and up</dd>
-      <dt>Cost</dt>
-      <dd>{event.cost}</dd>
-      <dt>Rental gear</dt>
-      <dd>{field.rentals ? 'Included or available' : 'Bring your own'}</dd>
-    </dl>
-    {event.event_status !== 'cancelled' && <a class="text-link" href={withBase(`/events/${event.slug}.ics`)} download data-live>Add to my calendar</a>}
-  </Section>
-  <Section heading="What to expect" sheet>
-    {event.details.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
-    {event.beginner_friendly && <p><a class="text-link" href={withBase('/play')}>What a first day is like</a></p>}
-  </Section>
+    </p>
+  </ArticleSheet>
   {open && event.sign_up === 'here' && (
     <Section heading="Save my spot" intro={discover ? 'Come alone or bring people. The field will put you in a group with other newcomers.' : undefined} id="join" sheet narrow tone="sun">
       <IntakeForm form="event_signup" id="join" context={{ event: event.slug, field: field.slug }} />

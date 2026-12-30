@@ -30,6 +30,8 @@ The main navigation has six pages. Everything else is reached from the footer or
 | Secondary page | Path | Reached from |
 | --- | --- | --- |
 | Discover Paintball | `/discover` | Home, Play, Events and the footer |
+| Blog | `/blog` | Footer |
+| Post | `/blog/[slug]` | Blog and links from other pages |
 | About | `/about` | Footer and Home |
 | Contact | `/contact` | Footer and any page |
 | Sponsors | `/sponsors` | Footer, Home and Support |
@@ -113,6 +115,10 @@ For people who want to try paintball but not alone. A field sets a day; newcomer
 - **Host standard (proposed):** newcomers get their own group and staff member, clean rental gear, and games apart from experienced players.
 - **No sign-up near you:** a short form asks for an email address and a city.
 
+### Blog and other long pages
+
+Posts, events and anything else written in the CMS editor share one full-page layout: a tall sheet over the woods, the text in one readable column, and facts or a list of contents beside it (above it on phones). Editors can use headings, lists, links, pictures with captions, tables, quotes, buttons and dividers, and every one of them has a style.
+
 ### Contact and Sponsors
 
 - **Contact:** one form with a topic (general, field, sponsor, group, event, volunteer or press) that also works from links such as `/contact?topic=field`.
@@ -150,7 +156,8 @@ Structured content lives apart from page layouts so it can move into EmDash late
 | Type | Key fields |
 | --- | --- |
 | **Field** | Name, slug, status, street address, city, state, ZIP, latitude, longitude, phone, website, hours, ways to play, minimum age, rentals, group bookings, amenities, photos, summary, why selected, date reviewed |
-| Event | Name, slug, type, status, field (reference), start and end dates, times, summary, details, cost, minimum age, good for beginners, how to sign up, sign-up link, preview flag |
+| Event | Name, slug, type, status, field (reference), start and end dates, times, summary, details (rich text), cost, minimum age, good for beginners, how to sign up, sign-up link, preview flag |
+| Post | Title, slug, summary, author, date published, date updated, lead picture, text (rich text), preview flag |
 | Gear item | Title, slug, category, brand, condition, description, photos, starting bid, end date, status, preview flag |
 | Way to play | Name, slug, summary, what to expect, good for, theme, scene layers |
 | Sponsor | Name, logo, website, contribution, order, approval date |

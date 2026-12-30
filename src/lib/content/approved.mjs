@@ -21,6 +21,7 @@ const shows = {
   field_finder: () => fields,
   event_finder: () => events.map((event) => ({ preview: !eventReady(event) })),
   event_list: (section) => events.filter((event) => !section.event_type || event.event_type === section.event_type).map((event) => ({ preview: !eventReady(event) })),
+  post_list: () => read('posts'),
   gear_list: () => read('gear_items').filter((item) => item.gear_status === 'listed'),
   merch: () => read('merch_items').filter((item) => item.availability !== 'retired'),
   logo_strip: () => read('sponsors'),
@@ -37,4 +38,5 @@ export const approvedPaths = [
   ...pages.map((page) => (page.slug === 'home' ? '/' : `/${page.slug}`)),
   ...fields.filter((field) => !field.preview && events.every((event) => event.field !== field.slug || !event.preview)).map((field) => `/fields/${field.slug}`),
   ...events.filter(eventReady).map((event) => `/events/${event.slug}`),
+  ...read('posts').filter((post) => !post.preview).map((post) => `/blog/${post.slug}`),
 ];

@@ -36,6 +36,10 @@
       "path": "/about"
     },
     {
+      "label": "Blog",
+      "path": "/blog"
+    },
+    {
       "label": "Contact",
       "path": "/contact"
     },

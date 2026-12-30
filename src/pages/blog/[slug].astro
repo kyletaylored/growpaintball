@@ -1,0 +1,64 @@
+---
+import ArticleSheet from '../../components/ArticleSheet.astro';
+import Button from '../../components/Button.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import Tag from '../../components/Tag.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts, type Post } from '../../lib/content';
+import { formatDate } from '../../lib/format';
+import { contents } from '../../lib/richtext';
+import { breadcrumbs, ORGANIZATION } from '../../lib/seo';
+import { withBase } from '../../lib/url';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const headings = contents(post.body);
+const absolute = (path: string) => new URL(withBase(path), Astro.site).href;
+const path = `/blog/${post.slug}`;
+---
+
+<Base title={post.title} description={post.summary} path={path} type="article" share={post.image && { image: post.image.src, alt: post.image.alt }}>
+  {!post.preview && (
+    <JsonLd
+      data={{
+        '@graph': [
+          {
+            '@type': 'BlogPosting',
+            headline: post.title,
+            description: post.summary,
+            url: absolute(path),
+            datePublished: post.published_on,
+            dateModified: post.updated_on ?? post.published_on,
+            author: { '@type': post.author === ORGANIZATION ? 'Organization' : 'Person', name: post.author },
+            publisher: { '@type': 'Organization', name: ORGANIZATION, url: absolute('/') },
+            image: post.image && new URL(post.image.src.src, Astro.site).href,
+          },
+          breadcrumbs([
+            { name: 'Home', url: absolute('/') },
+            { name: 'Blog', url: absolute('/blog') },
+            { name: post.title, url: absolute(path) },
+          ]),
+        ],
+      }}
+    />
+  )}
+  <ArticleSheet title={post.title} summary={post.summary} body={post.body} image={post.image}>
+    {post.preview && <Tag slot="tags">Draft, not yet approved</Tag>}
+    <p class="gp-small" slot="head">
+      By {post.author}, <time datetime={post.published_on}>{formatDate(post.published_on)}</time>{post.updated_on && <>. Updated <time datetime={post.updated_on}>{formatDate(post.updated_on)}</time></>}
+    </p>
+    {headings.length > 2 && (
+      <nav slot="aside" aria-labelledby="contents">
+        <h2 class="display-sm" id="contents">On this page</h2>
+        <ul class="article__contents">{headings.map((heading) => <li><a href={`#${heading.id}`}>{heading.text}</a></li>)}</ul>
+      </nav>
+    )}
+    <p class="article__end"><Button path="/blog" variant="quiet">All posts</Button></p>
+  </ArticleSheet>
+</Base>

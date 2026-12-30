@@ -8,7 +8,22 @@
   "start_time": "09:00",
   "end_time": "16:00",
   "summary": "A made-up scenario game: two big teams, a story and a castle to win.",
-  "details": "Sample text. A real listing explains the story, the teams and what to bring.",
+  "details": [
+    {
+      "_type": "block",
+      "_key": "k221",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "_key": "k220",
+          "text": "Sample text. A real listing explains the story, the teams and what to bring.",
+          "marks": []
+        }
+      ],
+      "markDefs": []
+    }
+  ],
   "cost": "Sample: set by the field",
   "minimum_age": 12,
   "beginner_friendly": false,

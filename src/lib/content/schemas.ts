@@ -19,6 +19,29 @@ const path = z.string().regex(/^\/(?!\/)/, 'Use a site path that starts with one
 const picture = (image: ImageHelper) => z.strictObject({ src: image(), alt: text });
 const link = z.strictObject({ label: text, path });
 
+// Rich text, in the Portable Text shapes that EmDash's editor saves. The one difference: an image names a file in
+// `src/assets/` instead of an entry in EmDash's media library.
+// A site path, a full web address, an email or phone link, or a heading on the same page.
+const address = z.string().regex(/^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)./i, 'Start a link with "/", "https://", "mailto:", "tel:" or "#".');
+const span = z.strictObject({ _type: z.literal('span'), _key: text, text: z.string(), marks: z.array(z.string()).default([]) });
+const markDefs = z.array(z.strictObject({ _key: text, _type: z.literal('link'), href: address })).default([]);
+const cell = z.strictObject({ _type: z.literal('tableCell'), _key: text, isHeader: z.boolean().optional(), content: z.array(span), markDefs });
+const richText = (image: SchemaContext['image']) => z.array(z.discriminatedUnion('_type', [
+  z.strictObject({
+    _type: z.literal('block'), _key: text,
+    // The page's title is the h1, so text starts at h2.
+    style: z.enum(['normal', 'h2', 'h3', 'h4', 'blockquote']).default('normal'),
+    listItem: z.enum(['bullet', 'number']).optional(),
+    level: z.number().int().min(1).max(3).optional(),
+    children: z.array(span).min(1), markDefs,
+  }),
+  z.strictObject({ _type: z.literal('image'), _key: text, asset: image(), alt: text, caption: text.optional(), alignment: z.enum(['center', 'wide']).default('center') }),
+  z.strictObject({ _type: z.literal('table'), _key: text, hasHeaderRow: z.boolean().default(false), rows: z.array(z.strictObject({ _type: z.literal('tableRow'), _key: text, cells: z.array(cell).min(1) })).min(1) }),
+  z.strictObject({ _type: z.literal('pullquote'), _key: text, text, citation: text.optional() }),
+  z.strictObject({ _type: z.literal('button'), _key: text, text, url: address }),
+  z.strictObject({ _type: z.literal('break'), _key: text }),
+])).min(1).refine((blocks) => new Set(blocks.map((block) => block._key)).size === blocks.length, { message: 'Two blocks have the same _key.' });
+
 /** Page sections, shaped like EmDash `blocks`: `_type` picks the section, `_key` is unique on the page. */
 const section = (image: ImageHelper) => {
   const base = { _key: text };
@@ -63,6 +86,7 @@ const section = (image: ImageHelper) => {
     z.strictObject({ ...base, _type: z.literal('event_finder'), ...heading }),
     // The next few events, of one type or all of them.
     z.strictObject({ ...base, _type: z.literal('event_list'), ...heading, event_type: z.enum(eventTypeValues).optional(), limit: z.number().int().positive().default(3) }),
+    z.strictObject({ ...base, _type: z.literal('post_list'), ...heading }),
     z.strictObject({ ...base, _type: z.literal('form'), ...heading, form: z.enum(['contact', 'donation', 'interest', 'discover']) }),
     z.strictObject({ ...base, _type: z.literal('logo_strip'), ...heading, link: link.optional() }),
     z.strictObject({ ...base, _type: z.literal('faq'), ...heading, audiences: z.array(z.enum(audienceValues)).optional() }),
@@ -107,7 +131,7 @@ export const schemas = (image: ImageHelper) => ({
     start_time: clock,
     end_time: clock,
     summary: text,
-    details: text,
+    details: richText(image),
     cost: text,
     minimum_age: z.number().int().min(0).max(21),
     beginner_friendly: z.boolean(),
@@ -119,6 +143,17 @@ export const schemas = (image: ImageHelper) => ({
     .refine((e) => (e.end_date ?? e.start_date) >= e.start_date, { message: 'The event ends before it starts.', path: ['end_date'] })
     .refine((e) => (e.end_date && e.end_date > e.start_date) || e.end_time > e.start_time, { message: 'The event ends before it starts.', path: ['end_time'] })
     .refine((e) => e.sign_up !== 'field' || e.sign_up_link, { message: 'Signing up with the field needs a sign_up_link.', path: ['sign_up_link'] }),
+  posts: z.strictObject({
+    title: text,
+    // Shown under the title, in the list and in search results.
+    summary: text,
+    author: text,
+    published_on: calendarDate,
+    updated_on: calendarDate.optional(),
+    image: picture(image).optional(),
+    body: richText(image),
+    preview: z.boolean(),
+  }),
   gear_items: z.strictObject({
     title: text,
     category: z.enum(gearCategoryValues),

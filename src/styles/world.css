@@ -53,6 +53,9 @@
 .opening--full { padding-block: var(--space-5) 380px; }
 .opening--medium { padding-block: var(--space-5) 330px; }
 .opening--short { padding-block: var(--space-5) 190px; }
+/* The woods behind a long page. The sheet starts partway down and runs on over the ground. */
+.article__scene { position: relative; isolation: isolate; overflow: clip; height: 330px; background: var(--scene-sky); }
+.article__scene .world__toggle { bottom: auto; top: var(--space-3); }
 .world { position: absolute; inset: 0; z-index: 0; }
 .world__layer { position: absolute; inset: 0; }
 .world__sheet { position: absolute; inset: auto -2% 0; }
@@ -235,7 +238,7 @@
 .site-footer__edge::before { content: ''; position: absolute; inset: 0; background: var(--scene-near) var(--grain) 0 calc(100% - 1px) / var(--grain-size); clip-path: var(--cut); }
 .gp .site-footer a { color: var(--on-field); }
 .gp .site-footer :focus-visible { outline-color: var(--on-field); }
-.site-main > :last-child { padding-bottom: calc(var(--space-7) + 32px); }
+.site-main > :last-child:not(.article), .site-main > .article:last-child > .band { padding-bottom: calc(var(--space-7) + 32px); }
 
 /* The referee: a jointed paper puppet. Angles come from src/lib/referee.ts as variables on the stage. */
 .ref-calls { align-self: stretch; display: grid; gap: var(--space-4); align-items: stretch; }
