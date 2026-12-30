@@ -68,6 +68,9 @@ Paper players are allowed: kids as flat paper puppets on popsicle sticks, always
 toy-like marker. They aim across the scene at cover, never at the viewer, and paint lands on cover, not on a player.
 Never base one on a real child.
 
+The referee is an adult and the only figure that faces the viewer. They wear a full-face mask with a visible lens and never hold
+a marker. Head, body, upper arms and forearms are separate pieces, so they can be posed.
+
 ### Known differences in the reference board (do not copy)
 
 - Panel 2: the castle is tan; the castle set should use purple and plum.
@@ -101,6 +104,7 @@ In pipeline.json: `concept.style` and `concept.style_lock`.
 |---|---|---|
 | Logo symbol | See [LOGO.md](../docs/LOGO.md) | Header, icon, share images |
 | `fx_paint_splat`, `prop_spool` cutouts | Transparent versions of the approved images | Section accents |
+| `sheet_referee` | The jointed referee in six pieces. Flat shapes in `PaperReferee.astro` until then | Safety section on Play |
 | `step_camera` | A paper camera beside a folded paper jersey | Donate, step 1 |
 | `step_clipboard` | A cardboard clipboard with three paper check marks and blank lines | Donate, step 2 |
 | `step_sprout` | A two-leaf sprout growing from a flat red-orange paint splat | Donate, step 3 |

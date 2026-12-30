@@ -15,6 +15,7 @@ import numpy as np
 NAMES = {
     "sheet_woods": ["kid_yellow", "kid_red", "pine_tall", "pine_wide", "bush", "logs", "wall", "splat"],
     "sheet_castle": ["kid_orange", "kid_plum", "tower", "pennant", "wall", "crates", "ridge", "splat"],
+    "sheet_referee": ["head", "body", "upper_arm", "forearm_open", "forearm_point", "forearm_fist"],
     "sheet_turf": ["kid_pink", "kid_yellow", "wedge", "can", "beam", "cone", "pennants", "splat"],
 }
 # The turf masks were generated without a lens, so eyes looked unprotected. Kyle asked for lenses, 2026-12-29.

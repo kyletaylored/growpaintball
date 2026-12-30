@@ -1,0 +1,51 @@
+---
+// A front-facing paper referee on a popsicle stick. The head, body, upper arms and forearms are separate pieces
+// joined like a jointed puppet, so CSS variables from `poseStyle` can put them in any position.
+// Flat stand-in shapes until the `sheet_referee` art is approved: swap each group's shapes for its cutout.
+import { joints } from '../lib/referee';
+
+const [sx, sy] = joints.shoulder;
+const elbow = sy + joints.upper;
+const wrist = elbow + joints.fore;
+const stripes = [142, 170, 198, 226, 254];
+---
+
+<svg class="referee" viewBox="-120 -40 640 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true" data-theme="recreational">
+  <g class="referee__body">
+    <polygon points="188,380 212,380 214,600 186,600" fill="var(--scene-prop-light)" />
+    <polygon points="140,206 176,190 226,191 262,207 268,398 200,408 133,397" fill="var(--paper-raised)" />
+    {stripes.map((x) => <polygon points={`${x},204 ${x + 13},199 ${x + 12},402 ${x - 1},401`} fill="var(--ink)" />)}
+    <polygon points="180,188 222,188 202,222" fill="var(--sun)" />
+    <g class="referee__head">
+      <polygon points="184,160 217,160 219,200 182,200" fill="var(--scene-prop)" />
+      <polygon points="152,112 158,82 180,66 222,65 243,83 249,113 243,150 158,150" fill="var(--scene-prop)" />
+      <polygon points="154,106 246,105 251,142 240,170 216,190 185,190 161,171 149,142" fill="var(--scene-near)" />
+      <polygon points="162,111 238,110 242,138 229,153 171,154 158,139" fill="var(--scene-sky)" />
+      <path d="M176 135q8-11 16 0M209 135q8-11 16 0" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" />
+      {[182, 191, 200, 209].map((x) => <polygon points={`${x},163 ${x + 5},163 ${x + 5},180 ${x},180`} fill="var(--ink)" />)}
+      <polygon points="153,98 157,72 178,56 223,55 245,73 248,98" fill="var(--sun)" />
+      <polygon points="144,97 256,96 249,111 152,112" fill="var(--ink)" />
+    </g>
+    {(['right', 'left'] as const).map((side) => (
+      <g transform={side === 'left' ? 'translate(400 0) scale(-1 1)' : undefined}>
+        <g class={`referee__arm referee__arm--${side}`}>
+          <polygon points={`${sx - 19},${sy - 14} ${sx + 17},${sy - 16} ${sx + 15},${elbow + 10} ${sx - 14},${elbow + 11}`} fill="var(--paper-raised)" />
+          {[18, 50, 82].map((y) => <polygon points={`${sx - 17},${sy + y} ${sx + 16},${sy + y - 2} ${sx + 15},${sy + y + 12} ${sx - 16},${sy + y + 13}`} fill="var(--ink)" />)}
+          <circle cx={sx} cy={elbow} r="16" fill="var(--paper-raised)" />
+          <g class="referee__fore">
+            <g class="referee__gesture">
+              <polygon points={`${sx - 14},${elbow - 12} ${sx + 14},${elbow - 12} ${sx + 10},${wrist - 12} ${sx - 11},${wrist - 12}`} fill="var(--scene-prop)" />
+              <polygon points={`${sx - 13},${wrist - 32} ${sx + 12},${wrist - 32} ${sx + 12},${wrist - 18} ${sx - 13},${wrist - 18}`} fill="var(--sun)" />
+              <polygon class="hand hand--open" points={`${sx - 12},${wrist - 16} ${sx + 12},${wrist - 16} ${sx + 27},${wrist - 4} ${sx + 23},${wrist + 5} ${sx + 14},${wrist + 2} ${sx + 14},${wrist + 28} ${sx + 6},${wrist + 28} ${sx + 4},${wrist + 12} ${sx + 2},${wrist + 32} ${sx - 6},${wrist + 32} ${sx - 6},${wrist + 12} ${sx - 9},${wrist + 27} ${sx - 17},${wrist + 25} ${sx - 15},${wrist}`} fill="var(--scene-prop)" />
+              <polygon class="hand hand--point" points={`${sx - 12},${wrist - 16} ${sx + 12},${wrist - 16} ${sx + 16},${wrist + 10} ${sx + 4},${wrist + 14} ${sx + 3},${wrist + 40} ${sx - 6},${wrist + 40} ${sx - 14},${wrist + 10}`} fill="var(--scene-prop)" />
+              <circle cx={sx} cy={elbow} r="14" fill="var(--scene-prop)" />
+            </g>
+          </g>
+          {/* The paper fasteners that hold the joints together. */}
+          <circle cx={sx} cy={sy} r="6" fill="var(--sun)" />
+          <circle cx={sx} cy={elbow} r="6" fill="var(--sun)" />
+        </g>
+      </g>
+    ))}
+  </g>
+</svg>

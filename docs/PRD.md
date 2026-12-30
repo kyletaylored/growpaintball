@@ -48,6 +48,7 @@ The main navigation has five pages. Everything else is reached from the footer o
 ### Play
 
 - **Your first day:** what happens, what to wear, what gear is provided, and how safety works.
+- **How kids are kept safe:** the precautions to expect at a well-run field, a referee who acts out each call, and questions for parents to ask a field. It describes good fields; it doesn't promise that nobody gets hurt.
 - **Why paintball:** teamwork, activity, problem-solving and new friends.
 - **Ways to play:** an interactive scene that switches between Recreational, Woodsball and Tournament. Scenario is a kind of woodsball, so it is described there.
 - **Next step:** find a field.

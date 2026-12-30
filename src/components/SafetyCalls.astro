@@ -1,0 +1,73 @@
+---
+// The referee acts out each call. Without the script, every call is listed and the referee just stands and says hello.
+import type { RefereeCall } from '../lib/options';
+import { paperEdge } from '../lib/paper';
+import { handShapes, poseStyle } from '../lib/referee';
+import PaperReferee from './PaperReferee.astro';
+
+interface Props {
+  calls: { call: RefereeCall; label: string; body: string; pose: string }[];
+  heading: string;
+  note?: string;
+}
+const { calls, heading, note } = Astro.props;
+const first = calls[0]!;
+const hands = handShapes(first.call);
+---
+
+<div class="ref-calls">
+  <div class="ref-stage" role="img" aria-label={first.pose} data-call={first.call} data-right={hands.right} data-left={hands.left} style={poseStyle(first.call)}>
+    <div class="ref-stage__hills" style={`clip-path:${paperEdge('hills', 6, 4, 40)}`}></div>
+    <PaperReferee />
+    <div class="ref-stage__bushes" style={`clip-path:${paperEdge('bushes', 5, 7)}`}></div>
+  </div>
+  <div class="sheet gp-cut">
+    <h3>{heading}</h3>
+    <fieldset class="ref-controls" hidden>
+      <legend class="gp-label">Choose a call</legend>
+      <div class="gp-choices">
+        {calls.map((item, i) => (
+          <label class="gp-choice">
+            <input
+              type="radio" name="referee-call" value={item.call} checked={i === 0}
+              data-pose={item.pose} data-style={poseStyle(item.call)} data-right={handShapes(item.call).right} data-left={handShapes(item.call).left}
+            />
+            <span>{item.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="ref-texts">
+      {calls.map((item) => <p data-text={item.call}><strong>{item.label}:</strong> {item.body}</p>)}
+    </div>
+    {note && <p class="gp-small">{note}</p>}
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.ref-calls')) {
+    const stage = root.querySelector<HTMLElement>('.ref-stage')!;
+    const controls = root.querySelector<HTMLElement>('.ref-controls')!;
+    const list = root.querySelector<HTMLElement>('.ref-texts')!;
+    const texts = [...list.querySelectorAll<HTMLElement>('[data-text]')];
+    const show = (radio: HTMLInputElement) => {
+      const { pose, style, right, left } = radio.dataset;
+      stage.style.cssText = style!;
+      stage.dataset.call = radio.value;
+      stage.dataset.right = right;
+      stage.dataset.left = left;
+      stage.setAttribute('aria-label', pose!);
+      for (const text of texts) text.hidden = text.dataset.text !== radio.value;
+    };
+    controls.hidden = false;
+    show(controls.querySelector<HTMLInputElement>('input:checked')!);
+    list.setAttribute('aria-live', 'polite');
+    controls.addEventListener('change', (event) => {
+      // The referee moves only when asked, so nothing moves by itself beside the words.
+      stage.classList.add('is-asked');
+      show(event.target as HTMLInputElement);
+    });
+    // Nothing moves while it is scrolled out of view.
+    new IntersectionObserver(([entry]) => stage.classList.toggle('is-away', !entry!.isIntersecting)).observe(stage);
+  }
+</script>

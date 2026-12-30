@@ -44,6 +44,7 @@ Steps 4, 5 and 6 can run in parallel sessions after step 3.
 ## 4. Home and Play
 
 - Home: layered woods scenery cut from the approved art, with the text on its own paper sheet.
+- Play: a safety section for parents at `/play#safety`, with a jointed paper referee that acts out each call.
 - Play: the Ways to play stage uses props cut from `scene_woods`, `scene_castle`, `scene_turf` and the three asset sheets, and changes sets like a stage play. Support `/play#woodsball` links, keyboard control and reduced motion.
 
 ## 5. Support, Donate, Sponsors, Contact

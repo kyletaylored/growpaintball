@@ -362,6 +362,23 @@
           "note": "Approved by Kyle in chat, 2026-12-29; lenses to be tinted onto the turf masks in the cutouts"
         }
       }
+    },
+    {
+      "id": "sheet_referee",
+      "name": "Referee asset sheet",
+      "kind": "sheet",
+      "batch": 3,
+      "tier": "hero",
+      "rig": "none",
+      "description": "Six separate pieces of one front-facing adult referee, joined in code so they can be posed.",
+      "palette": "white #FFFDFA, near-black #16302A, red-orange #C43A24, sun yellow #FFC22E, brown #C98B4E",
+      "concept": {
+        "image_model": "gemini-3-pro-image",
+        "aspect_ratio": "3:2",
+        "image_size": "4K",
+        "ref_images": [],
+        "prompt": "One asset sheet of six separate paper cutouts that join together into one jointed paper puppet: a friendly adult paintball referee, seen straight from the front. Lay them out in three columns and two rows with wide empty space around every piece. No piece touches, overlaps or is cropped by the edge. The background is one flat, even green #00FF00 with no texture, no shadows and no gradient, so each piece can be cut out cleanly; green appears on no piece. Every piece is upright, straight on and at the same scale, so the pieces fit together.\n\nTop row:\n1. The head alone, facing straight at the viewer and perfectly symmetrical, with a short neck. Brown skin, a sun yellow cap with a short near-black brim, and a full-face red-orange paintball mask. The mask has one wide pale blue lens; two simple smiling eyes show softly behind it. Small vent slots below the lens. No body.\n2. The torso alone on one wooden popsicle stick, facing the viewer: a referee shirt with wide vertical white and near-black paper strips and a small yellow collar, cut off cleanly at the neck and at both shoulders. No head, no arms, no sleeves.\n3. One upper arm alone, hanging straight down: a sleeve with white and near-black paper bands, rounded at both ends.\nBottom row:\n4. One forearm with its hand alone, hanging straight down with the hand at the bottom: bare brown skin, yellow wristband, open flat palm with spread fingers, rounded at the elbow end.\n5. The same forearm, hanging straight down, but the hand points straight down with one finger.\n6. The same forearm, hanging straight down, but the hand is a closed fist.\n\nThe three forearms are identical in length and width. No whistle, no marker, no other objects.\n\nColors: white #FFFDFA, near-black #16302A, red-orange #C43A24, sun yellow #FFC22E, brown #C98B4E. Style: Handmade cutouts of matte construction paper, photographed straight on, each one simple rolled, folded and stacked paper models, crisp slightly uneven scissor-cut edges, short soft shadows, subtle paper grain, even soft daylight from the upper left, bold simple playful silhouettes."
+      }
     }
   ]
 }
