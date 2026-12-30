@@ -20,7 +20,7 @@ const link = { label: 'Play', path: '/play' };
 const sample = (theme: string): Section[] => [
   { _key: `${theme}-choose`, _type: 'action_chooser', heading: 'Action chooser', choices: [{ ...link, body: 'A choice.' }, { label: 'Donate', path: '/donate', body: 'Another choice.' }] },
   { _key: `${theme}-steps`, _type: 'steps', heading: 'Steps', steps: [{ title: 'Show us', body: 'Send photos.', illustration: 'send' }, { title: 'We review', body: 'We reply.', illustration: 'review' }, { title: 'A kid plays', body: 'Gear is sold.', illustration: 'play' }] },
-  { _key: `${theme}-cards`, _type: 'card_grid', heading: 'Card grid', cards: [{ title: 'A card', body: 'With a link.', link }, { title: 'Another', body: 'Without one.' }] },
+  { _key: `${theme}-cards`, _type: 'card_grid', heading: 'Card grid', cards: [{ title: 'A card', icon: 'sprout', body: 'With a link and an icon.', link }, { title: 'Another', body: 'Without one.' }] },
   { _key: `${theme}-text`, _type: 'text', heading: 'Text', body: 'One paragraph.\n\nAnother paragraph.' },
   { _key: `${theme}-people`, _type: 'people', heading: 'People', people: [{ name: 'A name', role: 'Their role', body: 'A few words.', links: [{ label: 'A link', url: 'https://example.com/' }] }] },
   { _key: `${theme}-photos`, _type: 'photos', heading: 'Photos', photos: [{ wanted: 'A photo that is still to come' }] },

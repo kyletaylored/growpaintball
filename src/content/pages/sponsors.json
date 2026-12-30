@@ -28,19 +28,23 @@
       "cards": [
         {
           "title": "Gear",
-          "body": "Masks, markers (the tools that shoot paintballs) and clothing for new players."
+          "body": "Masks, markers (the tools that shoot paintballs) and clothing for new players.",
+          "icon": "mask"
         },
         {
           "title": "Swag",
-          "body": "Shirts, patches and stickers that make a first day memorable."
+          "body": "Shirts, patches and stickers that make a first day memorable.",
+          "icon": "clothes"
         },
         {
           "title": "Money",
-          "body": "Helps cover field entry, rental gear and paint."
+          "body": "Helps cover field entry, rental gear and paint.",
+          "icon": "coins"
         },
         {
           "title": "Prizes",
-          "body": "Things to give away at events or add to auctions."
+          "body": "Things to give away at events or add to auctions.",
+          "icon": "trophy"
         }
       ]
     },

@@ -2,6 +2,14 @@
 export const wayToPlayValues = ['recreational', 'woodsball', 'tournament'] as const;
 // Color themes. Woodsball uses `scenario`, the castle look.
 export const themeValues = ['recreational', 'scenario', 'tournament'] as const;
+// Small pictures for cards. Each has a file in `src/assets/icons/`.
+export const iconValues = [
+  'barrel_cover', 'book', 'calendar', 'chair', 'chat', 'check', 'clothes', 'coins',
+  'eye', 'flag', 'handshake', 'heart', 'map_pin', 'mask', 'package', 'people',
+  'question', 'rules', 'shield', 'smile', 'speed', 'splat', 'sprout', 'stop',
+  'ticket', 'trophy', 'wave',
+] as const;
+export type IconName = (typeof iconValues)[number];
 // Who and what stands in a page opening. The pieces are in `casts.ts`.
 export const castValues = ['woods', 'castle', 'arena'] as const;
 export type CastName = (typeof castValues)[number];

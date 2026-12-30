@@ -119,6 +119,18 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 }
 
 [data-live][hidden] { display: none !important; }
+/* Icons: one color, on a scrap of paper. */
+.icon { flex: none; display: grid; place-items: center; width: 64px; height: 64px; background: var(--sun); color: var(--on-sun); clip-path: polygon(4% 0, 100% 5%, 96% 100%, 0 95%); }
+li:nth-child(even) > .icon { background: var(--field); color: var(--on-field); clip-path: polygon(0 6%, 95% 0, 100% 94%, 5% 100%); }
+.icon svg { width: 38px; height: 38px; }
+/* On a phone the icon sits beside the words, so the cards stay short. */
+@media (max-width: 619px) {
+  .gp-card:has(> .icon) { display: grid; grid-template-columns: auto 1fr; align-items: start; justify-items: start; gap: 0 var(--space-4); text-align: left; }
+  .gp-card > .icon { grid-row: 1 / span 9; }
+  .gp-card:has(> .icon) > :not(.icon) { grid-column: 2; }
+  .gp-card:has(> .icon) > :not(.icon) ~ * { margin-top: var(--space-3); }
+}
+
 /* Events: a search and a month on top, matching events below. */
 .event-finder { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-5); }
 .event-finder [hidden], .event-list [hidden] { display: none !important; }

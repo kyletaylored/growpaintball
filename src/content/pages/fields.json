@@ -23,19 +23,23 @@
       "cards": [
         {
           "title": "Gear",
-          "body": "Clean rental gear, full air tanks and fresh paint."
+          "body": "Clean rental gear, full air tanks and fresh paint.",
+          "icon": "mask"
         },
         {
           "title": "Safety",
-          "body": "Safe bunkers and referees who pay attention."
+          "body": "Safe bunkers and referees who pay attention.",
+          "icon": "shield"
         },
         {
           "title": "Beginners",
-          "body": "Kids play separately from experienced adults."
+          "body": "Kids play separately from experienced adults.",
+          "icon": "sprout"
         },
         {
           "title": "Families",
-          "body": "Parents feel welcome and can ask questions."
+          "body": "Parents feel welcome and can ask questions.",
+          "icon": "people"
         }
       ]
     },

@@ -39,19 +39,23 @@
       "cards": [
         {
           "title": "Safety first",
-          "body": "Masks stay on, and we say plainly what the risks are."
+          "body": "Masks stay on, and we say plainly what the risks are.",
+          "icon": "shield"
         },
         {
           "title": "Everyone’s welcome",
-          "body": "You don’t need gear, experience or a team to start."
+          "body": "You don’t need gear, experience or a team to start.",
+          "icon": "wave"
         },
         {
           "title": "Good company",
-          "body": "Respect other players, thank the referee and help the new person."
+          "body": "Respect other players, thank the referee and help the new person.",
+          "icon": "handshake"
         },
         {
           "title": "Open books",
-          "body": "We’ll show what comes in, where it goes and who it helps."
+          "body": "We’ll show what comes in, where it goes and who it helps.",
+          "icon": "book"
         }
       ]
     },

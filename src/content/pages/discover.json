@@ -27,15 +27,18 @@
       "steps": [
         {
           "title": "Save your spot",
-          "body": "Pick a day at a field near you. Come alone, or bring a friend or your family."
+          "body": "Pick a day at a field near you. Come alone, or bring a friend or your family.",
+          "icon": "ticket"
         },
         {
           "title": "Meet your group",
-          "body": "The field puts newcomers together, with one person to show you around."
+          "body": "The field puts newcomers together, with one person to show you around.",
+          "icon": "people"
         },
         {
           "title": "Play together",
-          "body": "Learn the rules, try the target range, then play short, easy games."
+          "body": "Learn the rules, try the target range, then play short, easy games.",
+          "icon": "flag"
         }
       ]
     },
@@ -46,19 +49,23 @@
       "cards": [
         {
           "title": "People like you",
-          "body": "Everyone in your group is new, or close to it."
+          "body": "Everyone in your group is new, or close to it.",
+          "icon": "smile"
         },
         {
           "title": "Someone to ask",
-          "body": "One staff member stays with your group all day."
+          "body": "One staff member stays with your group all day.",
+          "icon": "chat"
         },
         {
           "title": "Gear to borrow",
-          "body": "A mask, a marker (the tool that shoots paintballs) and air."
+          "body": "A mask, a marker (the tool that shoots paintballs) and air.",
+          "icon": "mask"
         },
         {
           "title": "Your own pace",
-          "body": "Sit out a game whenever you like. No one will mind."
+          "body": "Sit out a game whenever you like. No one will mind.",
+          "icon": "chair"
         }
       ]
     },
