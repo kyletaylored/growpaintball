@@ -16,7 +16,7 @@ Items marked **Proposed** still need agreement.
 
 ## Site map
 
-The main navigation has five pages. Everything else is reached from the footer or from links within pages.
+The main navigation has six pages. Everything else is reached from the footer or from links within pages.
 
 | Page | Path | Job |
 | --- | --- | --- |
@@ -25,13 +25,16 @@ The main navigation has five pages. Everything else is reached from the footer o
 | Support | `/support` | One-time or monthly support, public reporting, sample merchandise |
 | Donate | `/donate` | Explain and collect gear donations; preview auction items |
 | Fields | `/fields` | Find a vetted field on a map |
+| Events | `/events` | Find a day to play, on a calendar and in a list |
 
 | Secondary page | Path | Reached from |
 | --- | --- | --- |
+| Discover Paintball | `/discover` | Home, Play, Events and the footer |
 | About | `/about` | Footer and Home |
 | Contact | `/contact` | Footer and any page |
 | Sponsors | `/sponsors` | Footer, Home and Support |
 | Field detail | `/fields/[slug]` | Fields |
+| Event | `/events/[slug]` | Events, Discover Paintball and the field's page |
 | Gear item | `/donate/gear/[slug]` | Donate |
 | Privacy, Terms | `/privacy`, `/terms` | Footer and forms |
 
@@ -93,9 +96,26 @@ Bidding, payment and shipping are a later phase.
 
 **Proposed** standard, based on common problems at local fields: clean rental gear with full tanks, safe bunkers, attentive referees, kids kept separate from experienced adults, fresh paint, and a welcoming experience for parents.
 
+### Events
+
+- **Kinds:** Discover Paintball days, open play, scenario games and tournaments. Every event belongs to one approved field.
+- **Calendar and list:** a month calendar with a search by place, kind and "good for beginners". Choosing a day narrows the list. The full list works without the calendar.
+- **Event page:** date, time, field, ages, cost, what to expect, a calendar file, and how to sign up: our form, the field's own page, or just turn up.
+- **Field pages** list what's coming up there.
+- Past events disappear by themselves in the visitor's browser, and their sign-up closes.
+
+### Discover Paintball
+
+For people who want to try paintball but not alone. A field sets a day; newcomers sign up alone or with others, and the field plays them as one group, with a staff member who stays with them.
+
+- **Light sign-up:** name, email, group size, the age group of the youngest player, an optional note, and two confirmations: 18 or older with a guardian for any children, and agreement to share the answers with the host field. Never ask for children's names, birthdays or medical details.
+- **Connected version:** the service sends each sign-up only to the field named in it, confirms by email, and lets people cancel. Delete sign-ups soon after the event. The PRD's rules on private details apply.
+- **Host standard (proposed):** newcomers get their own group and staff member, clean rental gear, and games apart from experienced players.
+- **No sign-up near you:** a short form asks for an email address and a city.
+
 ### Contact and Sponsors
 
-- **Contact:** one form with a topic (general, field, sponsor, group, volunteer or press) that also works from links such as `/contact?topic=field`.
+- **Contact:** one form with a topic (general, field, sponsor, group, event, volunteer or press) that also works from links such as `/contact?topic=field`.
 - **Sponsors:** why companies support the program, ways to contribute (gear, swag, money or prizes), current sponsors, and a link to Contact.
 - List a company only after it has approved the use of its name and logo.
 - Wording: “sponsors” means companies. For people funding a child’s first day, use “supporters” who “sponsor a kid”.
@@ -130,6 +150,7 @@ Structured content lives apart from page layouts so it can move into EmDash late
 | Type | Key fields |
 | --- | --- |
 | **Field** | Name, slug, status, street address, city, state, ZIP, latitude, longitude, phone, website, hours, ways to play, minimum age, rentals, group bookings, amenities, photos, summary, why selected, date reviewed |
+| Event | Name, slug, type, status, field (reference), start and end dates, times, summary, details, cost, minimum age, good for beginners, how to sign up, sign-up link, preview flag |
 | Gear item | Title, slug, category, brand, condition, description, photos, starting bid, end date, status, preview flag |
 | Way to play | Name, slug, summary, what to expect, good for, theme, scene layers |
 | Sponsor | Name, logo, website, contribution, order, approval date |

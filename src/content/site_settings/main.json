@@ -20,9 +20,17 @@
     {
       "label": "Fields",
       "path": "/fields"
+    },
+    {
+      "label": "Events",
+      "path": "/events"
     }
   ],
   "footer": [
+    {
+      "label": "Discover Paintball",
+      "path": "/discover"
+    },
     {
       "label": "About",
       "path": "/about"

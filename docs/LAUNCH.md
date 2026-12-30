@@ -17,7 +17,9 @@ The preview is `noindex` everywhere. See [SEO.md](SEO.md) for how search listing
 - [ ] Confirm the impact report (real figures, or zero with "First report coming soon" and no "placeholder" note), then set `preview: false`
 - [ ] Have Matt Engles approve his name, wording and links on About and Home, and add a photo if he wants one
 - [ ] Write the Privacy and Terms pages. Privacy must cover the forms and the map tile host
-- [ ] Replace sample fields, sponsors, gear and merch, or remove them
+- [ ] Replace sample fields, events, sponsors, gear and merch, or remove them. The sample events end on May 2, 2027
+- [ ] Approve the Discover Paintball promises with the first host field: own group, a staff member all day, rental gear, and a guardian for every child
+- [ ] Search for other uses of the name "Discover Paintball" before printing it or signing up fields. A quick web search on 2026-12-30 found none, which isn't a legal check
 - [ ] Written permission from every listed field and sponsor
 - [ ] Photos for the remaining "Photo to come" slots, with written guardian permission for children and location data removed. The four photos in `src/assets/photos/` are done: Kyle confirmed the photographer's and guardians' permission on 2026-12-29, and all hidden camera data is removed. Keep the signed forms outside this repository
 - [ ] Have someone who runs a field check the safety section on Play and the referee's signals. The signals come from the 2009 National Professional Paintball League rulebook, section 11.06
@@ -43,7 +45,8 @@ Each is also in its pull request.
 | Area | Decision |
 | --- | --- |
 | Content | Site settings is read from `main.json`; a second, unused sample entry meets the two-sample rule and can be deleted at launch. `status` is named `listing_status`, `gear_status` or `availability` because EmDash reserves `status`. Descriptions are plain text. |
-| Sections | Added `text`, `people`, `photos`, `merch`, `gear_list`, `form`, `field_finder`, `paper_scene` and `amount_picker` to the planned types. |
+| Events | An event's `field` is the field's slug, which becomes a reference in EmDash; the build fails if the field isn't approved. |
+| Sections | Added `event_finder`, `event_list`, `text`, `people`, `photos`, `merch`, `gear_list`, `form`, `field_finder`, `paper_scene` and `amount_picker` to the planned types. |
 | Draft marking | One "Draft copy" tag at the top of each page, plus tags on sample entries. |
 | Navigation | "Donate gear" is the button, in the build plan’s order (before Fields). |
 | Look | Edge-to-edge paper scenery, a bold green header, colored bands, and words on sheets, following The Leftovers' approach but not its artwork. Scenery moves until paused. Each way to play has its own two players, always in a full mask with a visible lens. |

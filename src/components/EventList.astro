@@ -1,0 +1,36 @@
+---
+import type { FieldEvent } from '../lib/content';
+import EventCard from './EventCard.astro';
+
+interface Props {
+  events: FieldEvent[];
+  /** Show only the next few. */
+  limit?: number;
+  showField?: boolean;
+  /** Said when nothing is coming up. */
+  empty: string;
+}
+const { events, limit, showField, empty } = Astro.props;
+---
+
+{/* Every event is in the page. The script hides the ones that are over, so the list stays right between builds. */}
+<div class="event-list" data-limit={limit}>
+  <ul class="gp-steps">
+    {events.map((event) => <li data-ends={event.ends}><EventCard event={event} showField={showField} /></li>)}
+  </ul>
+  <p class="event-list__none sheet gp-cut" hidden={events.length > 0}>{empty}</p>
+</div>
+
+<script>
+  import { today } from '../lib/events';
+
+  for (const list of document.querySelectorAll<HTMLElement>('.event-list')) {
+    const limit = Number(list.dataset.limit ?? Infinity);
+    let shown = 0;
+    for (const item of list.querySelectorAll<HTMLElement>('[data-ends]')) {
+      item.hidden = item.dataset.ends! < today() || shown >= limit;
+      if (!item.hidden) shown += 1;
+    }
+    list.querySelector<HTMLElement>('.event-list__none')!.hidden = shown > 0;
+  }
+</script>

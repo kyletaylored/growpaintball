@@ -1,0 +1,18 @@
+{
+  "name": "Sample: Castle weekend",
+  "event_type": "scenario_game",
+  "event_status": "scheduled",
+  "field": "sample-red-mesa",
+  "start_date": "2027-05-01",
+  "end_date": "2027-05-02",
+  "start_time": "09:00",
+  "end_time": "16:00",
+  "summary": "A made-up scenario game: two big teams, a story and a castle to win.",
+  "details": "Sample text. A real listing explains the story, the teams and what to bring.",
+  "cost": "Sample: set by the field",
+  "minimum_age": 12,
+  "beginner_friendly": false,
+  "sign_up": "field",
+  "sign_up_link": "https://example.com/",
+  "preview": true
+}

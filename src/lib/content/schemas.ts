@@ -4,12 +4,13 @@
 // the slug is the file name, and status fields have their own names.
 import type { SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
-import { audienceValues, conditionValues, gearCategoryValues, refereeCallValues, themeValues, wayToPlayValues } from '../options';
+import { audienceValues, conditionValues, eventTypeValues, gearCategoryValues, refereeCallValues, themeValues, wayToPlayValues } from '../options';
 
 type ImageHelper = SchemaContext['image'];
 
 const text = z.string().trim().min(1);
 const calendarDate = z.iso.date();
+const clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use a 24-hour time, such as "09:30".');
 const money = z.number().nonnegative();
 const count = z.number().int().nonnegative();
 const path = z.string().regex(/^\/(?!\/)/, 'Use a site path that starts with one slash, such as "/play".');
@@ -55,7 +56,11 @@ const section = (image: ImageHelper) => {
     z.strictObject({ ...base, _type: z.literal('photos'), ...heading, photos: z.array(z.strictObject({ wanted: text, image: picture(image).optional() })).min(1) }),
     z.strictObject({ ...base, _type: z.literal('gear_list'), ...heading }),
     z.strictObject({ ...base, _type: z.literal('field_finder'), ...heading }),
-    z.strictObject({ ...base, _type: z.literal('form'), ...heading, form: z.enum(['contact', 'donation', 'interest']) }),
+    // The calendar with its search. One per page.
+    z.strictObject({ ...base, _type: z.literal('event_finder'), ...heading }),
+    // The next few events, of one type or all of them.
+    z.strictObject({ ...base, _type: z.literal('event_list'), ...heading, event_type: z.enum(eventTypeValues).optional(), limit: z.number().int().positive().default(3) }),
+    z.strictObject({ ...base, _type: z.literal('form'), ...heading, form: z.enum(['contact', 'donation', 'interest', 'discover']) }),
     z.strictObject({ ...base, _type: z.literal('logo_strip'), ...heading, link: link.optional() }),
     z.strictObject({ ...base, _type: z.literal('faq'), ...heading, audiences: z.array(z.enum(audienceValues)).optional() }),
     z.strictObject({ ...base, _type: z.literal('cta'), ...heading, actions: z.array(link).min(1).max(2) }),
@@ -86,6 +91,31 @@ export const schemas = (image: ImageHelper) => ({
     date_reviewed: calendarDate,
     preview: z.boolean(),
   }),
+  events: z.strictObject({
+    name: text,
+    event_type: z.enum(eventTypeValues),
+    event_status: z.enum(['draft', 'scheduled', 'full', 'cancelled']),
+    // The slug of the field that hosts it. The build fails if there is no such approved field.
+    field: text,
+    start_date: calendarDate,
+    // Only for events longer than a day.
+    end_date: calendarDate.optional(),
+    // The field's own local time.
+    start_time: clock,
+    end_time: clock,
+    summary: text,
+    details: text,
+    cost: text,
+    minimum_age: z.number().int().min(0).max(21),
+    beginner_friendly: z.boolean(),
+    // `here` shows our form, `field` links to the field's own page, `none` means just turn up.
+    sign_up: z.enum(['here', 'field', 'none']),
+    sign_up_link: z.url().optional(),
+    preview: z.boolean(),
+  })
+    .refine((e) => (e.end_date ?? e.start_date) >= e.start_date, { message: 'The event ends before it starts.', path: ['end_date'] })
+    .refine((e) => (e.end_date && e.end_date > e.start_date) || e.end_time > e.start_time, { message: 'The event ends before it starts.', path: ['end_time'] })
+    .refine((e) => e.sign_up !== 'field' || e.sign_up_link, { message: 'Signing up with the field needs a sign_up_link.', path: ['sign_up_link'] }),
   gear_items: z.strictObject({
     title: text,
     category: z.enum(gearCategoryValues),

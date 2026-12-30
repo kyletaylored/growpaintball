@@ -1,0 +1,11 @@
+---
+import SectionList from '../components/sections/SectionList.astro';
+import Base from '../layouts/Base.astro';
+import { getEvents, getPage } from '../lib/content';
+
+const [page, events] = await Promise.all([getPage('events'), getEvents()]);
+---
+
+<Base title={page.search_title ?? page.title} description={page.search_description} path="/events">
+  <SectionList sections={page.sections} draft={page.preview} events={events} />
+</Base>

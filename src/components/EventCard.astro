@@ -1,0 +1,40 @@
+---
+import type { FieldEvent } from '../lib/content';
+import { formatEventDates, formatMonth, formatTime } from '../lib/format';
+import { eventTypeNames } from '../lib/options';
+import { withBase } from '../lib/url';
+import Button from './Button.astro';
+import Tag from './Tag.astro';
+
+interface Props {
+  event: FieldEvent;
+  /** Leave the field out on its own page. */
+  showField?: boolean;
+}
+const { event, showField = true } = Astro.props;
+---
+
+<article class="gp-card gp-cut event-card">
+  <p class="event-date" aria-hidden="true"><span>{formatMonth(event.start_date)}</span><b>{Number(event.start_date.slice(8))}</b></p>
+  <div class="gp-tags">
+    <Tag plain>{eventTypeNames[event.event_type]}</Tag>
+    {event.preview && <Tag>Sample</Tag>}
+    {event.event_status === 'full' && <Tag>Full</Tag>}
+    {event.event_status === 'cancelled' && <Tag>Cancelled</Tag>}
+  </div>
+  <h3>{event.name}</h3>
+  <p>{event.summary}</p>
+  <dl class="gp-facts">
+    <dt>When</dt>
+    <dd>{formatEventDates(event.start_date, event.ends)}, {formatTime(event.start_time)}</dd>
+    {showField && (
+      <>
+        <dt>Where</dt>
+        <dd><a href={withBase(`/fields/${event.field.slug}`)}>{event.field.name}</a>, {event.field.city}, {event.field.state}</dd>
+      </>
+    )}
+    <dt>Ages</dt>
+    <dd>{event.minimum_age} and up</dd>
+  </dl>
+  <Button path={`/events/${event.slug}`}>See details<span class="visually-hidden">: {event.name}</span></Button>
+</article>
