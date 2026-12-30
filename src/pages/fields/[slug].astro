@@ -34,7 +34,7 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
       }}
     />
   )}
-  <Section sheet tone="field">
+  <Section sheet center tone="field">
     {field.preview && <p><Tag>Sample field</Tag></p>}
     <h1 class="display-lg">{field.name}</h1>
     <p class="body-lg">{field.summary}</p>
@@ -69,7 +69,7 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
       </>
     )}
   </Section>
-  <Section heading="Photos" tone="sun">
+  <Section heading="Photos" tone="sun" center>
     <ul class="photo-grid">
       {field.photos.length > 0 ? (
         field.photos.map((photo) => (

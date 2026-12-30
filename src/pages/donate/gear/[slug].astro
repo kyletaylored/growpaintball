@@ -16,7 +16,7 @@ const { item } = Astro.props;
 ---
 
 <Base title={item.title} description={`${item.title}: a preview auction listing for donated paintball gear.`} path={`/donate/gear/${item.slug}`}>
-  <Section tone="field" sheet>
+  <Section tone="field" sheet center>
     <h1 class="display-lg">{item.title}</h1>
     <p>Bidding isn’t open yet. Contributions are voluntary and are not tax-deductible.</p>
     <Button path="/donate" variant="quiet">Back to Donate gear</Button>
